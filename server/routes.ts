@@ -148,6 +148,49 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Improvisation Exercises
+  app.get("/api/improv-exercises", async (req, res) => {
+    try {
+      const { instrumentId } = req.query;
+      const exercises = await storage.getImprovExercises(instrumentId as string);
+      res.json(exercises);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch improvisation exercises" });
+    }
+  });
+
+  // Jazz Standards
+  app.get("/api/jazz-standards", async (req, res) => {
+    try {
+      const { key } = req.query;
+      let standards;
+      if (key && typeof key === 'string') {
+        standards = await storage.getJazzStandardsByKey(key);
+      } else {
+        standards = await storage.getJazzStandards();
+      }
+      res.json(standards);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch jazz standards" });
+    }
+  });
+
+  // Classical Pieces
+  app.get("/api/classical-pieces", async (req, res) => {
+    try {
+      const { period } = req.query;
+      let pieces;
+      if (period && typeof period === 'string') {
+        pieces = await storage.getClassicalPiecesByPeriod(period);
+      } else {
+        pieces = await storage.getClassicalPieces();
+      }
+      res.json(pieces);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch classical pieces" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

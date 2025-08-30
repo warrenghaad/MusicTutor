@@ -12,7 +12,7 @@ import type { Lesson, LessonPath } from "@shared/schema";
 
 export default function GuitarLesson() {
   const params = useParams();
-  const lessonId = params.lessonId || "chord-construction";
+  const lessonId = params.lessonId || "fretboard-exploration";
 
   const { data: lesson, isLoading: lessonLoading } = useQuery<Lesson>({
     queryKey: ["/api/lessons", lessonId],
@@ -77,11 +77,11 @@ export default function GuitarLesson() {
             {/* Lesson Header */}
             <div className="mb-8">
               <div className="flex items-center space-x-2 text-sm text-muted-foreground mb-2">
-                <span>Guitar Theory</span>
+                <span>Guitar</span>
                 <ChevronRight className="w-4 h-4" />
-                <span>Fundamentals</span>
+                <span>Improvisation & Theory</span>
                 <ChevronRight className="w-4 h-4" />
-                <span>Chord Construction</span>
+                <span>Fretboard Exploration</span>
               </div>
               <h1 className="text-3xl font-bold text-foreground mb-3" data-testid="text-lesson-title">
                 {lesson.title}
@@ -98,10 +98,10 @@ export default function GuitarLesson() {
 
             {/* Interactive Lesson Content */}
             <div className="space-y-8">
-              {/* Theory Section */}
+              {/* Fretboard Theory Section */}
               <Card>
                 <CardHeader>
-                  <CardTitle>Understanding Intervals</CardTitle>
+                  <CardTitle>Fretboard Geography & Position Playing</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="grid md:grid-cols-2 gap-6">
@@ -109,61 +109,113 @@ export default function GuitarLesson() {
                       <p className="text-muted-foreground mb-4">
                         {content.theory}
                       </p>
-                      <div className="space-y-2">
-                        {content.examples?.map((example: any, index: number) => (
-                          <div key={index} className="flex items-center justify-between p-3 bg-muted rounded-lg">
-                            <span className="font-mono text-sm">{example.name}</span>
-                            <span className="text-sm text-muted-foreground">{example.semitones} semitones</span>
+                      <div className="space-y-3">
+                        {content.concepts?.map((concept: string, index: number) => (
+                          <div key={index} className="flex items-center space-x-3 p-3 bg-muted rounded-lg">
+                            <div className="w-2 h-2 bg-primary rounded-full"></div>
+                            <span className="font-medium text-sm">{concept}</span>
                           </div>
                         ))}
                       </div>
                     </div>
                     
-                    {/* Interactive Fretboard Diagram */}
+                    {/* Interactive Position Diagram */}
                     <div className="bg-background rounded-lg p-4">
-                      <h3 className="text-sm font-semibold text-foreground mb-3">C Major Chord on Fretboard</h3>
+                      <h3 className="text-sm font-semibold text-foreground mb-3">CAGED Position I (C Shape)</h3>
                       <div className="relative">
-                        <div className="grid grid-cols-6 gap-1">
-                          <div className="h-8 border border-border rounded flex items-center justify-center text-xs"></div>
-                          <div className="h-8 border border-border rounded flex items-center justify-center text-xs bg-primary text-primary-foreground font-bold">C</div>
-                          <div className="h-8 border border-border rounded flex items-center justify-center text-xs"></div>
-                          <div className="h-8 border border-border rounded flex items-center justify-center text-xs bg-accent text-accent-foreground font-bold">E</div>
-                          <div className="h-8 border border-border rounded flex items-center justify-center text-xs"></div>
-                          <div className="h-8 border border-border rounded flex items-center justify-center text-xs bg-chart-2 text-white font-bold">G</div>
+                        <div className="grid grid-cols-5 gap-1 mb-2">
+                          {/* Fret positions */}
+                          <div className="text-xs text-center text-muted-foreground">3rd</div>
+                          <div className="text-xs text-center text-muted-foreground">5th</div>
+                          <div className="text-xs text-center text-muted-foreground">7th</div>
+                          <div className="text-xs text-center text-muted-foreground">9th</div>
+                          <div className="text-xs text-center text-muted-foreground">12th</div>
                         </div>
-                        <div className="text-xs text-muted-foreground mt-2 text-center">Frets 1-6 • Root, 3rd, 5th intervals</div>
+                        <div className="grid grid-cols-5 gap-1">
+                          <div className="h-8 border border-border rounded flex items-center justify-center text-xs bg-primary text-primary-foreground font-bold">R</div>
+                          <div className="h-8 border border-border rounded flex items-center justify-center text-xs bg-accent text-accent-foreground font-bold">3</div>
+                          <div className="h-8 border border-border rounded flex items-center justify-center text-xs bg-chart-2 text-white font-bold">5</div>
+                          <div className="h-8 border border-border rounded flex items-center justify-center text-xs bg-chart-3 text-accent-foreground font-bold">7</div>
+                          <div className="h-8 border border-border rounded flex items-center justify-center text-xs bg-primary text-primary-foreground font-bold">R</div>
+                        </div>
+                        <div className="text-xs text-muted-foreground mt-2 text-center">Root • 3rd • 5th • 7th intervals across positions</div>
                       </div>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
-              {/* Interactive Chord Builder */}
-              <ChordBuilder />
-
-              {/* Practice Exercise */}
+              {/* Improvisation Exercise */}
               <Card>
                 <CardHeader>
-                  <CardTitle>Practice Exercise</CardTitle>
+                  <CardTitle>Modal Improvisation Exercise</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="bg-accent/10 border border-accent/20 rounded-lg p-4 mb-4">
-                    <p className="text-accent-foreground font-medium mb-2">Exercise 1: Build and Play Triads</p>
+                    <div className="flex items-center justify-between mb-3">
+                      <div>
+                        <p className="text-accent-foreground font-medium mb-1">Dorian Mode Exploration</p>
+                        <p className="text-sm text-muted-foreground">Practice improvising over minor ii-V progressions using D Dorian</p>
+                      </div>
+                      <Button className="flex items-center space-x-2" data-testid="button-play-backing">
+                        <span>▶</span>
+                        <span>Play Backing</span>
+                      </Button>
+                    </div>
+                    
+                    <div className="grid md:grid-cols-3 gap-4">
+                      <div className="bg-background rounded-lg p-3">
+                        <h4 className="font-medium text-sm mb-2">Chord Progression</h4>
+                        <div className="space-y-1">
+                          <div className="text-sm font-mono">Dm7 | G7 |</div>
+                          <div className="text-sm font-mono">Dm7 | G7 |</div>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-background rounded-lg p-3">
+                        <h4 className="font-medium text-sm mb-2">Recommended Scales</h4>
+                        <div className="space-y-1">
+                          <div className="text-sm">D Dorian (over Dm7)</div>
+                          <div className="text-sm">G Mixolydian (over G7)</div>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-background rounded-lg p-3">
+                        <h4 className="font-medium text-sm mb-2">Focus Areas</h4>
+                        <div className="space-y-1">
+                          <div className="text-xs">• Modal characteristic tones</div>
+                          <div className="text-xs">• Melodic development</div>
+                          <div className="text-xs">• Rhythmic variety</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Fretboard Navigation Exercise */}
+              <Card>
+                <CardHeader>
+                  <CardTitle>Fretboard Navigation Exercises</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="bg-accent/10 border border-accent/20 rounded-lg p-4 mb-4">
+                    <p className="text-accent-foreground font-medium mb-2">Position-Based Practice</p>
                     <p className="text-sm text-muted-foreground">
-                      Using the chord builder above, construct and play the following triads. Listen to how each interval contributes to the overall sound.
+                      Master these exercises to develop fluency across the entire fretboard. Focus on clean position shifts and melodic continuity.
                     </p>
                   </div>
                   
                   <div className="grid md:grid-cols-3 gap-4">
                     {content.exercises?.map((exercise: any, index: number) => (
                       <div key={index} className="p-4 bg-muted rounded-lg">
-                        <h4 className="font-medium text-foreground mb-2">{exercise.chord}</h4>
-                        <p className="text-sm text-muted-foreground mb-3">{exercise.notes.join(' - ')}</p>
+                        <h4 className="font-medium text-foreground mb-2">{exercise.name}</h4>
+                        <p className="text-sm text-muted-foreground mb-3">{exercise.description}</p>
                         <Button 
                           className="w-full" 
-                          data-testid={`button-build-chord-${index}`}
+                          data-testid={`button-practice-${index}`}
                         >
-                          Build Chord
+                          Start Exercise
                         </Button>
                       </div>
                     ))}

@@ -64,6 +64,49 @@ export const songs = pgTable("songs", {
   tempo: integer("tempo"),
   chordProgression: text("chord_progression").array().notNull(),
   arrangements: jsonb("arrangements").notNull(), // Instrument-specific arrangements
+  genre: text("genre"), // "pop", "jazz", "classical", "folk"
+  difficulty: text("difficulty").notNull(), // "beginner", "intermediate", "advanced"
+  originalKey: text("original_key").notNull(),
+  tags: text("tags").array(), // ["ballad", "swing", "latin", etc.]
+});
+
+export const improvExercises = pgTable("improv_exercises", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  title: text("title").notNull(),
+  description: text("description"),
+  instrumentId: varchar("instrument_id").references(() => instruments.id).notNull(),
+  chordProgression: text("chord_progression").array().notNull(),
+  scaleOptions: text("scale_options").array().notNull(),
+  key: text("key").notNull(),
+  tempo: integer("tempo").default(120),
+  difficulty: text("difficulty").notNull(),
+  concepts: text("concepts").array(), // ["modes", "arpeggios", "chromaticism"]
+  backingTrack: text("backing_track"), // URL or file reference
+});
+
+export const jazzStandards = pgTable("jazz_standards", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  title: text("title").notNull(),
+  composer: text("composer"),
+  form: text("form").notNull(), // "AABA", "ABAC", "Blues", etc.
+  chordProgression: jsonb("chord_progression").notNull(), // Full form with chord symbols
+  commonKeys: text("common_keys").array().notNull(),
+  difficulty: text("difficulty").notNull(),
+  style: text("style"), // "swing", "ballad", "latin", "bebop"
+  recommendedApproaches: jsonb("recommended_approaches"), // Different ways to approach the tune
+});
+
+export const classicalPieces = pgTable("classical_pieces", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  title: text("title").notNull(),
+  composer: text("composer").notNull(),
+  period: text("period").notNull(), // "baroque", "classical", "romantic", "modern"
+  difficulty: text("difficulty").notNull(),
+  key: text("key").notNull(),
+  timeSignature: text("time_signature").notNull(),
+  techniques: text("techniques").array(), // ["counterpoint", "arpeggios", "scales"]
+  practiceNotes: text("practice_notes"),
+  sheetMusic: text("sheet_music"), // URL or file reference
 });
 
 export const userProgress = pgTable("user_progress", {
@@ -106,6 +149,22 @@ export const insertPracticeSettingsSchema = createInsertSchema(practiceSettings)
   id: true,
 });
 
+export const insertSongSchema = createInsertSchema(songs).omit({
+  id: true,
+});
+
+export const insertImprovExerciseSchema = createInsertSchema(improvExercises).omit({
+  id: true,
+});
+
+export const insertJazzStandardSchema = createInsertSchema(jazzStandards).omit({
+  id: true,
+});
+
+export const insertClassicalPieceSchema = createInsertSchema(classicalPieces).omit({
+  id: true,
+});
+
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 export type Instrument = typeof instruments.$inferSelect;
@@ -120,3 +179,10 @@ export type InsertLesson = z.infer<typeof insertLessonSchema>;
 export type InsertChord = z.infer<typeof insertChordSchema>;
 export type InsertUserProgress = z.infer<typeof insertUserProgressSchema>;
 export type InsertPracticeSettings = z.infer<typeof insertPracticeSettingsSchema>;
+export type ImprovExercise = typeof improvExercises.$inferSelect;
+export type JazzStandard = typeof jazzStandards.$inferSelect;
+export type ClassicalPiece = typeof classicalPieces.$inferSelect;
+export type InsertSong = z.infer<typeof insertSongSchema>;
+export type InsertImprovExercise = z.infer<typeof insertImprovExerciseSchema>;
+export type InsertJazzStandard = z.infer<typeof insertJazzStandardSchema>;
+export type InsertClassicalPiece = z.infer<typeof insertClassicalPieceSchema>;

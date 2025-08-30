@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Instrument, type LessonPath, type Lesson, type Chord, type Scale, type Song, type UserProgress, type PracticeSettings, type InsertLesson, type InsertChord, type InsertUserProgress, type InsertPracticeSettings } from "@shared/schema";
+import { type User, type InsertUser, type Instrument, type LessonPath, type Lesson, type Chord, type Scale, type Song, type UserProgress, type PracticeSettings, type ImprovExercise, type JazzStandard, type ClassicalPiece, type InsertLesson, type InsertChord, type InsertUserProgress, type InsertPracticeSettings, type InsertSong, type InsertImprovExercise, type InsertJazzStandard, type InsertClassicalPiece } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -20,6 +20,20 @@ export interface IStorage {
   
   getSongs(): Promise<Song[]>;
   getSongsByKey(key: string): Promise<Song[]>;
+  getSongsByGenre(genre: string): Promise<Song[]>;
+  createSong(song: InsertSong): Promise<Song>;
+  
+  getImprovExercises(instrumentId?: string): Promise<ImprovExercise[]>;
+  getImprovExercisesByKey(key: string): Promise<ImprovExercise[]>;
+  createImprovExercise(exercise: InsertImprovExercise): Promise<ImprovExercise>;
+  
+  getJazzStandards(): Promise<JazzStandard[]>;
+  getJazzStandardsByKey(key: string): Promise<JazzStandard[]>;
+  createJazzStandard(standard: InsertJazzStandard): Promise<JazzStandard>;
+  
+  getClassicalPieces(): Promise<ClassicalPiece[]>;
+  getClassicalPiecesByPeriod(period: string): Promise<ClassicalPiece[]>;
+  createClassicalPiece(piece: InsertClassicalPiece): Promise<ClassicalPiece>;
   
   getUserProgress(userId: string): Promise<UserProgress[]>;
   getUserProgressForLesson(userId: string, lessonId: string): Promise<UserProgress | undefined>;
@@ -37,6 +51,9 @@ export class MemStorage implements IStorage {
   private chords: Map<string, Chord>;
   private scales: Map<string, Scale>;
   private songs: Map<string, Song>;
+  private improvExercises: Map<string, ImprovExercise>;
+  private jazzStandards: Map<string, JazzStandard>;
+  private classicalPieces: Map<string, ClassicalPiece>;
   private userProgress: Map<string, UserProgress>;
   private practiceSettings: Map<string, PracticeSettings>;
 
@@ -48,6 +65,9 @@ export class MemStorage implements IStorage {
     this.chords = new Map();
     this.scales = new Map();
     this.songs = new Map();
+    this.improvExercises = new Map();
+    this.jazzStandards = new Map();
+    this.classicalPieces = new Map();
     this.userProgress = new Map();
     this.practiceSettings = new Map();
     
@@ -64,43 +84,100 @@ export class MemStorage implements IStorage {
     this.instruments.set(piano.id, piano);
     this.instruments.set(banjo.id, banjo);
 
-    // Initialize lesson paths
-    const guitarFundamentals: LessonPath = {
-      id: "guitar-fundamentals",
+    // Initialize lesson paths - Guitar (Advanced)
+    const guitarImprov: LessonPath = {
+      id: "guitar-improv",
       instrumentId: "guitar",
-      name: "Guitar Theory Fundamentals",
-      description: "Learn the basics of guitar theory through improvisation",
-      difficulty: "beginner",
+      name: "Guitar Improvisation & Theory",
+      description: "Advanced fretboard exploration and improvisation techniques",
+      difficulty: "advanced",
       order: 1
     };
-    this.lessonPaths.set(guitarFundamentals.id, guitarFundamentals);
+    this.lessonPaths.set(guitarImprov.id, guitarImprov);
 
-    // Initialize lessons
-    const chordConstruction: Lesson = {
-      id: "chord-construction",
-      pathId: "guitar-fundamentals",
-      title: "Chord Construction & Intervals",
-      description: "Learn how chords are built using intervals and understand the relationship between notes on the fretboard.",
+    // Piano paths
+    const pianoHarmony: LessonPath = {
+      id: "piano-harmony",
+      instrumentId: "piano",
+      name: "Structured Piano Harmony",
+      description: "Chord progressions, voice leading, and harmonic analysis",
+      difficulty: "intermediate",
+      order: 1
+    };
+    this.lessonPaths.set(pianoHarmony.id, pianoHarmony);
+
+    // Banjo paths
+    const banjoArrangements: LessonPath = {
+      id: "banjo-arrangements",
+      instrumentId: "banjo",
+      name: "Banjo Song Arrangements",
+      description: "Convert pop songs and learn classical banjo pieces",
+      difficulty: "intermediate",
+      order: 1
+    };
+    this.lessonPaths.set(banjoArrangements.id, banjoArrangements);
+
+    // Initialize advanced lessons
+    const fretboardExploration: Lesson = {
+      id: "fretboard-exploration",
+      pathId: "guitar-improv",
+      title: "Fretboard Geography for Improvisation",
+      description: "Master fretboard visualization and position playing for fluid improvisation",
       content: {
-        theory: "An interval is the distance between two notes. Understanding intervals is crucial for building chords and understanding harmony.",
-        examples: [
-          { name: "Perfect Unison", semitones: 0 },
-          { name: "Major 3rd", semitones: 4 },
-          { name: "Perfect 5th", semitones: 7 }
-        ],
+        theory: "Understanding the fretboard as a complete system of intervals and patterns enables fluid movement and expression.",
+        concepts: ["CAGED system", "Interval patterns", "Position playing", "Modal fingerings"],
         exercises: [
-          { chord: "F Major", notes: ["F", "A", "C"] },
-          { chord: "G Major", notes: ["G", "B", "D"] },
-          { chord: "A Minor", notes: ["A", "C", "E"] }
+          { name: "Circle of Fifths Navigation", description: "Move through all keys using position shifts" },
+          { name: "Interval Mapping", description: "Visualize 3rds, 5ths, and 7ths across positions" },
+          { name: "Modal Exploration", description: "Practice Dorian and Mixolydian in all positions" }
         ]
       },
-      duration: 15,
+      duration: 20,
       order: 1,
       prerequisites: []
     };
-    this.lessons.set(chordConstruction.id, chordConstruction);
+    this.lessons.set(fretboardExploration.id, fretboardExploration);
 
-    // Initialize chords
+    const pianoVoicing: Lesson = {
+      id: "piano-voicing",
+      pathId: "piano-harmony",
+      title: "Advanced Chord Voicings & Progressions",
+      description: "Explore sophisticated voicing techniques and voice leading",
+      content: {
+        theory: "Voice leading and chord voicing create the harmonic foundation for sophisticated musical expression.",
+        concepts: ["Rootless voicings", "Voice leading", "Reharmonization", "Modal interchange"],
+        progressions: [
+          { name: "ii-V-I Variations", chords: ["Dm9", "G13", "Cmaj9"] },
+          { name: "Circle Progression", chords: ["C", "Am", "F", "G"] },
+          { name: "Tritone Substitution", chords: ["Dm7", "Db7", "Cmaj7"] }
+        ]
+      },
+      duration: 25,
+      order: 1,
+      prerequisites: []
+    };
+    this.lessons.set(pianoVoicing.id, pianoVoicing);
+
+    const banjoArrangement: Lesson = {
+      id: "banjo-pop-arrangement",
+      pathId: "banjo-arrangements",
+      title: "Pop Song Arrangement Techniques",
+      description: "Learn to arrange contemporary songs for banjo and ensemble",
+      content: {
+        theory: "Arranging popular music requires understanding both the original harmonic content and the banjo's unique voice.",
+        concepts: ["Chord reduction", "Fingerpicking patterns", "Ensemble writing", "Style adaptation"],
+        examples: [
+          { song: "Yesterday", techniques: ["Fingerpicking", "Chord melody"] },
+          { song: "Hotel California", techniques: ["Arpeggiated accompaniment", "Lead lines"] }
+        ]
+      },
+      duration: 30,
+      order: 1,
+      prerequisites: []
+    };
+    this.lessons.set(banjoArrangement.id, banjoArrangement);
+
+    // Initialize advanced chords
     const cMajor: Chord = {
       id: "c-major",
       name: "C Major",
@@ -114,6 +191,110 @@ export class MemStorage implements IStorage {
     };
     this.chords.set(cMajor.id, cMajor);
 
+    const dm9: Chord = {
+      id: "dm9",
+      name: "Dm9",
+      root: "D",
+      quality: "minor9",
+      notes: ["D", "F", "A", "C", "E"],
+      fingerings: {
+        guitar: { frets: "x-5-3-5-5-5", fingers: [0, 3, 1, 2, 4, 4] },
+        piano: { leftHand: ["D3"], rightHand: ["F4", "C5", "E5"] }
+      }
+    };
+    this.chords.set(dm9.id, dm9);
+
+    const g13: Chord = {
+      id: "g13",
+      name: "G13",
+      root: "G",
+      quality: "dominant13",
+      notes: ["G", "B", "D", "F", "A", "E"],
+      fingerings: {
+        guitar: { frets: "3-x-3-4-5-5", fingers: [1, 0, 2, 3, 4, 4] },
+        piano: { leftHand: ["G3"], rightHand: ["B4", "E5", "A5"] }
+      }
+    };
+    this.chords.set(g13.id, g13);
+
+    // Initialize improvisation exercises
+    const modalImprov: ImprovExercise = {
+      id: "dorian-improv",
+      title: "Dorian Mode Exploration",
+      description: "Practice improvising with Dorian mode over minor ii-V progressions",
+      instrumentId: "guitar",
+      chordProgression: ["Dm7", "G7", "Dm7", "G7"],
+      scaleOptions: ["D Dorian", "G Mixolydian"],
+      key: "D",
+      tempo: 120,
+      difficulty: "intermediate",
+      concepts: ["modes", "minor ii-V", "melodic development"],
+      backingTrack: "/audio/dorian-backing.mp3"
+    };
+    this.improvExercises.set(modalImprov.id, modalImprov);
+
+    // Initialize jazz standards
+    const autumnLeaves: JazzStandard = {
+      id: "autumn-leaves",
+      title: "Autumn Leaves",
+      composer: "Joseph Kosma",
+      form: "AABA",
+      chordProgression: {
+        A: ["Cm7", "F7", "BbMaj7", "EbMaj7", "Am7b5", "D7", "Gm"],
+        B: ["Am7b5", "D7", "Gm", "Gm", "Cm7", "F7", "BbMaj7"]
+      },
+      commonKeys: ["Bb", "G", "F"],
+      difficulty: "intermediate",
+      style: "swing",
+      recommendedApproaches: {
+        guitar: "Focus on chord melody and single-note improvisation",
+        piano: "Practice rootless voicings and linear improvisation"
+      }
+    };
+    this.jazzStandards.set(autumnLeaves.id, autumnLeaves);
+
+    // Initialize classical pieces
+    const invention13: ClassicalPiece = {
+      id: "bach-invention-13",
+      title: "Invention No. 13 in A minor",
+      composer: "Johann Sebastian Bach",
+      period: "baroque",
+      difficulty: "intermediate",
+      key: "A minor",
+      timeSignature: "3/4",
+      techniques: ["counterpoint", "two-voice independence", "imitation"],
+      practiceNotes: "Focus on maintaining independence between hands while achieving musical phrasing",
+      sheetMusic: "/scores/bach-invention-13.pdf"
+    };
+    this.classicalPieces.set(invention13.id, invention13);
+
+    // Initialize songs
+    const yesterday: Song = {
+      id: "yesterday",
+      title: "Yesterday",
+      artist: "The Beatles",
+      key: "F",
+      originalKey: "F",
+      tempo: 72,
+      chordProgression: ["F", "Em7b5", "A7", "Dm", "Dm/C", "Bb", "C7", "F"],
+      arrangements: {
+        banjo: {
+          tuning: "gDGBD",
+          style: "fingerpicking",
+          techniques: ["chord melody", "bass runs"]
+        },
+        guitar: {
+          capo: 0,
+          style: "fingerstyle",
+          techniques: ["Travis picking", "melody harmonization"]
+        }
+      },
+      genre: "pop",
+      difficulty: "intermediate",
+      tags: ["ballad", "pop classic", "fingerpicking"]
+    };
+    this.songs.set(yesterday.id, yesterday);
+
     // Initialize basic practice settings
     const defaultSettings: PracticeSettings = {
       id: "default-settings",
@@ -121,7 +302,7 @@ export class MemStorage implements IStorage {
       metronomeEnabled: false,
       bpm: 120,
       clickSound: "default",
-      practiceGoal: 30
+      practiceGoal: 60
     };
     this.practiceSettings.set(defaultSettings.id, defaultSettings);
   }
@@ -230,6 +411,65 @@ export class MemStorage implements IStorage {
       this.practiceSettings.set(id, settings);
       return settings;
     }
+  }
+
+  async getSongsByGenre(genre: string): Promise<Song[]> {
+    return Array.from(this.songs.values()).filter(song => song.genre === genre);
+  }
+
+  async createSong(insertSong: InsertSong): Promise<Song> {
+    const id = randomUUID();
+    const song: Song = { ...insertSong, id };
+    this.songs.set(id, song);
+    return song;
+  }
+
+  async getImprovExercises(instrumentId?: string): Promise<ImprovExercise[]> {
+    const exercises = Array.from(this.improvExercises.values());
+    return instrumentId ? exercises.filter(ex => ex.instrumentId === instrumentId) : exercises;
+  }
+
+  async getImprovExercisesByKey(key: string): Promise<ImprovExercise[]> {
+    return Array.from(this.improvExercises.values()).filter(exercise => exercise.key === key);
+  }
+
+  async createImprovExercise(insertExercise: InsertImprovExercise): Promise<ImprovExercise> {
+    const id = randomUUID();
+    const exercise: ImprovExercise = { ...insertExercise, id };
+    this.improvExercises.set(id, exercise);
+    return exercise;
+  }
+
+  async getJazzStandards(): Promise<JazzStandard[]> {
+    return Array.from(this.jazzStandards.values());
+  }
+
+  async getJazzStandardsByKey(key: string): Promise<JazzStandard[]> {
+    return Array.from(this.jazzStandards.values()).filter(standard => 
+      standard.commonKeys.includes(key)
+    );
+  }
+
+  async createJazzStandard(insertStandard: InsertJazzStandard): Promise<JazzStandard> {
+    const id = randomUUID();
+    const standard: JazzStandard = { ...insertStandard, id };
+    this.jazzStandards.set(id, standard);
+    return standard;
+  }
+
+  async getClassicalPieces(): Promise<ClassicalPiece[]> {
+    return Array.from(this.classicalPieces.values());
+  }
+
+  async getClassicalPiecesByPeriod(period: string): Promise<ClassicalPiece[]> {
+    return Array.from(this.classicalPieces.values()).filter(piece => piece.period === period);
+  }
+
+  async createClassicalPiece(insertPiece: InsertClassicalPiece): Promise<ClassicalPiece> {
+    const id = randomUUID();
+    const piece: ClassicalPiece = { ...insertPiece, id };
+    this.classicalPieces.set(id, piece);
+    return piece;
   }
 }
 
