@@ -1,0 +1,153 @@
+import type { Express } from "express";
+import { createServer, type Server } from "http";
+import { storage } from "./storage";
+import { insertUserProgressSchema, insertPracticeSettingsSchema } from "@shared/schema";
+import { z } from "zod";
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  // Instruments
+  app.get("/api/instruments", async (req, res) => {
+    try {
+      const instruments = await storage.getInstruments();
+      res.json(instruments);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch instruments" });
+    }
+  });
+
+  // Lesson Paths
+  app.get("/api/instruments/:instrumentId/paths", async (req, res) => {
+    try {
+      const { instrumentId } = req.params;
+      const paths = await storage.getLessonPaths(instrumentId);
+      res.json(paths);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch lesson paths" });
+    }
+  });
+
+  // Lessons
+  app.get("/api/paths/:pathId/lessons", async (req, res) => {
+    try {
+      const { pathId } = req.params;
+      const lessons = await storage.getLessons(pathId);
+      res.json(lessons);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch lessons" });
+    }
+  });
+
+  app.get("/api/lessons/:lessonId", async (req, res) => {
+    try {
+      const { lessonId } = req.params;
+      const lesson = await storage.getLesson(lessonId);
+      if (!lesson) {
+        return res.status(404).json({ message: "Lesson not found" });
+      }
+      res.json(lesson);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch lesson" });
+    }
+  });
+
+  // Chords
+  app.get("/api/chords", async (req, res) => {
+    try {
+      const { root } = req.query;
+      let chords;
+      if (root && typeof root === 'string') {
+        chords = await storage.getChordsByRoot(root);
+      } else {
+        chords = await storage.getChords();
+      }
+      res.json(chords);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch chords" });
+    }
+  });
+
+  // Scales
+  app.get("/api/scales", async (req, res) => {
+    try {
+      const { root } = req.query;
+      let scales;
+      if (root && typeof root === 'string') {
+        scales = await storage.getScalesByRoot(root);
+      } else {
+        scales = await storage.getScales();
+      }
+      res.json(scales);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch scales" });
+    }
+  });
+
+  // Songs
+  app.get("/api/songs", async (req, res) => {
+    try {
+      const { key } = req.query;
+      let songs;
+      if (key && typeof key === 'string') {
+        songs = await storage.getSongsByKey(key);
+      } else {
+        songs = await storage.getSongs();
+      }
+      res.json(songs);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch songs" });
+    }
+  });
+
+  // User Progress (simplified for demo - in real app would need authentication)
+  app.get("/api/users/:userId/progress", async (req, res) => {
+    try {
+      const { userId } = req.params;
+      const progress = await storage.getUserProgress(userId);
+      res.json(progress);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch user progress" });
+    }
+  });
+
+  app.post("/api/users/:userId/progress", async (req, res) => {
+    try {
+      const { userId } = req.params;
+      const progressData = insertUserProgressSchema.parse({ ...req.body, userId });
+      const progress = await storage.updateUserProgress(progressData);
+      res.json(progress);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid progress data", errors: error.errors });
+      }
+      res.status(500).json({ message: "Failed to update progress" });
+    }
+  });
+
+  // Practice Settings
+  app.get("/api/users/:userId/settings", async (req, res) => {
+    try {
+      const { userId } = req.params;
+      const settings = await storage.getPracticeSettings(userId);
+      res.json(settings);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch practice settings" });
+    }
+  });
+
+  app.post("/api/users/:userId/settings", async (req, res) => {
+    try {
+      const { userId } = req.params;
+      const settingsData = insertPracticeSettingsSchema.parse({ ...req.body, userId });
+      const settings = await storage.updatePracticeSettings(settingsData);
+      res.json(settings);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid settings data", errors: error.errors });
+      }
+      res.status(500).json({ message: "Failed to update settings" });
+    }
+  });
+
+  const httpServer = createServer(app);
+  return httpServer;
+}
