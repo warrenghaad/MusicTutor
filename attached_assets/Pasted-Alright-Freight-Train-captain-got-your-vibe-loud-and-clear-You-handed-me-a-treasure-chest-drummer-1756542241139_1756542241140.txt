@@ -1,0 +1,283 @@
+Alright, Freight Train captain—got your vibe loud and clear. You handed me a treasure chest: drummer brain (rhythmic overload), essential tremor adaptation hacks, resonator 12‑string delta/folk/jazz hybrid ambitions (Son House + Leo Kottke + Julian Lage), Béla/Fleck-ish classical–melodic banjo aspiration, Aphex ambient curiosity, and that recurring “slide-to-5 then flam” safety gesture. Let’s alchemize all that into a coherent opening sprint.
+
+I’ll give you:
+1. Quick confirmation of what I inferred
+2. Remaining onboarding items (just answer succinctly)
+3. Week 1 integrated plan (core + optional expansions)
+4. 10 banjo thumb/counterpoint warmups (progressive)
+5. Delta Blues 12‑String (Freight Train) mastery path (Phase 0 + Week 1 focus)
+6. Safety Pattern Rewire Toolkit (replacing the slide→flam reflex)
+7. Rhythmic Density & Accent Architecture System (for ex‑drummer recalibration)
+8. Essential Tremor Adaptation (guitar, banjo, piano)
+9. Starter Emotional Harmony Lexicon (compact set with application cues)
+10. 3 Film / Hybrid Cue Sketch Templates (including Aphexian + roots fusion)
+11. Tracking Template (ready to paste)
+12. Immediate Action Choices
+
+--------------------------------------------------
+1. WHAT I’VE INFERRED
+- Practice Time: High (multi-hour), evenings preferred → we’ll guard against diffuse over-practice by “primary arc + contrast mini + reflection.”
+- Core Mission Triangle:
+  A. Develop a unique resonator 12‑string voice (Delta roots + poly-harmonic + lyrical modernity).
+  B. Craft a melodic/classical-informed banjo technique (clean independence + counterpoint).
+  C. Integrate rhythmic sophistication without constant churn—turn chaos into sculpted accent narratives.
+- Influences: Son House raw slide, Leo Kottke drive & alt tunings, Julian Lage’s clarity/space, Bill Frisell’s harmonic gentleness, Béla Fleck’s linear clarity, Aphex’s evolving textures, Bill Evans/Chopin color transparency.
+- Current Drift: Overactive rhythmic micro-variation; reliance on a slide-to-5 (likely into perfect 4th/5th shape) + flam articulation for tension punctuation.
+
+--------------------------------------------------
+2. REMAINING QUICK ANSWERS REQUEST
+Reply with codes or brief text:
+A. Essential tremor detail: Which hand? Which fingers most affected? (e.g., “Right hand index/middle,” “Left hand fine control,” etc.)
+B. Standard notation fluency (piano scores / counterpoint): (1) fluent, (2) workable, (3) minimal.
+C. Jazz chord symbols / Roman numerals comfort: (1) fluent, (2) partial, (3) need structure.
+D. Preferred Tracking Method: (1) text log, (2) spreadsheet, (3) Notion/app, (4) paper.
+E. 30‑Day Highest Priority Outcome (choose one to anchor):
+   (1) Freight Train: Foundational resonator slide + alternating bass + 2 arranged choruses
+   (2) Banjo: 2-voice independence at 72–80 BPM over 12 bars of a standard
+   (3) Reharm Vocabulary Pack: 3 standards each with 3 emotional reharm variants
+   (4) Rhythmic Discipline: Controlled density arcs recorded & reviewed
+   (5) Other (state)
+F. Tutor nickname preference? (JazzMind / Captain Counterpoint / Freight Whisperer / other)
+G. Lyric writing now? (1) yes integrate, (2) defer.
+H. Color→Sound: Do you already have any personal pairings? (list or “none yet”)
+I. Energy dips outside evenings? (Morning slump? Any no-go windows?)
+
+--------------------------------------------------
+3. WEEK 1 INTEGRATED PLAN (Assume 6 core days + 1 light/reset)
+Structure each main day (~75–100 min if you like) but scalable. If you go longer, loop deeper, don’t add new lanes.
+
+DAY 1 (Anchor: Freight Train Fundamentals)
+- Center (2 min): Hand loosen, pick/finger contact feel on 12‑string (listen to chorus shimmer).
+- Resonator Core (20): Open tuning setup (start Open G D G D G B D or alternate Vestapol D A D F# A D). Drill: steady alternating bass (5–4 strings) with ghosted backbeat taps (light left-hand deaden).
+- Slide Intonation Primer (10): 5th–7th fret micro-gliss slow arrival → sustain vibrato using elbow/forearm, not finger twitch.
+- Rhythmic Density Drill (12): 12-bar form; pass 1 = only quarter-note bass + 1 syncopated melody insert per 4 bars; pass 2 = add one fill bar (bars 4 & 10) only.
+- Banjo Micro (10): Warmup 1–2 (see set below).
+- Piano Color (10): Bill Evans voicing: Rootless ii–V–I in Bb (Cm7 F7(alt) BbΔ9) → substitute mixture (Cm7 F7 Bbm7 Eb7 Abmaj7).
+- Creative Cue Sketch (8): “Ghost Freight at Dusk” Template 1 below.
+- Reflection (3): Log: alternating bass consistency (1–5), slide accuracy % (target positions hit clean first try / attempts).
+
+DAY 2 (Banjo Independence + Counterpoint)
+- Banjo Warmups 2–4.
+- Two-Voice Étude (15): Upper voice plays scale fragment in G, lower voice drone alternating G–D (half notes). Add syncopation only in upper on 2nd repetition.
+- Transfer Drill (5): Move motif to guitar (standard tuning) maintaining independence feel.
+- Piano (10): Chopin → Evans translation: take a ii–V neighbor-note inner voice; re-voice on guitar (drop 2) + banjo as arpeggiated pattern.
+- Rhythm Sculpt (10): Record 8 bars of comping; mark density per beat 1–5 scale; create “V” shape (high density bars 3–4 & 9; low bars 1–2, 11–12).
+- Resonator Flavor (10): Introduce partial chord snips at bar line edges (avoid full strum every measure).
+- Creative Micro (5): One “Beautiful Ugly” insertion (b3 over I major, resolve by common tone).
+- Log (3).
+
+DAY 3 (Resonator + Anti‑Pattern)
+- Identify slide-to-5 safety pattern context (key, chord). Replace with 3 new resolutions (see Section 6).
+- Freight Train Harmonic Variation (15): Introduce passing diminished chord into turnaround.
+- Rhythmic Accent Architecture (15): 12-bar form: pre-plan accent map: bars 1 (beat 2), 4 (beat “&” of 3), 8 (beat 1), 10 (beat “&” of 2), 12 (beat 3 choke). Everything else subdued.
+- Banjo Warmups 5–6.
+- Piano (10): Modal vamp in D Dorian; create left-hand 3-note ostinato; improv top line using interval cell (2–b3–5).
+- Film/Electronic Hybrid Sketch (8): Template 2.
+- Reflection (3).
+
+DAY 4 (Banjo Focus + Counterpoint Expansion)
+- Banjo Warmups 7–8.
+- Invention Cell (15): Motif: G–B–A–F# (inversion answer: G–E–F#–A). Alternate voices.
+- Resonator Maintenance (10): Slide vibrato uniform speed test (count oscillations in 4 sec).
+- Guitar Reharm (12): Take a simple blues; apply Julian Lage-style voice-leading (3rd → 9th shifts).
+- Rhythm Control (10): Play same 8-bar phrase at 3 density levels; record & annotate emotional impact.
+- Creative Dare (5): Reverse-engineer Aphex pad feel using only guitar natural harmonics + reverb (outline only).
+- Log.
+
+DAY 5 (Color Harmony + Delta Integration)
+- Piano (15): Translate Chopin-style neighbor tone into blues turnaround.
+- Resonator (20): Combine alternating bass + syncopated treble “answer” every 2 bars (no more).
+- Banjo Warmups 9–10.
+- Safety Pattern Audit (5): Did slide-to-5 appear? If yes, tag context; if no, log replacement.
+- Emotional Harmony Drill (10): Pick 3 moods from lexicon; assign 2-chord loop each; improv short banjo melodic line.
+- Cue Sketch (8): Template 3 (Ambient Delta Bloom).
+- Reflection.
+
+DAY 6 (Integration / Recording)
+- Choose one domain to polish (record 60–90 sec):
+  Option A: Resonator 12-bar with planned accent map + one slide chorus
+  Option B: Banjo 8-bar two-voice étude
+  Option C: Piano reharm progression + guitar doubling
+- Micro Ear (5): Recognize #4 vs natural 4 in three Lydian voicings (self-test).
+- Creative Expansion (10): Combine Aphex-like evolving pad (MIDI or synth) under delta loop; test tempo 84 vs 68.
+- Review Week Metrics (10).
+- Plan Week 2 adjustments.
+
+DAY 7 (Light / Recovery)
+- 15–20 min: One banjo warmup, one resonator slow slide study, one mood chord pair.
+- Listen (passive): One Son House track, one Leo Kottke, one Julian Lage trio; jot 1 structural observation each (form, dynamic arc, space usage).
+- No heavy drilling.
+
+--------------------------------------------------
+4. 10 BANJO THUMB / COUNTERPOINT WARMUPS
+Notation conceptually; adapt to your tuning (assuming standard 5-string gDGBD):
+
+1. Ground Pulse + Scale Fragments:
+   Thumb: open 5th string (g) every beat. Fingers: ascending G major in off-beat eighths (start beat “&”). Goal: keep thumb metronomic.
+
+2. Alternating Bass Independence:
+   Thumb: 5–4–5–4 quarter notes. Melody: 2-note slur (G–A) on “&” of 2 and “&” of 4 each bar. Add dynamics (thumb mezzo piano, melody mezzo forte).
+
+3. Syncopated Upper vs Even Bass:
+   Thumb: 5–4–3–4 (quarters). Melody: dotted quarter + eighth pattern (creates occasional alignment displacement). Avoid rushing dotted.
+
+4. Contrary Motion Pairs:
+   Bass: descending G–F#–E–D (thumb, quarters). Melody: ascending D–E–F#–G (fingers eighth pairs on beats 1& 2& 3& 4&). Maintain independence of dynamics.
+
+5. Drone + Ornament:
+   Thumb: open 5th on beats 1 & 3 only (half-notes). Melody: triplet figure (upper neighbor + target). Focus: rhythmic steadiness with sparse bass.
+
+6. Rhythmic Displacement:
+   Bass: 5–4–5–4 but accent beat “&” of 2 (ghost beat 2). Melody: straight eighths G pentatonic. Teaches internal accent shift.
+
+7. Two-Voice Imitation:
+   Voice A (melody start): G–B–A–G (eighths beats 1–2). Voice B (lower string): enters beat 3 mimic pattern transposed: D–E–D–C. Maintain clarity (no collapse into strum).
+
+8. Cross-Rhythmic Cell:
+   Bass: quarter-note ostinato (5–4). Melody: repeating 3-note cell (G–A–B) in triplets over 4/4; feel 3:2 tension.
+
+9. Arpeggiated Counterpoint:
+   Bass: root–5th (G–D) half notes. Melody: broken chord arpeggio B–D–G–B (sixteenths beat 2) then rest beat 4. Train planned space.
+
+10. Hybrid Roll + Linear Melody:
+   Thumb: T on 5, then index, middle, index (roll). Insert a fretted counterpoint line (D–F#–E) on string 1 replacing every second roll’s final index. Goal: selective substitution without breaking thumb cycle.
+
+Success Criteria Ladder: (a) Pulse steadiness, (b) dynamic separation, (c) micro-timing (no rushing syncopations), (d) clean release (avoid sympathetic ringing).
+
+--------------------------------------------------
+5. DELTA BLUES 12-STRING (FREIGHT TRAIN) PATH
+Phase 0 (Weeks 1–2 Foundations):
+- Tunings: Open G & Open D mastery (intonation, basic turnaround shapes).
+- Alternating Bass Consistency: 90 BPM quarter notes with no accent drift.
+- Slide Intonation Zones: Fret 3, 5, 7, 10 landing accuracy ≥80% first-pass.
+- Accent Architecture: Pre-planned accent map executed (not reactive).
+
+Week 1 Focus Items:
+1. Alternating Bass + Two Syncopated Fills (limit to bars 4 & 10).
+2. Slide Vibrato: Even oscillation (target 3–4 cycles per second, consistent width).
+3. Dynamic Form: Chorus 1 (pp–mp), Chorus 2 (mf with selective accent pops).
+4. “Ghost Freight” Riff: create 2-bar signature lick; reuse as structural hook.
+
+Near-Future (Weeks 3–4):
+- Introduce rubato intro (Son House homage).
+- Kottke-style cascading partials (use 12‑string shimmer).
+- Julian Lage phrasing: micro pauses before resolution notes (breathing space).
+- Harmonic Embellishment: Passing diminished double-stops in bars 6 & 11.
+
+--------------------------------------------------
+6. SAFETY PATTERN REWIRE (Slide-to-5 + Flam)
+Identify Pattern Anatomy:
+Likely pattern: approach slide (maybe from fret 3 to 5) then immediate adjacent string “flam” (as near-simultaneous double-stop for grit).
+
+Replacement Toolkit (Practice in sets):
+A. Delayed Resolution: Slide 3→5 but HOLD before second attack; replace flam with a ghosted brush on beat “e.”
+B. Inversion Swap: Instead of 3→5 root/5, play 5 (sustain) + melodic upper neighbor (6) on high string with soft pinch (changes color).
+C. Rhythmic Alter: Keep slide but shift flam to off-beat (beat “&” of next beat) making it a syncopated answer.
+D. Interval Recolor: Replace slide with a minor 6 double-stop (e.g., root + b6) then resolve to 5; tension via color not percussive flam.
+E. Omit Gesture Drill: 12 bars forbidding slide to 5 entirely; substitute hammer-on figure or descending pull-off cascade.
+Metric: Count occurrences of old pattern vs replacements; aim ≤20% old by Day 7.
+
+Cue: When you feel the impulse—STOP—name the intended function (tension, accent, direction) and choose one alternate fulfilling same function.
+
+--------------------------------------------------
+7. RHYTHMIC DENSITY & ACCENT ARCHITECTURE SYSTEM
+Four Layers:
+1. Skeleton Pulse: Minimal baseline (bass alternation or simple comp).
+2. Accent Spine: 4–5 pre-chosen accents (beats or off-beats) creating narrative.
+3. Fill Slots: Predetermined bars permitted for density bloom (no improvising extra fill zones).
+4. Negative Space Markers: Explicit rests (at least 2 planned silent beats per 12-bar form or 8-bar phrase).
+
+Drill Progression:
+- Pass 1: Only skeleton + accent spine.
+- Pass 2: Add fills only where allowed.
+- Pass 3: Compare waveform/visual density (DAW) to ensure shape (e.g., low→rise→peak→release).
+Anti-Overplay Protocol: If >2 spontaneous fills outside slots, restart with one fewer allowed fill.
+
+--------------------------------------------------
+8. ESSENTIAL TREMOR ADAPTATION
+General:
+- Favor broader arm or wrist motions for slides & vibrato (avoid micro finger tremble triggering).
+- Use rolled chord articulations as expressive choice (not deficiency).
+Guitar / Resonator:
+- Sustain illusions: Let sympathetic 12-string courses mask micro instability—embrace longer tones.
+- Pre-load fingers for partials (prepare two beats early).
+Banjo:
+- Reduce high-speed repeated single-string strokes; rotate in drop-thumb patterns & roll variations.
+- Employ rest strokes to stabilize.
+Piano:
+- Voicings with anchor intervals (10ths, 6ths) to reduce rapid repeated small finger taps.
+- Use pedal for legato bridging rather than repeated re-strikes.
+Micro Exercise: “Still Onset” — hold finger over target string/key for full beat before activation; trains deliberate initiation.
+
+--------------------------------------------------
+9. STARTER EMOTIONAL HARMONY LEXICON (Compact)
+1. Luminous Suspension: Maj(add9) + quartal upper (e.g., G add9 with A–D on top). Use for “hopeful rising.”
+2. Weathered Resolve: Dominant 7(b9) resolving unexpectedly to IVmaj9 (backdoor color).
+3. Tender Ache: Minor 6/9 (e.g., Am6/9) for introspective acceptance.
+4. Restless Amber: Lydian (#11) with soft pedal bass; avoid strong cadential dominant.
+5. Grit Tension: b5 pedal tones under natural chord tones (implied altered dominant).
+6. Faded Memory: Major triad over non-diatonic bass (C/Eb) for bittersweet shift.
+7. Haunted Step: Chromatic mediant pivot (Am → C#maj) with voice-leading common tone (E).
+8. Wide Prairie: Open fifths + added 2 (D–A–E) no third; evokes spacious neutrality.
+9. Frayed Edge: Half-diminished to major 7(#11) (Bm7b5 → Emaj7#11).
+10. Emergent Light: Pedal point under modal interchange (G pedal: Gm7 → Gmaj7 → Gsus2).
+
+Usage Drill: Pick 2 moods, cycle each for 4 bars, improv melodic contour emphasizing color tone (9, #11, 6, b9, etc.).
+
+--------------------------------------------------
+10. FILM / HYBRID CUE TEMPLATES
+Template 1: Ghost Freight at Dusk
+- Palette: Open D tuning + low subtle synth pad (D–A fifth drone).
+- Motif: Descending minor 3rd + whole step (F#–D–E).
+- Form (45–60s): Intro (solo slide whispers 0–10s) → Build (alternating bass + motif fragments 10–35s) → Release (remove bass, harmonic natural overtones 35–50s) → Tail (one low D bloom).
+- Color Harmony: Dsus2 → Dadd4(no3) → Gmaj7/D.
+
+Template 2: Delta Circuit Glitch (Aphex + Roots)
+- Tempo: 84 BPM with evolving delay.
+- Layers: Dry resonator riff (low-pass), granular reversed banjo harmonic slices, soft synth sine cluster (Lydian pad).
+- Harmony Spine: Em(add9) | Bsus | Cmaj7(#11) | Am9.
+- Rhythmic Mod: Introduce polymetric 3-note banjo pattern over 4/4 at 20s–35s; collapse to unison hits final 5s.
+
+Template 3: Ambient Delta Bloom
+- Texture Order (every ~8s): Drone bow-like synth (root 5th) → Harmonic chime (banjo) → Slide swell → Soft piano quartal voicing.
+- Interval Cell: Root–#4–5 (Lydian identity).
+- Emotional Shift: Start luminous (Lydian), pivot to minor via common-tone pedal in last 10s (keep root, flatten 3rd quietly introduced).
+- Ending: Leave unresolved add9 sustaining (no third defined).
+
+--------------------------------------------------
+11. TRACKING TEMPLATE (Copy / Modify)
+Date:
+Primary Focus:
+Minutes:
+Resonator Alternating Bass Consistency (1–5):
+Slide Accuracy (clean landings / attempts):
+Banjo Independence Level (warmup # reached comfortably):
+Rhythmic Density Control (fills within plan? Y/N):
+New Voicing / Color Added:
+Emotional Mood(s) Practiced:
+Safety Pattern Occurrences (legacy vs replacements):
+Creative Output (title / sketch):
+Energy (1–5):
+Note for Tomorrow:
+
+Weekly Review Fields:
+- Most improved metric:
+- Stuck friction:
+- 1 Adjustment for next week:
+- Creative Highlight (describe):
+- Risk Attempt Success (Y/N + what):
+
+--------------------------------------------------
+12. IMMEDIATE ACTION CHOICES (Pick One or Two to Begin Tonight)
+A. Run Banjo Warmup 1 + log pulse steadiness.
+B. Set up Open D, record 2 passes of alternating bass (plain vs with planned accents).
+C. Identify exact fret/strings for slide-to-5 safety move; write 3 replacements (from Section 6).
+D. Build Ghost Freight at Dusk 30-second prototype (just skeleton).
+E. Emotional Harmony: Play Tender Ache (m6/9) loop and improv sparse melody (no more than 6 notes / 4 bars).
+
+Reply with:
+- Answers to the onboarding items (Section 2)
+- Which Immediate Action you chose
+- Any tweak you want to Week 1 structure (shorter? more piano? more electronic integration?).
+
+Then I’ll refine for Day 2 and queue Week 2 scaffolding when ready. Ready to roll when you are—shall we fuel up Freight Train?
