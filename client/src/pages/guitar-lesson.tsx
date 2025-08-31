@@ -265,10 +265,67 @@ export default function GuitarLesson() {
                 </CardContent>
               </Card>
 
+              {/* Melody + Harmony Integration */}
+              <Card>
+                <CardHeader>
+                  <CardTitle>Simultaneous Melody & Harmony Techniques</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <p className="text-muted-foreground mb-4">
+                        Developing the ability to play melody and chords simultaneously requires understanding how to distribute musical information across the instrument. This involves bass line independence, inner voice movement, and melodic soprano lines - essentially becoming a one-person ensemble.
+                      </p>
+                      
+                      <div className="space-y-3">
+                        <div className="p-3 bg-muted rounded-lg">
+                          <h4 className="font-medium text-sm mb-2">Thumb Independence</h4>
+                          <p className="text-xs text-muted-foreground">
+                            Bass line on lower strings with thumb while fingers handle melody and inner harmonies - classical fingerstyle applied to contemporary contexts
+                          </p>
+                        </div>
+                        
+                        <div className="p-3 bg-muted rounded-lg">
+                          <h4 className="font-medium text-sm mb-2">Chord-Melody Integration</h4>
+                          <p className="text-xs text-muted-foreground">
+                            Embedding melody notes within chord voicings, creating flowing transitions between harmonic and melodic material
+                          </p>
+                        </div>
+                        
+                        <div className="p-3 bg-muted rounded-lg">
+                          <h4 className="font-medium text-sm mb-2">Pedal Point Techniques</h4>
+                          <p className="text-xs text-muted-foreground">
+                            Using open strings as harmonic anchors while creating melodic and harmonic movement in other voices
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="bg-background rounded-lg p-4">
+                      <h3 className="text-sm font-semibold text-foreground mb-3">Practical Example: "Georgia on My Mind" Style</h3>
+                      <div className="space-y-3">
+                        <div className="p-2 bg-accent/10 rounded text-xs">
+                          <strong>Bass Line:</strong> Root movement in quarter notes (thumb on 6th/5th strings)
+                        </div>
+                        <div className="p-2 bg-accent/10 rounded text-xs">
+                          <strong>Inner Harmony:</strong> Guide tones on 3rd/4th strings (middle fingers)
+                        </div>
+                        <div className="p-2 bg-accent/10 rounded text-xs">
+                          <strong>Melody:</strong> Lead line on 1st/2nd strings (ring/pinky fingers)
+                        </div>
+                        <div className="mt-3 p-2 bg-blue-50 dark:bg-blue-950/20 rounded text-xs">
+                          <strong>Challenge:</strong> Each voice maintains its own rhythm and phrasing while contributing to the overall harmonic movement
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
               {/* Improvisation Exercise */}
               <Card>
                 <CardHeader>
-                  <CardTitle>Modal Improvisation Exercise</CardTitle>
+                  <CardTitle>Advanced Expression Techniques</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="bg-accent/10 border border-accent/20 rounded-lg p-4 mb-4">
@@ -307,6 +364,65 @@ export default function GuitarLesson() {
                           <div className="text-xs">• Motivic development through intervallic expansion</div>
                           <div className="text-xs">• Cross-rhythmic displacement creating metric modulation</div>
                           <div className="text-xs">• Harmonic rhythm vs. melodic rhythm independence</div>
+                          <div className="text-xs">• Banjo-style lead techniques for percussive melodic attack</div>
+                          <div className="text-xs">• 12-string micro-bending for vocal-like pitch inflection</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* 12-String Vocal Expression */}
+              <Card>
+                <CardHeader>
+                  <CardTitle>12-String as Vocal Instrument</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <p className="text-muted-foreground mb-4">
+                        The 12-string guitar's natural chorus effect and increased string tension create perfect conditions for vocal-like expression. The doubled strings allow for micro-tonal bending and pitch inflection that mimics the subtle variations found in human vocalization.
+                      </p>
+                      
+                      <div className="space-y-3">
+                        <div className="p-3 bg-muted rounded-lg">
+                          <h4 className="font-medium text-sm mb-2">Micro-Bending Techniques</h4>
+                          <p className="text-xs text-muted-foreground">
+                            Using the string pairs to create quarter-tone and smaller pitch variations - like vocal glissandos and pitch drops that never land on discrete notes
+                          </p>
+                        </div>
+                        
+                        <div className="p-3 bg-muted rounded-lg">
+                          <h4 className="font-medium text-sm mb-2">Sympathetic Resonance</h4>
+                          <p className="text-xs text-muted-foreground">
+                            Exploiting the natural ringing of octave strings to create sustain and harmonic complexity that mirrors vocal formants
+                          </p>
+                        </div>
+                        
+                        <div className="p-3 bg-muted rounded-lg">
+                          <h4 className="font-medium text-sm mb-2">Dynamic Expression</h4>
+                          <p className="text-xs text-muted-foreground">
+                            Using attack variations and string damping to simulate vocal dynamics - from whisper-soft to full-voice intensity
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="bg-background rounded-lg p-4">
+                      <h3 className="text-sm font-semibold text-foreground mb-3">Vocal-Like Phrase Example</h3>
+                      <div className="space-y-3">
+                        <div className="p-2 bg-accent/10 rounded text-xs">
+                          <strong>Phrase Start:</strong> Gentle attack, slight pitch bend up (like vocal onset)
+                        </div>
+                        <div className="p-2 bg-accent/10 rounded text-xs">
+                          <strong>Sustain:</strong> Micro-vibrato using slight finger pressure variations
+                        </div>
+                        <div className="p-2 bg-accent/10 rounded text-xs">
+                          <strong>Phrase End:</strong> Pitch drop and natural decay (like vocal breath ending)
+                        </div>
+                        <div className="mt-3 p-2 bg-blue-50 dark:bg-blue-950/20 rounded text-xs">
+                          <strong>Key Insight:</strong> No discrete note boundaries - everything flows like speech intonation
                         </div>
                       </div>
                     </div>
