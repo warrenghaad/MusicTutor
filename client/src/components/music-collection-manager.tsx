@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { ObjectUploader } from "./ObjectUploader";
-import { Music, FolderMusic, Search, Filter, Play, Heart, Clock, Calendar } from "lucide-react";
+import { Music, Folder, Search, Filter, Play, Heart, Clock, Calendar } from "lucide-react";
 
 interface MusicFile {
   id: string;
@@ -230,7 +230,7 @@ export default function MusicCollectionManager() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center space-x-2">
-            <FolderMusic className="w-6 h-6 text-primary" />
+            <Folder className="w-6 h-6 text-primary" />
             <span>Your Music Collection</span>
           </CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -245,7 +245,7 @@ export default function MusicCollectionManager() {
             acceptedFileTypes={[".mp3", ".wav", ".flac", ".m4a", ".aac", ".ogg"]}
           >
             <div className="flex items-center space-x-2">
-              <FolderMusic className="w-4 h-4" />
+              <Folder className="w-4 h-4" />
               <span>Upload Music Files</span>
             </div>
           </ObjectUploader>
