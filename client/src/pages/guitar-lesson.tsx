@@ -99,44 +99,60 @@ export default function GuitarLesson() {
               {/* Fretboard Theory Section */}
               <Card>
                 <CardHeader>
-                  <CardTitle>Fretboard Geography & Position Playing</CardTitle>
+                  <CardTitle>Harmonic Topology & Voice Leading Architecture</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
                       <p className="text-muted-foreground mb-4">
-                        {content.theory}
+                        Exploring how the guitar's inherent tuning system creates both limitations and opportunities for sophisticated harmonic movement. The B-string's major third break fundamentally alters voice leading possibilities, creating asymmetric pathways that mirror the complexity found in Bach's keyboard writing when adapted to fretted instruments.
                       </p>
                       <div className="space-y-3">
-                        {content.concepts?.map((concept: string, index: number) => (
-                          <div key={index} className="flex items-center space-x-3 p-3 bg-muted rounded-lg">
-                            <div className="w-2 h-2 bg-primary rounded-full"></div>
-                            <span className="font-medium text-sm">{concept}</span>
-                          </div>
-                        ))}
+                        <div className="flex items-center space-x-3 p-3 bg-muted rounded-lg">
+                          <div className="w-2 h-2 bg-primary rounded-full"></div>
+                          <span className="font-medium text-sm">Neo-Riemannian transformations mapped to fretboard geometry</span>
+                        </div>
+                        <div className="flex items-center space-x-3 p-3 bg-muted rounded-lg">
+                          <div className="w-2 h-2 bg-primary rounded-full"></div>
+                          <span className="font-medium text-sm">Chromatic mediant relationships through cross-string voice leading</span>
+                        </div>
+                        <div className="flex items-center space-x-3 p-3 bg-muted rounded-lg">
+                          <div className="w-2 h-2 bg-primary rounded-full"></div>
+                          <span className="font-medium text-sm">Quartal/quintal harmonies exploiting open string resonances</span>
+                        </div>
+                        <div className="flex items-center space-x-3 p-3 bg-muted rounded-lg">
+                          <div className="w-2 h-2 bg-primary rounded-full"></div>
+                          <span className="font-medium text-sm">Hexatonic cycles revealing hidden symmetries in standard tuning</span>
+                        </div>
                       </div>
                     </div>
                     
-                    {/* Interactive Position Diagram */}
+                    {/* Advanced Harmonic Analysis */}
                     <div className="bg-background rounded-lg p-4">
-                      <h3 className="text-sm font-semibold text-foreground mb-3">CAGED Position I (C Shape)</h3>
+                      <h3 className="text-sm font-semibold text-foreground mb-3">Chromatic Planing & Parallel Motion Studies</h3>
                       <div className="relative">
-                        <div className="grid grid-cols-5 gap-1 mb-2">
-                          {/* Fret positions */}
-                          <div className="text-xs text-center text-muted-foreground">3rd</div>
-                          <div className="text-xs text-center text-muted-foreground">5th</div>
-                          <div className="text-xs text-center text-muted-foreground">7th</div>
-                          <div className="text-xs text-center text-muted-foreground">9th</div>
-                          <div className="text-xs text-center text-muted-foreground">12th</div>
+                        <div className="grid grid-cols-4 gap-1 mb-2">
+                          <div className="text-xs text-center text-muted-foreground">I7</div>
+                          <div className="text-xs text-center text-muted-foreground">♭II7</div>
+                          <div className="text-xs text-center text-muted-foreground">ii7</div>
+                          <div className="text-xs text-center text-muted-foreground">♭III7</div>
                         </div>
-                        <div className="grid grid-cols-5 gap-1">
-                          <div className="h-8 border border-border rounded flex items-center justify-center text-xs bg-primary text-primary-foreground font-bold">R</div>
-                          <div className="h-8 border border-border rounded flex items-center justify-center text-xs bg-accent text-accent-foreground font-bold">3</div>
-                          <div className="h-8 border border-border rounded flex items-center justify-center text-xs bg-chart-2 text-white font-bold">5</div>
-                          <div className="h-8 border border-border rounded flex items-center justify-center text-xs bg-chart-3 text-accent-foreground font-bold">7</div>
-                          <div className="h-8 border border-border rounded flex items-center justify-center text-xs bg-primary text-primary-foreground font-bold">R</div>
+                        <div className="grid grid-cols-4 gap-1 mb-3">
+                          <div className="h-8 border border-border rounded flex items-center justify-center text-xs bg-blue-600 text-white font-bold">Δ7</div>
+                          <div className="h-8 border border-border rounded flex items-center justify-center text-xs bg-red-600 text-white font-bold">7</div>
+                          <div className="h-8 border border-border rounded flex items-center justify-center text-xs bg-green-600 text-white font-bold">m7</div>
+                          <div className="h-8 border border-border rounded flex items-center justify-center text-xs bg-purple-600 text-white font-bold">Δ7</div>
                         </div>
-                        <div className="text-xs text-muted-foreground mt-2 text-center">Root • 3rd • 5th • 7th intervals across positions</div>
+                        <div className="text-xs text-muted-foreground mb-2 text-center">Chromatic planing preserving voice leading economy</div>
+                        
+                        <div className="space-y-2 text-xs">
+                          <div className="p-2 bg-muted rounded">
+                            <strong>Investigation:</strong> How semitonal voice leading creates smooth motion between distant harmonic areas
+                          </div>
+                          <div className="p-2 bg-muted rounded">
+                            <strong>Application:</strong> Debussy-inspired parallel harmonies adapted to guitar fingering constraints
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -152,8 +168,8 @@ export default function GuitarLesson() {
                   <div className="bg-accent/10 border border-accent/20 rounded-lg p-4 mb-4">
                     <div className="flex items-center justify-between mb-3">
                       <div>
-                        <p className="text-accent-foreground font-medium mb-1">Dorian Mode Exploration</p>
-                        <p className="text-sm text-muted-foreground">Practice improvising over minor ii-V progressions using D Dorian</p>
+                        <p className="text-accent-foreground font-medium mb-1">Advanced Harmonic Superimposition</p>
+                        <p className="text-sm text-muted-foreground">Explore polyharmonic concepts over static harmony using voice leading and chromatic approach patterns</p>
                       </div>
                       <Button className="flex items-center space-x-2" data-testid="button-play-backing">
                         <span>▶</span>
@@ -163,27 +179,28 @@ export default function GuitarLesson() {
                     
                     <div className="grid md:grid-cols-3 gap-4">
                       <div className="bg-background rounded-lg p-3">
-                        <h4 className="font-medium text-sm mb-2">Chord Progression</h4>
+                        <h4 className="font-medium text-sm mb-2">Harmonic Context</h4>
                         <div className="space-y-1">
-                          <div className="text-sm font-mono">Dm7 | G7 |</div>
-                          <div className="text-sm font-mono">Dm7 | G7 |</div>
+                          <div className="text-sm font-mono">CΔ7#11 | CΔ7#11 |</div>
+                          <div className="text-sm font-mono">Static harmony exploiting upper extensions</div>
                         </div>
                       </div>
                       
                       <div className="bg-background rounded-lg p-3">
-                        <h4 className="font-medium text-sm mb-2">Recommended Scales</h4>
+                        <h4 className="font-medium text-sm mb-2">Superimposition Concepts</h4>
                         <div className="space-y-1">
-                          <div className="text-sm">D Dorian (over Dm7)</div>
-                          <div className="text-sm">G Mixolydian (over G7)</div>
+                          <div className="text-sm">F#7alt (tritone sub)</div>
+                          <div className="text-sm">Em/D polytonal layers</div>
+                          <div className="text-sm">Chromatic approach patterns</div>
                         </div>
                       </div>
                       
                       <div className="bg-background rounded-lg p-3">
-                        <h4 className="font-medium text-sm mb-2">Focus Areas</h4>
+                        <h4 className="font-medium text-sm mb-2">Investigation Areas</h4>
                         <div className="space-y-1">
-                          <div className="text-xs">• Modal characteristic tones</div>
-                          <div className="text-xs">• Melodic development</div>
-                          <div className="text-xs">• Rhythmic variety</div>
+                          <div className="text-xs">• Motivic development through intervallic expansion</div>
+                          <div className="text-xs">• Cross-rhythmic displacement creating metric modulation</div>
+                          <div className="text-xs">• Harmonic rhythm vs. melodic rhythm independence</div>
                         </div>
                       </div>
                     </div>
@@ -191,16 +208,16 @@ export default function GuitarLesson() {
                 </CardContent>
               </Card>
 
-              {/* Fretboard Navigation Exercise */}
+              {/* Pattern Understanding Exercise */}
               <Card>
                 <CardHeader>
-                  <CardTitle>Fretboard Navigation Exercises</CardTitle>
+                  <CardTitle>Understanding Why Patterns Work</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="bg-accent/10 border border-accent/20 rounded-lg p-4 mb-4">
-                    <p className="text-accent-foreground font-medium mb-2">Position-Based Practice</p>
+                    <p className="text-accent-foreground font-medium mb-2">Advanced Harmonic Investigations</p>
                     <p className="text-sm text-muted-foreground">
-                      Master these exercises to develop fluency across the entire fretboard. Focus on clean position shifts and melodic continuity.
+                      Exploring sophisticated relationships between harmonic motion and melodic construction. These investigations assume fluency with traditional harmonic concepts and focus on extending harmonic language through instrumental-specific techniques.
                     </p>
                   </div>
                   
