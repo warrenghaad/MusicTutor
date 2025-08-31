@@ -1,0 +1,15 @@
+Key,Emotional Character/Transformation,Usage Suggestions,Famous Example
+C - Dbmaj7 - F,Mysterious, lush, and slightly surreal,Great for intros or outros, setting a dreamy mood,"Clair de Lune" (Debussy) - dreamy, impressionistic sound
+C - Am - Ab - G,Dramatic, yearning, with a sense of resolution,Use in ballads or cinematic moments,"My Way" (Frank Sinatra) - dramatic and nostalgic
+C - Bb - F - Ab,Nostalgic, bittersweet, with a sense of finality,Perfect for a reflective middle section or ending,"Space Oddity" (David Bowie) - bittersweet and reflective
+C - Eb - Ab - Bb,Epic, triumphant, with a soaring quality,Use in climactic moments or to build tension,"Across the Stars" (Star Wars: Attack of the Clones) - sweeping and majestic
+Dm - F#dim - C,Suspenseful, uneasy, with a sudden resolution,Ideal for transitions or adding intrigue,"The Pink Panther Theme" (Henry Mancini) - playful suspense
+C - Bb - Db - G,Bold, adventurous, with a sense of unexpected movement,Great for jazz or fusion solos, creating a sense of exploration,"A Night in Tunisia" (Dizzy Gillespie) - adventurous and bold
+C - Ab - Dm - G,Romantic, rich, with a sense of longing,Use in a bridge or chorus to heighten emotions,"My Funny Valentine" (Jazz Standard) - romantic and longing
+Eb - Ab - C - G,Uplifting, majestic, with a sense of resolution,Ideal for a powerful ending or an inspiring section,"Don’t Stop Believin’" (Journey) - uplifting and anthemic
+C - Db - Eb - F,Mystical, ascending, with a sense of wonder,Use for intros or to create a magical atmosphere,"Pure Imagination" (Willy Wonka & the Chocolate Factory) - magical and dreamy
+C - Bb - Ab - Gb,Dark, brooding, with a sense of descent,Perfect for moody or introspective pieces,"The Imperial March" (Star Wars) - dark and ominous
+C - F#dim - F - Bb,Tense, unresolved, with a hint of mystery,Works well in suspenseful or experimental sections,"Eleanor Rigby" (The Beatles) - tense and mysterious
+Ab - Bb - C,Heroic, ascending, with a sense of triumph,Great for building up to a big resolution or climax,"Man of Steel Theme" (Hans Zimmer) - heroic and triumphant
+C - Eb - F - Bb,Bright, playful, with a sense of quirkiness,Use in upbeat and whimsical compositions,"Here Comes the Sun" (The Beatles) - bright and uplifting
+C - Gb - F - G,Edgy, modern, with a sense of tension and release,Perfect for jazz-fusion or experimental genres,"Giant Steps" (John Coltrane) - edgy and complex
