@@ -2,7 +2,8 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { ObjectStorageService } from "./objectStorage";
-import { insertUserProgressSchema, insertPracticeSettingsSchema } from "@shared/schema";
+import { insertUserProgressSchema, insertPracticeSettingsSchema, insertNasDeviceSchema, insertNasMusicFileSchema } from "@shared/schema";
+import { nasService } from "./nasService";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -253,6 +254,214 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch recent tracks" });
+    }
+  });
+
+  // NAS Device Management
+  app.get("/api/nas-devices", async (req, res) => {
+    try {
+      const userId = "default-user"; // In a real app, get from authentication
+      const devices = await storage.getNasDevices(userId);
+      res.json(devices);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch NAS devices" });
+    }
+  });
+
+  app.post("/api/nas-devices", async (req, res) => {
+    try {
+      const deviceData = insertNasDeviceSchema.parse(req.body);
+      
+      // Test connection first
+      const canConnect = await nasService.testConnection(deviceData);
+      if (!canConnect) {
+        return res.status(400).json({ error: "Cannot connect to NAS device. Please check your settings." });
+      }
+      
+      const device = await storage.createNasDevice({
+        ...deviceData,
+        userId: "default-user" // In a real app, get from authentication
+      });
+      
+      res.json(device);
+    } catch (error) {
+      console.error("Error creating NAS device:", error);
+      res.status(500).json({ error: "Failed to create NAS device" });
+    }
+  });
+
+  app.put("/api/nas-devices/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const updates = req.body;
+      const device = await storage.updateNasDevice(id, updates);
+      res.json(device);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to update NAS device" });
+    }
+  });
+
+  app.delete("/api/nas-devices/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      await nasService.disconnectFromNas(id);
+      const deleted = await storage.deleteNasDevice(id);
+      res.json({ success: deleted });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to delete NAS device" });
+    }
+  });
+
+  // NAS Connection Management
+  app.post("/api/nas-devices/:id/connect", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const device = await storage.getNasDevice(id);
+      if (!device) {
+        return res.status(404).json({ error: "NAS device not found" });
+      }
+
+      const connected = await nasService.connectToNas(device);
+      if (connected) {
+        await storage.updateNasDevice(id, { lastConnected: new Date() });
+        res.json({ connected: true });
+      } else {
+        res.status(500).json({ error: "Failed to connect to NAS device" });
+      }
+    } catch (error) {
+      res.status(500).json({ error: "Failed to connect to NAS device" });
+    }
+  });
+
+  app.post("/api/nas-devices/:id/disconnect", async (req, res) => {
+    try {
+      const { id } = req.params;
+      await nasService.disconnectFromNas(id);
+      res.json({ connected: false });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to disconnect from NAS device" });
+    }
+  });
+
+  app.get("/api/nas-devices/:id/status", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const connected = nasService.isConnected(id);
+      res.json({ connected });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to check connection status" });
+    }
+  });
+
+  // NAS File Browser
+  app.get("/api/nas-devices/:id/browse", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { path = "" } = req.query;
+      
+      if (!nasService.isConnected(id)) {
+        const device = await storage.getNasDevice(id);
+        if (!device) {
+          return res.status(404).json({ error: "NAS device not found" });
+        }
+        await nasService.connectToNas(device);
+      }
+
+      const files = await nasService.listDirectory(id, path as string);
+      res.json(files);
+    } catch (error) {
+      console.error("Error browsing NAS:", error);
+      res.status(500).json({ error: "Failed to browse NAS directory" });
+    }
+  });
+
+  // NAS Music File Scanning
+  app.post("/api/nas-devices/:id/scan", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { path = "" } = req.body;
+      
+      const device = await storage.getNasDevice(id);
+      if (!device) {
+        return res.status(404).json({ error: "NAS device not found" });
+      }
+
+      if (!nasService.isConnected(id)) {
+        await nasService.connectToNas(device);
+      }
+
+      const musicFiles = await nasService.scanMusicFiles(id, path || device.musicPath || "");
+      
+      // Save discovered files to storage
+      const savedFiles = [];
+      for (const file of musicFiles) {
+        const saved = await storage.createNasMusicFile(file);
+        savedFiles.push(saved);
+      }
+
+      res.json({ scanned: savedFiles.length, files: savedFiles });
+    } catch (error) {
+      console.error("Error scanning music files:", error);
+      res.status(500).json({ error: "Failed to scan music files" });
+    }
+  });
+
+  // NAS Music Files
+  app.get("/api/nas-music-files", async (req, res) => {
+    try {
+      const { nasDeviceId, search } = req.query;
+      
+      if (search && typeof search === 'string') {
+        const files = await storage.searchNasMusicFiles("default-user", search);
+        res.json(files);
+      } else if (nasDeviceId && typeof nasDeviceId === 'string') {
+        const files = await storage.getNasMusicFiles(nasDeviceId);
+        res.json(files);
+      } else {
+        // Get all files for user's devices
+        const devices = await storage.getNasDevices("default-user");
+        const allFiles = [];
+        for (const device of devices) {
+          const files = await storage.getNasMusicFiles(device.id);
+          allFiles.push(...files);
+        }
+        res.json(allFiles);
+      }
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch music files" });
+    }
+  });
+
+  // Stream music file from NAS
+  app.get("/api/nas-music-files/:id/stream", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const musicFile = await storage.getNasMusicFile(id);
+      if (!musicFile) {
+        return res.status(404).json({ error: "Music file not found" });
+      }
+
+      if (!nasService.isConnected(musicFile.nasDeviceId)) {
+        const device = await storage.getNasDevice(musicFile.nasDeviceId);
+        if (!device) {
+          return res.status(404).json({ error: "NAS device not found" });
+        }
+        await nasService.connectToNas(device);
+      }
+
+      const stream = await nasService.getFileStream(musicFile.nasDeviceId, musicFile.filePath);
+      
+      // Set appropriate headers for audio streaming
+      res.set({
+        'Content-Type': `audio/${musicFile.fileFormat}`,
+        'Accept-Ranges': 'bytes',
+        'Cache-Control': 'private, max-age=3600'
+      });
+
+      stream.pipe(res);
+    } catch (error) {
+      console.error("Error streaming music file:", error);
+      res.status(500).json({ error: "Failed to stream music file" });
     }
   });
 

@@ -12,6 +12,7 @@ import RecordingPage from "@/pages/recording";
 import TransformationsPage from "@/pages/transformations";
 import PracticePage from "@/pages/practice";
 import CollectionPage from "@/pages/collection";
+import NasPage from "@/pages/nas";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -26,6 +27,7 @@ function Router() {
       <Route path="/transformations" component={TransformationsPage} />
       <Route path="/practice" component={PracticePage} />
       <Route path="/collection" component={CollectionPage} />
+      <Route path="/nas" component={NasPage} />
       <Route component={NotFound} />
     </Switch>
   );

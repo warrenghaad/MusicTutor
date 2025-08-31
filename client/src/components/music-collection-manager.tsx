@@ -4,7 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { ObjectUploader } from "./ObjectUploader";
-import { Music, Folder, Search, Filter, Play, Heart, Clock, Calendar } from "lucide-react";
+import { Music, Folder, Search, Filter, Play, Heart, Clock, Calendar, Server, Link } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { Link as RouterLink } from "wouter";
 
 interface MusicFile {
   id: string;
@@ -37,6 +39,15 @@ export default function MusicCollectionManager() {
   const [currentlyListening, setCurrentlyListening] = useState<SpotifyTrack | null>(null);
   const [recentTracks, setRecentTracks] = useState<SpotifyTrack[]>([]);
   const [isConnectedToSpotify, setIsConnectedToSpotify] = useState(false);
+
+  // Fetch NAS devices and music files
+  const { data: nasDevices = [] } = useQuery({
+    queryKey: ["/api/nas-devices"],
+  });
+
+  const { data: nasMusicFiles = [] } = useQuery({
+    queryKey: ["/api/nas-music-files"],
+  });
 
   // Mock Spotify data for demonstration
   useEffect(() => {
@@ -116,6 +127,14 @@ export default function MusicCollectionManager() {
 
   const filteredFiles = uploadedFiles.filter(file => {
     const matchesSearch = file.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                         file.artist?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                         file.album?.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesGenre = !selectedGenre || file.genre === selectedGenre;
+    return matchesSearch && matchesGenre;
+  });
+
+  const filteredNasFiles = nasMusicFiles.filter((file: any) => {
+    const matchesSearch = (file.title || file.fileName).toLowerCase().includes(searchQuery.toLowerCase()) ||
                          file.artist?.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          file.album?.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesGenre = !selectedGenre || file.genre === selectedGenre;
@@ -226,6 +245,55 @@ export default function MusicCollectionManager() {
         </Card>
       )}
 
+      {/* NAS Integration */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center justify-between">
+            <div className="flex items-center space-x-2">
+              <Server className="w-6 h-6 text-primary" />
+              <span>NAS Music Collection</span>
+            </div>
+            <RouterLink href="/nas">
+              <Button variant="outline" size="sm" data-testid="button-configure-nas">
+                <Link className="w-4 h-4 mr-2" />
+                Configure NAS
+              </Button>
+            </RouterLink>
+          </CardTitle>
+          <p className="text-sm text-muted-foreground">
+            Access your music collection directly from your Network Attached Storage devices
+          </p>
+        </CardHeader>
+        <CardContent>
+          {nasDevices.length === 0 ? (
+            <div className="text-center py-6">
+              <Server className="w-12 h-12 mx-auto mb-4 opacity-50" />
+              <p className="text-muted-foreground mb-4">No NAS devices configured</p>
+              <RouterLink href="/nas">
+                <Button data-testid="button-setup-nas">
+                  <Server className="w-4 h-4 mr-2" />
+                  Set Up NAS
+                </Button>
+              </RouterLink>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="font-medium">{nasDevices.length} NAS device(s) configured</p>
+                  <p className="text-sm text-muted-foreground">{nasMusicFiles.length} music files available</p>
+                </div>
+                <RouterLink href="/nas">
+                  <Button variant="outline" size="sm" data-testid="button-manage-nas">
+                    Manage
+                  </Button>
+                </RouterLink>
+              </div>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
       {/* Upload Music Collection */}
       <Card>
         <CardHeader>
@@ -253,7 +321,7 @@ export default function MusicCollectionManager() {
       </Card>
 
       {/* Collection Browser */}
-      {uploadedFiles.length > 0 && (
+      {(uploadedFiles.length > 0 || filteredNasFiles.length > 0) && (
         <Card>
           <CardHeader>
             <CardTitle>Browse Collection</CardTitle>
@@ -273,6 +341,7 @@ export default function MusicCollectionManager() {
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
+              {/* Local uploaded files */}
               {filteredFiles.map((file) => (
                 <div key={file.id} className="flex items-center justify-between p-3 border rounded-lg">
                   <div className="flex items-center space-x-3">
@@ -295,6 +364,35 @@ export default function MusicCollectionManager() {
                       Analyze
                     </Button>
                     <Button size="sm" data-testid={`button-practice-file-${file.id}`}>
+                      Practice
+                    </Button>
+                  </div>
+                </div>
+              ))}
+              
+              {/* NAS music files */}
+              {filteredNasFiles.map((file: any) => (
+                <div key={file.id} className="flex items-center justify-between p-3 border rounded-lg">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-10 h-10 bg-gradient-to-br from-purple-400 to-pink-500 rounded flex items-center justify-center">
+                      <Server className="w-4 h-4 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-medium">{file.title || file.fileName}</h4>
+                      <p className="text-sm text-muted-foreground">
+                        {file.artist && `${file.artist} • `}
+                        <span className="flex items-center">
+                          <Calendar className="w-3 h-3 mr-1" />
+                          From NAS • {file.fileFormat?.toUpperCase()}
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Button size="sm" variant="outline" data-testid={`button-analyze-nas-${file.id}`}>
+                      Analyze
+                    </Button>
+                    <Button size="sm" data-testid={`button-practice-nas-${file.id}`}>
                       Practice
                     </Button>
                   </div>

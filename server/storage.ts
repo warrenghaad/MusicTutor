@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Instrument, type LessonPath, type Lesson, type Chord, type Scale, type Song, type UserProgress, type PracticeSettings, type ImprovExercise, type JazzStandard, type ClassicalPiece, type InsertLesson, type InsertChord, type InsertUserProgress, type InsertPracticeSettings, type InsertSong, type InsertImprovExercise, type InsertJazzStandard, type InsertClassicalPiece } from "@shared/schema";
+import { type User, type InsertUser, type Instrument, type LessonPath, type Lesson, type Chord, type Scale, type Song, type UserProgress, type PracticeSettings, type ImprovExercise, type JazzStandard, type ClassicalPiece, type InsertLesson, type InsertChord, type InsertUserProgress, type InsertPracticeSettings, type InsertSong, type InsertImprovExercise, type InsertJazzStandard, type InsertClassicalPiece, type NasDevice, type NasMusicFile, type InsertNasDevice, type InsertNasMusicFile } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -41,6 +41,21 @@ export interface IStorage {
   
   getPracticeSettings(userId: string): Promise<PracticeSettings | undefined>;
   updatePracticeSettings(settings: InsertPracticeSettings): Promise<PracticeSettings>;
+  
+  // NAS device management
+  getNasDevices(userId: string): Promise<NasDevice[]>;
+  getNasDevice(id: string): Promise<NasDevice | undefined>;
+  createNasDevice(device: InsertNasDevice): Promise<NasDevice>;
+  updateNasDevice(id: string, device: Partial<NasDevice>): Promise<NasDevice>;
+  deleteNasDevice(id: string): Promise<boolean>;
+  
+  // NAS music files
+  getNasMusicFiles(nasDeviceId: string): Promise<NasMusicFile[]>;
+  getNasMusicFile(id: string): Promise<NasMusicFile | undefined>;
+  createNasMusicFile(file: InsertNasMusicFile): Promise<NasMusicFile>;
+  updateNasMusicFile(id: string, file: Partial<NasMusicFile>): Promise<NasMusicFile>;
+  deleteNasMusicFile(id: string): Promise<boolean>;
+  searchNasMusicFiles(userId: string, query: string): Promise<NasMusicFile[]>;
 }
 
 export class MemStorage implements IStorage {
@@ -56,6 +71,8 @@ export class MemStorage implements IStorage {
   private classicalPieces: Map<string, ClassicalPiece>;
   private userProgress: Map<string, UserProgress>;
   private practiceSettings: Map<string, PracticeSettings>;
+  private nasDevices: Map<string, NasDevice>;
+  private nasMusicFiles: Map<string, NasMusicFile>;
 
   constructor() {
     this.users = new Map();
@@ -70,6 +87,8 @@ export class MemStorage implements IStorage {
     this.classicalPieces = new Map();
     this.userProgress = new Map();
     this.practiceSettings = new Map();
+    this.nasDevices = new Map();
+    this.nasMusicFiles = new Map();
     
     this.initializeData();
   }
@@ -470,6 +489,89 @@ export class MemStorage implements IStorage {
     const piece: ClassicalPiece = { ...insertPiece, id };
     this.classicalPieces.set(id, piece);
     return piece;
+  }
+
+  // NAS device management
+  async getNasDevices(userId: string): Promise<NasDevice[]> {
+    return Array.from(this.nasDevices.values()).filter(device => device.userId === userId);
+  }
+
+  async getNasDevice(id: string): Promise<NasDevice | undefined> {
+    return this.nasDevices.get(id);
+  }
+
+  async createNasDevice(insertDevice: InsertNasDevice): Promise<NasDevice> {
+    const id = randomUUID();
+    const device: NasDevice = { 
+      ...insertDevice, 
+      id,
+      lastConnected: null,
+      createdAt: new Date()
+    };
+    this.nasDevices.set(id, device);
+    return device;
+  }
+
+  async updateNasDevice(id: string, updateData: Partial<NasDevice>): Promise<NasDevice> {
+    const existing = this.nasDevices.get(id);
+    if (!existing) {
+      throw new Error(`NAS device ${id} not found`);
+    }
+    const updated: NasDevice = { ...existing, ...updateData };
+    this.nasDevices.set(id, updated);
+    return updated;
+  }
+
+  async deleteNasDevice(id: string): Promise<boolean> {
+    return this.nasDevices.delete(id);
+  }
+
+  // NAS music files
+  async getNasMusicFiles(nasDeviceId: string): Promise<NasMusicFile[]> {
+    return Array.from(this.nasMusicFiles.values()).filter(file => file.nasDeviceId === nasDeviceId);
+  }
+
+  async getNasMusicFile(id: string): Promise<NasMusicFile | undefined> {
+    return this.nasMusicFiles.get(id);
+  }
+
+  async createNasMusicFile(insertFile: InsertNasMusicFile): Promise<NasMusicFile> {
+    const id = randomUUID();
+    const file: NasMusicFile = { 
+      ...insertFile, 
+      id,
+      lastScanned: new Date()
+    };
+    this.nasMusicFiles.set(id, file);
+    return file;
+  }
+
+  async updateNasMusicFile(id: string, updateData: Partial<NasMusicFile>): Promise<NasMusicFile> {
+    const existing = this.nasMusicFiles.get(id);
+    if (!existing) {
+      throw new Error(`NAS music file ${id} not found`);
+    }
+    const updated: NasMusicFile = { ...existing, ...updateData };
+    this.nasMusicFiles.set(id, updated);
+    return updated;
+  }
+
+  async deleteNasMusicFile(id: string): Promise<boolean> {
+    return this.nasMusicFiles.delete(id);
+  }
+
+  async searchNasMusicFiles(userId: string, query: string): Promise<NasMusicFile[]> {
+    const userDevices = await this.getNasDevices(userId);
+    const deviceIds = userDevices.map(d => d.id);
+    
+    const lowerQuery = query.toLowerCase();
+    return Array.from(this.nasMusicFiles.values()).filter(file => 
+      deviceIds.includes(file.nasDeviceId) &&
+      (file.title?.toLowerCase().includes(lowerQuery) ||
+       file.artist?.toLowerCase().includes(lowerQuery) ||
+       file.album?.toLowerCase().includes(lowerQuery) ||
+       file.fileName.toLowerCase().includes(lowerQuery))
+    );
   }
 }
 

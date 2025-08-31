@@ -128,6 +128,42 @@ export const practiceSettings = pgTable("practice_settings", {
   practiceGoal: integer("practice_goal").default(30), // daily goal in minutes
 });
 
+export const nasDevices = pgTable("nas_devices", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  name: text("name").notNull(),
+  hostname: text("hostname").notNull(),
+  port: integer("port").default(445), // SMB default port
+  protocol: text("protocol").notNull(), // "smb", "nfs", "ftp"
+  username: text("username"),
+  password: text("password"), // encrypted
+  domain: text("domain"),
+  shareName: text("share_name"),
+  musicPath: text("music_path"), // path to music folder on NAS
+  isActive: boolean("is_active").default(true),
+  lastConnected: timestamp("last_connected"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const nasMusicFiles = pgTable("nas_music_files", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  nasDeviceId: varchar("nas_device_id").references(() => nasDevices.id).notNull(),
+  filePath: text("file_path").notNull(),
+  fileName: text("file_name").notNull(),
+  fileSize: integer("file_size"),
+  title: text("title"),
+  artist: text("artist"),
+  album: text("album"),
+  genre: text("genre"),
+  duration: integer("duration"), // in seconds
+  bitrate: integer("bitrate"),
+  sampleRate: integer("sample_rate"),
+  fileFormat: text("file_format"), // "mp3", "flac", "wav", etc.
+  lastModified: timestamp("last_modified"),
+  lastScanned: timestamp("last_scanned").defaultNow(),
+  isAvailable: boolean("is_available").default(true),
+});
+
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
   createdAt: true,
@@ -165,6 +201,17 @@ export const insertClassicalPieceSchema = createInsertSchema(classicalPieces).om
   id: true,
 });
 
+export const insertNasDeviceSchema = createInsertSchema(nasDevices).omit({
+  id: true,
+  lastConnected: true,
+  createdAt: true,
+});
+
+export const insertNasMusicFileSchema = createInsertSchema(nasMusicFiles).omit({
+  id: true,
+  lastScanned: true,
+});
+
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 export type Instrument = typeof instruments.$inferSelect;
@@ -186,3 +233,7 @@ export type InsertSong = z.infer<typeof insertSongSchema>;
 export type InsertImprovExercise = z.infer<typeof insertImprovExerciseSchema>;
 export type InsertJazzStandard = z.infer<typeof insertJazzStandardSchema>;
 export type InsertClassicalPiece = z.infer<typeof insertClassicalPieceSchema>;
+export type NasDevice = typeof nasDevices.$inferSelect;
+export type NasMusicFile = typeof nasMusicFiles.$inferSelect;
+export type InsertNasDevice = z.infer<typeof insertNasDeviceSchema>;
+export type InsertNasMusicFile = z.infer<typeof insertNasMusicFileSchema>;

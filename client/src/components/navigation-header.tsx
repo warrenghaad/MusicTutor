@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { Music, Guitar, Piano, Search, Bell, User } from "lucide-react";
+import { Music, Guitar, Piano, Search, Bell, User, Server, Folder } from "lucide-react";
 
 interface NavigationHeaderProps {
   activeInstrument?: string;
@@ -52,6 +52,26 @@ export default function NavigationHeader({ activeInstrument }: NavigationHeaderP
                 >
                   <Music className="w-4 h-4" />
                   <span>Banjo</span>
+                </Button>
+              </Link>
+              <Link href="/collection">
+                <Button 
+                  variant="ghost"
+                  className="flex items-center space-x-2"
+                  data-testid="button-nav-collection"
+                >
+                  <Folder className="w-4 h-4" />
+                  <span>Collection</span>
+                </Button>
+              </Link>
+              <Link href="/nas">
+                <Button 
+                  variant="ghost"
+                  className="flex items-center space-x-2"
+                  data-testid="button-nav-nas"
+                >
+                  <Server className="w-4 h-4" />
+                  <span>NAS</span>
                 </Button>
               </Link>
             </nav>
