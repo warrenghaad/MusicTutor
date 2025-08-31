@@ -7,6 +7,7 @@ import Dashboard from "@/pages/dashboard";
 import GuitarLesson from "@/pages/guitar-lesson";
 import PianoLesson from "@/pages/piano-lesson";
 import BanjoLesson from "@/pages/banjo-lesson";
+import ProgressionsPage from "@/pages/progressions";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -16,6 +17,7 @@ function Router() {
       <Route path="/guitar/:lessonId?" component={GuitarLesson} />
       <Route path="/piano/:lessonId?" component={PianoLesson} />
       <Route path="/banjo/:lessonId?" component={BanjoLesson} />
+      <Route path="/progressions" component={ProgressionsPage} />
       <Route component={NotFound} />
     </Switch>
   );
