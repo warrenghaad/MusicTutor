@@ -1,6 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { ObjectStorageService } from "./objectStorage";
 import { insertUserProgressSchema, insertPracticeSettingsSchema } from "@shared/schema";
 import { z } from "zod";
 
@@ -188,6 +189,70 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(pieces);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch classical pieces" });
+    }
+  });
+
+  // Object Storage routes for music collection
+  app.post("/api/objects/upload", async (req, res) => {
+    try {
+      const objectStorageService = new ObjectStorageService();
+      const uploadURL = await objectStorageService.getObjectEntityUploadURL();
+      res.json({ uploadURL });
+    } catch (error) {
+      console.error("Error getting upload URL:", error);
+      res.status(500).json({ error: "Failed to get upload URL" });
+    }
+  });
+
+  // Serve uploaded music files
+  app.get("/objects/:objectPath(*)", async (req, res) => {
+    try {
+      const objectStorageService = new ObjectStorageService();
+      const objectFile = await objectStorageService.getObjectEntityFile(req.path);
+      objectStorageService.downloadObject(objectFile, res);
+    } catch (error) {
+      console.error("Error serving object:", error);
+      res.status(404).json({ error: "File not found" });
+    }
+  });
+
+  // Spotify API proxy endpoints (for when user provides API keys)
+  app.get("/api/spotify/currently-playing", async (req, res) => {
+    try {
+      // This would use Spotify API with user's token
+      // For now, return mock data
+      res.json({
+        is_playing: true,
+        item: {
+          name: "Mad World",
+          artists: [{ name: "Gary Jules" }],
+          album: { name: "Trading Snakeoil for Wolftickets" },
+          duration_ms: 243000
+        }
+      });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch current track" });
+    }
+  });
+
+  app.get("/api/spotify/recent-tracks", async (req, res) => {
+    try {
+      // This would use Spotify API with user's token
+      res.json({
+        items: [
+          {
+            track: {
+              name: "Black Hole Sun",
+              artists: [{ name: "Soundgarden" }],
+              album: { name: "Superunknown" },
+              duration_ms: 317000
+            },
+            played_at: new Date(Date.now() - 3600000).toISOString()
+          }
+        ]
+      });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch recent tracks" });
     }
   });
 

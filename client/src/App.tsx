@@ -11,6 +11,7 @@ import ProgressionsPage from "@/pages/progressions";
 import RecordingPage from "@/pages/recording";
 import TransformationsPage from "@/pages/transformations";
 import PracticePage from "@/pages/practice";
+import CollectionPage from "@/pages/collection";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -24,6 +25,7 @@ function Router() {
       <Route path="/recording" component={RecordingPage} />
       <Route path="/transformations" component={TransformationsPage} />
       <Route path="/practice" component={PracticePage} />
+      <Route path="/collection" component={CollectionPage} />
       <Route component={NotFound} />
     </Switch>
   );
