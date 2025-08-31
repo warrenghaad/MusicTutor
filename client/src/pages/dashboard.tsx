@@ -1,10 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
 import NavigationHeader from "@/components/navigation-header";
 import { Link } from "wouter";
-import { Music, Guitar, Piano, Clock, TrendingUp, BookOpen, Target } from "lucide-react";
+import { Music, Guitar, Piano, Heart, Lightbulb, Compass, BookOpen, Play } from "lucide-react";
 import type { Instrument } from "@shared/schema";
 
 export default function Dashboard() {
@@ -12,12 +11,17 @@ export default function Dashboard() {
     queryKey: ["/api/instruments"],
   });
 
-  const mockProgress = {
-    dailyGoal: 30,
-    timeSpent: 22,
-    lessonsCompleted: 4,
-    totalLessons: 6,
-    weeklyStreak: 5,
+  const getJourneyDescription = (instrumentName: string) => {
+    switch (instrumentName) {
+      case "guitar":
+        return "Explore the fretboard as a canvas for expression and improvisation";
+      case "piano":
+        return "Discover harmonic relationships and voice leading for emotional depth";
+      case "banjo":
+        return "Transform melodies into arrangements that speak your musical language";
+      default:
+        return "Find your unique voice through musical exploration";
+    }
   };
 
   if (isLoading) {
@@ -38,105 +42,84 @@ export default function Dashboard() {
     <div className="min-h-screen bg-background">
       <NavigationHeader />
       
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Welcome Section */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-foreground mb-2">Welcome back to MusicMind</h1>
-          <p className="text-lg text-muted-foreground">Continue your musical journey across multiple instruments</p>
-        </div>
-
-        {/* Progress Overview */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Today's Practice</CardTitle>
-              <Clock className="h-4 w-4 text-muted-foreground" />
+      <main className="max-w-6xl mx-auto p-6">
+        {/* Hero Section with Overarching Theme */}
+        <div className="text-center mb-12">
+          <h1 className="text-4xl font-bold text-foreground mb-4" data-testid="text-dashboard-title">
+            MusicMind
+          </h1>
+          <p className="text-xl text-muted-foreground mb-8" data-testid="text-dashboard-subtitle">
+            Musical Expression Through Understanding
+          </p>
+          
+          {/* Unified Musical Concepts */}
+          <Card className="max-w-4xl mx-auto mb-8">
+            <CardHeader>
+              <CardTitle className="flex items-center justify-center space-x-2">
+                <Compass className="w-6 h-6 text-primary" />
+                <span>Your Musical Journey</span>
+              </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{mockProgress.timeSpent} min</div>
-              <Progress value={(mockProgress.timeSpent / mockProgress.dailyGoal) * 100} className="mt-2" />
-              <p className="text-xs text-muted-foreground mt-2">
-                {mockProgress.dailyGoal - mockProgress.timeSpent} min remaining
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Lessons Completed</CardTitle>
-              <BookOpen className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{mockProgress.lessonsCompleted}/{mockProgress.totalLessons}</div>
-              <Progress value={(mockProgress.lessonsCompleted / mockProgress.totalLessons) * 100} className="mt-2" />
-              <p className="text-xs text-muted-foreground mt-2">
-                {mockProgress.totalLessons - mockProgress.lessonsCompleted} lessons left today
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Weekly Streak</CardTitle>
-              <TrendingUp className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{mockProgress.weeklyStreak} days</div>
-              <p className="text-xs text-muted-foreground mt-2">Keep it up!</p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Daily Goal</CardTitle>
-              <Target className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{Math.round((mockProgress.timeSpent / mockProgress.dailyGoal) * 100)}%</div>
-              <p className="text-xs text-muted-foreground mt-2">On track for today</p>
+              <div className="grid md:grid-cols-3 gap-6">
+                <div className="text-center">
+                  <Heart className="w-8 h-8 text-primary mx-auto mb-3" />
+                  <h3 className="font-semibold mb-2">Expression & Therapy</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Use music to articulate feelings and find pathways through emotional landscapes
+                  </p>
+                </div>
+                <div className="text-center">
+                  <Lightbulb className="w-8 h-8 text-primary mx-auto mb-3" />
+                  <h3 className="font-semibold mb-2">Understanding Connections</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Discover how harmony, melody, and rhythm interconnect across all instruments
+                  </p>
+                </div>
+                <div className="text-center">
+                  <Compass className="w-8 h-8 text-primary mx-auto mb-3" />
+                  <h3 className="font-semibold mb-2">Personal Path</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Follow your unique musical arc, guided by curiosity rather than metrics
+                  </p>
+                </div>
+              </div>
             </CardContent>
           </Card>
         </div>
 
-        {/* Instruments Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        {/* Instruments as Musical Paths */}
+        <div className="grid md:grid-cols-3 gap-6 mb-12">
           {instruments?.map((instrument) => (
-            <Card key={instrument.id} className="lesson-card cursor-pointer hover:shadow-lg transition-all">
-              <CardHeader>
-                <div className="flex items-center space-x-3">
-                  <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
-                    {instrument.name === 'guitar' && <Guitar className="w-6 h-6 text-primary-foreground" />}
-                    {instrument.name === 'piano' && <Piano className="w-6 h-6 text-primary-foreground" />}
-                    {instrument.name === 'banjo' && <Music className="w-6 h-6 text-primary-foreground" />}
-                  </div>
-                  <div>
-                    <CardTitle className="text-xl">{instrument.displayName}</CardTitle>
-                    <p className="text-sm text-muted-foreground">Continue learning</p>
+            <Card key={instrument.id} className="hover:shadow-lg transition-shadow">
+              <CardHeader className="text-center">
+                <div className="flex justify-center text-primary mb-4">
+                  <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
+                    {instrument.name === 'guitar' && <Guitar className="w-8 h-8" />}
+                    {instrument.name === 'piano' && <Piano className="w-8 h-8" />}
+                    {instrument.name === 'banjo' && <Music className="w-8 h-8" />}
                   </div>
                 </div>
+                <CardTitle className="capitalize" data-testid={`text-${instrument.id}-title`}>
+                  {instrument.displayName}
+                </CardTitle>
               </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <div className="bg-muted rounded-lg p-3">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm text-muted-foreground">Current Progress</span>
-                      <span className="text-sm font-medium">3/8 lessons</span>
-                    </div>
-                    <Progress value={37.5} className="h-2" />
-                  </div>
-                  
-                  <div className="space-y-2">
-                    <p className="text-sm font-medium">Next Lesson:</p>
-                    <p className="text-sm text-muted-foreground">
-                      {instrument.name === 'guitar' && "Chord Construction & Intervals"}
-                      {instrument.name === 'piano' && "Scale Patterns & Fingering"}
-                      {instrument.name === 'banjo' && "Pop Song Arrangements"}
-                    </p>
-                  </div>
-                  
+              <CardContent className="space-y-4">
+                <p className="text-sm text-muted-foreground text-center">
+                  {getJourneyDescription(instrument.name)}
+                </p>
+                
+                <div className="text-center space-y-2">
                   <Link href={`/${instrument.name}`}>
-                    <Button className="w-full" data-testid={`button-start-${instrument.name}`}>
-                      Continue Learning
+                    <Button className="w-full" data-testid={`button-explore-${instrument.id}`}>
+                      <Compass className="w-4 h-4 mr-2" />
+                      Begin Exploration
+                    </Button>
+                  </Link>
+                  <Link href={`/${instrument.name}/lessons`}>
+                    <Button variant="outline" className="w-full" data-testid={`button-concepts-${instrument.id}`}>
+                      <BookOpen className="w-4 h-4 mr-2" />
+                      Musical Concepts
                     </Button>
                   </Link>
                 </div>
@@ -145,30 +128,48 @@ export default function Dashboard() {
           ))}
         </div>
 
-        {/* Quick Actions */}
+        {/* Musical Connections */}
         <Card>
           <CardHeader>
-            <CardTitle>Quick Practice Tools</CardTitle>
-            <p className="text-sm text-muted-foreground">Jump into practice with these essential tools</p>
+            <CardTitle className="text-center">Connecting Musical Ideas</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <Button variant="outline" className="h-20 flex flex-col space-y-2" data-testid="button-metronome">
-                <Clock className="w-6 h-6" />
-                <span className="text-sm">Metronome</span>
-              </Button>
-              <Button variant="outline" className="h-20 flex flex-col space-y-2" data-testid="button-chord-library">
-                <Music className="w-6 h-6" />
-                <span className="text-sm">Chord Library</span>
-              </Button>
-              <Button variant="outline" className="h-20 flex flex-col space-y-2" data-testid="button-song-library">
-                <BookOpen className="w-6 h-6" />
-                <span className="text-sm">Song Library</span>
-              </Button>
-              <Button variant="outline" className="h-20 flex flex-col space-y-2" data-testid="button-progress">
-                <TrendingUp className="w-6 h-6" />
-                <span className="text-sm">Progress</span>
-              </Button>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="space-y-4">
+                <h3 className="font-semibold flex items-center">
+                  <Heart className="w-5 h-5 text-primary mr-2" />
+                  Today's Musical Mood
+                </h3>
+                <div className="space-y-2">
+                  <Button variant="outline" className="w-full justify-start" data-testid="button-contemplative">
+                    Contemplative - Minor keys & slower tempos
+                  </Button>
+                  <Button variant="outline" className="w-full justify-start" data-testid="button-energetic">
+                    Energetic - Rhythmic patterns & modal scales
+                  </Button>
+                  <Button variant="outline" className="w-full justify-start" data-testid="button-exploratory">
+                    Exploratory - Improvisation & harmonic discovery
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="space-y-4">
+                <h3 className="font-semibold flex items-center">
+                  <Lightbulb className="w-5 h-5 text-primary mr-2" />
+                  Universal Music Concepts
+                </h3>
+                <div className="space-y-2 text-sm">
+                  <div className="p-3 bg-muted rounded-lg">
+                    <strong>Voice Leading:</strong> How melodies move between chords across piano, guitar, and banjo
+                  </div>
+                  <div className="p-3 bg-muted rounded-lg">
+                    <strong>Modal Colors:</strong> Emotional qualities that transcend instruments
+                  </div>
+                  <div className="p-3 bg-muted rounded-lg">
+                    <strong>Rhythmic Feel:</strong> Pulse and groove as universal musical language
+                  </div>
+                </div>
+              </div>
             </div>
           </CardContent>
         </Card>

@@ -6,7 +6,6 @@ import PracticeTools from "@/components/practice-tools";
 import ChordBuilder from "@/components/chord-builder";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
 import { ChevronLeft, ChevronRight, Save, CheckCircle } from "lucide-react";
 import type { Lesson, LessonPath } from "@shared/schema";
 
@@ -91,8 +90,7 @@ export default function GuitarLesson() {
               </p>
               <div className="flex items-center space-x-4 mt-4">
                 <span className="text-sm text-muted-foreground">Duration: {lesson.duration} min</span>
-                <Progress value={35} className="w-32" />
-                <span className="text-sm text-muted-foreground">35% complete</span>
+                <span className="text-sm text-accent-foreground">• Exploring fretboard geography</span>
               </div>
             </div>
 

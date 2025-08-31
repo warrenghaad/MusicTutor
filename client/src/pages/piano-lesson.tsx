@@ -5,7 +5,6 @@ import LessonSidebar from "@/components/lesson-sidebar";
 import PracticeTools from "@/components/practice-tools";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
 import { Piano, Music, Play, ChevronRight } from "lucide-react";
 import type { Lesson, LessonPath } from "@shared/schema";
 
@@ -88,8 +87,7 @@ export default function PianoLesson() {
               </p>
               <div className="flex items-center space-x-4 mt-4">
                 <span className="text-sm text-muted-foreground">Duration: {lesson.duration} min</span>
-                <Progress value={60} className="w-32" />
-                <span className="text-sm text-muted-foreground">60% complete</span>
+                <span className="text-sm text-accent-foreground">• Exploring harmonic relationships</span>
               </div>
             </div>
 

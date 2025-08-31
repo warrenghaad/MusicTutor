@@ -5,7 +5,6 @@ import LessonSidebar from "@/components/lesson-sidebar";
 import PracticeTools from "@/components/practice-tools";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
 import { Music, Users, Play, ChevronRight, FileMusic, Download } from "lucide-react";
 import type { Lesson, LessonPath, Song, ClassicalPiece } from "@shared/schema";
 
@@ -97,8 +96,7 @@ export default function BanjoLesson() {
               </p>
               <div className="flex items-center space-x-4 mt-4">
                 <span className="text-sm text-muted-foreground">Duration: {lesson.duration} min</span>
-                <Progress value={45} className="w-32" />
-                <span className="text-sm text-muted-foreground">45% complete</span>
+                <span className="text-sm text-accent-foreground">• Arranging musical stories</span>
               </div>
             </div>
 
