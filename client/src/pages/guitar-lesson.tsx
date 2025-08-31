@@ -8,10 +8,27 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChevronLeft, ChevronRight, Save, CheckCircle } from "lucide-react";
 import type { Lesson, LessonPath } from "@shared/schema";
+import { audioEngine } from "@/utils/audioEngine";
 
 export default function GuitarLesson() {
   const params = useParams();
   const lessonId = params.lessonId || "fretboard-exploration";
+
+  const handlePlayProgression = async (chords: string[]) => {
+    try {
+      await audioEngine.playProgression(chords, 80, '1n');
+    } catch (error) {
+      console.error('Audio playback error:', error);
+    }
+  };
+
+  const handlePlayChord = async (chord: string) => {
+    try {
+      await audioEngine.playChord(chord, '2n');
+    } catch (error) {
+      console.error('Audio playback error:', error);
+    }
+  };
 
   const { data: lesson, isLoading: lessonLoading } = useQuery<Lesson>({
     queryKey: ["/api/lessons", lessonId],
@@ -251,12 +268,52 @@ export default function GuitarLesson() {
                         <div className="mt-3 space-y-2">
                           <div className="text-xs font-medium">Emotional Transformation Examples:</div>
                           <div className="p-2 bg-blue-50 dark:bg-blue-950/20 rounded text-xs">
-                            <strong>C (bass) → Db (bass), G (soprano) → Ab (soprano)</strong><br/>
-                            Creates the "mysterious, lush" quality through chromatic voice leading in both registers
+                            <div className="flex items-center justify-between">
+                              <div>
+                                <strong>C - Dbmaj7 - F</strong><br/>
+                                "Mysterious, lush" quality (Clair de Lune style)
+                              </div>
+                              <Button 
+                                size="sm" 
+                                variant="outline"
+                                onClick={() => handlePlayProgression(['C', 'Dbmaj7', 'F'])}
+                                data-testid="button-play-mysterious"
+                              >
+                                ▶
+                              </Button>
+                            </div>
                           </div>
                           <div className="p-2 bg-purple-50 dark:bg-purple-950/20 rounded text-xs">
-                            <strong>C (bass) → Ab (bass), E (soprano) → C (soprano)</strong><br/>
-                            "Romantic, rich" transformation through dramatic bass leap and soprano resolution
+                            <div className="flex items-center justify-between">
+                              <div>
+                                <strong>C - Ab - Dm - G</strong><br/>
+                                "Romantic, rich" with longing quality
+                              </div>
+                              <Button 
+                                size="sm" 
+                                variant="outline"
+                                onClick={() => handlePlayProgression(['C', 'Ab', 'Dm', 'G'])}
+                                data-testid="button-play-romantic"
+                              >
+                                ▶
+                              </Button>
+                            </div>
+                          </div>
+                          <div className="p-2 bg-green-50 dark:bg-green-950/20 rounded text-xs">
+                            <div className="flex items-center justify-between">
+                              <div>
+                                <strong>C - Bb - Ab - Gb</strong><br/>
+                                "Dark, brooding" descending transformation
+                              </div>
+                              <Button 
+                                size="sm" 
+                                variant="outline"
+                                onClick={() => handlePlayProgression(['C', 'Bb', 'Ab', 'Gb'])}
+                                data-testid="button-play-dark"
+                              >
+                                ▶
+                              </Button>
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -334,7 +391,11 @@ export default function GuitarLesson() {
                         <p className="text-accent-foreground font-medium mb-1">Advanced Harmonic Superimposition</p>
                         <p className="text-sm text-muted-foreground">Explore polyharmonic concepts over static harmony using voice leading and chromatic approach patterns</p>
                       </div>
-                      <Button className="flex items-center space-x-2" data-testid="button-play-backing">
+                      <Button 
+                        className="flex items-center space-x-2" 
+                        data-testid="button-play-backing"
+                        onClick={() => handlePlayProgression(['CΔ7#11', 'CΔ7#11', 'CΔ7#11', 'CΔ7#11'])}
+                      >
                         <span>▶</span>
                         <span>Play Backing</span>
                       </Button>
