@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Instrument, type LessonPath, type Lesson, type Chord, type Scale, type Song, type UserProgress, type PracticeSettings, type ImprovExercise, type JazzStandard, type ClassicalPiece, type InsertLesson, type InsertChord, type InsertUserProgress, type InsertPracticeSettings, type InsertSong, type InsertImprovExercise, type InsertJazzStandard, type InsertClassicalPiece, type NasDevice, type NasMusicFile, type InsertNasDevice, type InsertNasMusicFile } from "@shared/schema";
+import { type User, type InsertUser, type Instrument, type LessonPath, type Lesson, type Chord, type Scale, type Song, type UserProgress, type PracticeSettings, type ImprovExercise, type JazzStandard, type ClassicalPiece, type InsertLesson, type InsertChord, type InsertUserProgress, type InsertPracticeSettings, type InsertSong, type InsertImprovExercise, type InsertJazzStandard, type InsertClassicalPiece, type NasDevice, type NasMusicFile, type InsertNasDevice, type InsertNasMusicFile, type DailyAssignment, type InsertDailyAssignment } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -56,6 +56,15 @@ export interface IStorage {
   updateNasMusicFile(id: string, file: Partial<NasMusicFile>): Promise<NasMusicFile>;
   deleteNasMusicFile(id: string): Promise<boolean>;
   searchNasMusicFiles(userId: string, query: string): Promise<NasMusicFile[]>;
+  
+  // Daily assignments
+  getDailyAssignments(userId: string): Promise<DailyAssignment[]>;
+  getDailyAssignment(id: string): Promise<DailyAssignment | undefined>;
+  getDailyAssignmentForDate(userId: string, date: string): Promise<DailyAssignment | undefined>;
+  createDailyAssignment(assignment: InsertDailyAssignment): Promise<DailyAssignment>;
+  updateDailyAssignment(id: string, assignment: Partial<DailyAssignment>): Promise<DailyAssignment>;
+  deleteDailyAssignment(id: string): Promise<boolean>;
+  getWeeklyAssignments(userId: string, startDate: string): Promise<DailyAssignment[]>;
 }
 
 export class MemStorage implements IStorage {
@@ -73,6 +82,7 @@ export class MemStorage implements IStorage {
   private practiceSettings: Map<string, PracticeSettings>;
   private nasDevices: Map<string, NasDevice>;
   private nasMusicFiles: Map<string, NasMusicFile>;
+  private dailyAssignments: Map<string, DailyAssignment>;
 
   constructor() {
     this.users = new Map();
@@ -89,6 +99,7 @@ export class MemStorage implements IStorage {
     this.practiceSettings = new Map();
     this.nasDevices = new Map();
     this.nasMusicFiles = new Map();
+    this.dailyAssignments = new Map();
     
     this.initializeData();
   }
@@ -572,6 +583,62 @@ export class MemStorage implements IStorage {
        file.album?.toLowerCase().includes(lowerQuery) ||
        file.fileName.toLowerCase().includes(lowerQuery))
     );
+  }
+
+  // Daily assignments implementation
+  async getDailyAssignments(userId: string): Promise<DailyAssignment[]> {
+    return Array.from(this.dailyAssignments.values()).filter(assignment => assignment.userId === userId);
+  }
+
+  async getDailyAssignment(id: string): Promise<DailyAssignment | undefined> {
+    return this.dailyAssignments.get(id);
+  }
+
+  async getDailyAssignmentForDate(userId: string, date: string): Promise<DailyAssignment | undefined> {
+    return Array.from(this.dailyAssignments.values()).find(assignment => 
+      assignment.userId === userId && assignment.date === date
+    );
+  }
+
+  async createDailyAssignment(assignment: InsertDailyAssignment): Promise<DailyAssignment> {
+    const id = randomUUID();
+    const newAssignment: DailyAssignment = {
+      id,
+      ...assignment,
+      completed: false,
+      timeSpent: 0,
+      completedAt: null,
+      createdAt: new Date(),
+    };
+    this.dailyAssignments.set(id, newAssignment);
+    return newAssignment;
+  }
+
+  async updateDailyAssignment(id: string, updateData: Partial<DailyAssignment>): Promise<DailyAssignment> {
+    const existing = this.dailyAssignments.get(id);
+    if (!existing) {
+      throw new Error(`Daily assignment ${id} not found`);
+    }
+    const updated: DailyAssignment = { ...existing, ...updateData };
+    this.dailyAssignments.set(id, updated);
+    return updated;
+  }
+
+  async deleteDailyAssignment(id: string): Promise<boolean> {
+    return this.dailyAssignments.delete(id);
+  }
+
+  async getWeeklyAssignments(userId: string, startDate: string): Promise<DailyAssignment[]> {
+    const start = new Date(startDate);
+    const end = new Date(start);
+    end.setDate(start.getDate() + 7);
+    
+    return Array.from(this.dailyAssignments.values()).filter(assignment => {
+      const assignmentDate = new Date(assignment.date);
+      return assignment.userId === userId && 
+             assignmentDate >= start && 
+             assignmentDate < end;
+    }).sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
   }
 }
 

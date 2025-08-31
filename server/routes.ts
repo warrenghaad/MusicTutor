@@ -465,6 +465,152 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Daily assignments routes
+  app.get("/api/daily-assignments", async (req, res) => {
+    try {
+      const userId = "user1"; // For demo purposes
+      const assignments = await storage.getDailyAssignments(userId);
+      res.json(assignments);
+    } catch (error) {
+      console.error("Error fetching daily assignments:", error);
+      res.status(500).json({ error: "Failed to fetch daily assignments" });
+    }
+  });
+
+  app.get("/api/daily-assignments/:date", async (req, res) => {
+    try {
+      const { date } = req.params;
+      const userId = "user1"; // For demo purposes
+      const assignment = await storage.getDailyAssignmentForDate(userId, date);
+      
+      if (!assignment) {
+        // Create a demo assignment for today if none exists
+        if (date === new Date().toISOString().split('T')[0]) {
+          const todayAssignment = await storage.createDailyAssignment({
+            userId,
+            date,
+            instrumentId: "guitar",
+            title: "Fretboard Exploration",
+            description: "Practice chord transitions and explore the relationship between chord shapes and scales",
+            exerciseType: "practice",
+            estimatedDuration: 25,
+            difficulty: "intermediate",
+            concepts: ["chord shapes", "scale patterns", "fretboard mapping"],
+          });
+          res.json(todayAssignment);
+        } else {
+          res.json(null);
+        }
+      } else {
+        res.json(assignment);
+      }
+    } catch (error) {
+      console.error("Error fetching daily assignment:", error);
+      res.status(500).json({ error: "Failed to fetch daily assignment" });
+    }
+  });
+
+  app.get("/api/daily-assignments/week", async (req, res) => {
+    try {
+      const userId = "user1"; // For demo purposes
+      const today = new Date();
+      const startOfWeek = new Date(today);
+      startOfWeek.setDate(today.getDate() - today.getDay()); // Start from Sunday
+      
+      const assignments = await storage.getWeeklyAssignments(userId, startOfWeek.toISOString().split('T')[0]);
+      
+      // If no assignments exist, create a demo week
+      if (assignments.length === 0) {
+        const demoAssignments = [
+          {
+            userId,
+            date: new Date(startOfWeek.getTime() + 1 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+            instrumentId: "guitar",
+            title: "Chord Progressions",
+            description: "Practice I-V-vi-IV progression in multiple keys",
+            exerciseType: "practice",
+            estimatedDuration: 20,
+            difficulty: "beginner",
+            concepts: ["chord progressions", "key signatures"],
+          },
+          {
+            userId,
+            date: new Date(startOfWeek.getTime() + 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+            instrumentId: "piano",
+            title: "Scale Practice",
+            description: "Major and minor scales with proper fingering",
+            exerciseType: "lesson",
+            estimatedDuration: 30,
+            difficulty: "beginner",
+            concepts: ["scales", "fingering", "technique"],
+          },
+          {
+            userId,
+            date: new Date().toISOString().split('T')[0], // Today
+            instrumentId: "guitar",
+            title: "Fretboard Exploration",
+            description: "Practice chord transitions and explore the relationship between chord shapes and scales",
+            exerciseType: "practice",
+            estimatedDuration: 25,
+            difficulty: "intermediate",
+            concepts: ["chord shapes", "scale patterns", "fretboard mapping"],
+          }
+        ];
+        
+        const createdAssignments = [];
+        for (const assignment of demoAssignments) {
+          const created = await storage.createDailyAssignment(assignment);
+          createdAssignments.push(created);
+        }
+        
+        // Add a completed assignment from yesterday
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        const completedAssignment = await storage.createDailyAssignment({
+          userId,
+          date: yesterday.toISOString().split('T')[0],
+          instrumentId: "piano",
+          title: "Rhythm Practice",
+          description: "Practiced quarter and eighth note rhythms",
+          exerciseType: "practice",
+          estimatedDuration: 15,
+          difficulty: "beginner",
+          concepts: ["rhythm", "timing"],
+        });
+        
+        // Mark it as completed
+        await storage.updateDailyAssignment(completedAssignment.id, {
+          completed: true,
+          timeSpent: 18,
+          completedAt: new Date(yesterday.getTime() + 19 * 60 * 60 * 1000), // Yesterday at 7PM
+        });
+        
+        createdAssignments.push(completedAssignment);
+        res.json(createdAssignments);
+      } else {
+        res.json(assignments);
+      }
+    } catch (error) {
+      console.error("Error fetching weekly assignments:", error);
+      res.status(500).json({ error: "Failed to fetch weekly assignments" });
+    }
+  });
+
+  app.post("/api/daily-assignments/:id/complete", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const assignment = await storage.updateDailyAssignment(id, {
+        completed: true,
+        completedAt: new Date(),
+        timeSpent: req.body.timeSpent || 0,
+      });
+      res.json(assignment);
+    } catch (error) {
+      console.error("Error completing assignment:", error);
+      res.status(500).json({ error: "Failed to complete assignment" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

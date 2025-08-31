@@ -128,6 +128,24 @@ export const practiceSettings = pgTable("practice_settings", {
   practiceGoal: integer("practice_goal").default(30), // daily goal in minutes
 });
 
+export const dailyAssignments = pgTable("daily_assignments", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  date: text("date").notNull(), // YYYY-MM-DD format
+  instrumentId: varchar("instrument_id").references(() => instruments.id).notNull(),
+  title: text("title").notNull(),
+  description: text("description"),
+  lessonId: varchar("lesson_id").references(() => lessons.id),
+  exerciseType: text("exercise_type").notNull(), // "lesson", "practice", "review", "challenge"
+  estimatedDuration: integer("estimated_duration").notNull(), // in minutes
+  difficulty: text("difficulty").notNull(), // "beginner", "intermediate", "advanced"
+  concepts: text("concepts").array(), // ["scales", "chords", "rhythm"]
+  completed: boolean("completed").default(false),
+  timeSpent: integer("time_spent").default(0), // in minutes
+  completedAt: timestamp("completed_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 export const nasDevices = pgTable("nas_devices", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   userId: varchar("user_id").references(() => users.id).notNull(),
@@ -212,6 +230,12 @@ export const insertNasMusicFileSchema = createInsertSchema(nasMusicFiles).omit({
   lastScanned: true,
 });
 
+export const insertDailyAssignmentSchema = createInsertSchema(dailyAssignments).omit({
+  id: true,
+  completedAt: true,
+  createdAt: true,
+});
+
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 export type Instrument = typeof instruments.$inferSelect;
@@ -237,3 +261,5 @@ export type NasDevice = typeof nasDevices.$inferSelect;
 export type NasMusicFile = typeof nasMusicFiles.$inferSelect;
 export type InsertNasDevice = z.infer<typeof insertNasDeviceSchema>;
 export type InsertNasMusicFile = z.infer<typeof insertNasMusicFileSchema>;
+export type DailyAssignment = typeof dailyAssignments.$inferSelect;
+export type InsertDailyAssignment = z.infer<typeof insertDailyAssignmentSchema>;
