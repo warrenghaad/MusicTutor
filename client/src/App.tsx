@@ -10,6 +10,7 @@ import BanjoLesson from "@/pages/banjo-lesson";
 import ProgressionsPage from "@/pages/progressions";
 import RecordingPage from "@/pages/recording";
 import TransformationsPage from "@/pages/transformations";
+import PracticePage from "@/pages/practice";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -22,6 +23,7 @@ function Router() {
       <Route path="/progressions" component={ProgressionsPage} />
       <Route path="/recording" component={RecordingPage} />
       <Route path="/transformations" component={TransformationsPage} />
+      <Route path="/practice" component={PracticePage} />
       <Route component={NotFound} />
     </Switch>
   );
