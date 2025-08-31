@@ -8,6 +8,7 @@ import GuitarLesson from "@/pages/guitar-lesson";
 import PianoLesson from "@/pages/piano-lesson";
 import BanjoLesson from "@/pages/banjo-lesson";
 import ProgressionsPage from "@/pages/progressions";
+import RecordingPage from "@/pages/recording";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -18,6 +19,7 @@ function Router() {
       <Route path="/piano/:lessonId?" component={PianoLesson} />
       <Route path="/banjo/:lessonId?" component={BanjoLesson} />
       <Route path="/progressions" component={ProgressionsPage} />
+      <Route path="/recording" component={RecordingPage} />
       <Route component={NotFound} />
     </Switch>
   );

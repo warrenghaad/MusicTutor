@@ -186,25 +186,3 @@ export type InsertSong = z.infer<typeof insertSongSchema>;
 export type InsertImprovExercise = z.infer<typeof insertImprovExerciseSchema>;
 export type InsertJazzStandard = z.infer<typeof insertJazzStandardSchema>;
 export type InsertClassicalPiece = z.infer<typeof insertClassicalPieceSchema>;
-
-// Emotional chord progressions for therapeutic music
-export const emotionalProgressions = createTable("emotional_progressions", {
-  id: text("id").primaryKey(),
-  chords: text("chords").array().notNull(),
-  key: text("key").notNull(),
-  emotionalCharacter: text("emotional_character").notNull(),
-  therapeuticUse: text("therapeutic_use").notNull(),
-  famousExample: text("famous_example"),
-  romanNumerals: text("roman_numerals"),
-  category: text("category", { enum: ["mysterious", "dramatic", "nostalgic", "triumphant", "sorrowful", "hopeful", "dark", "uplifting"] }).notNull(),
-  guitarVoicings: text("guitar_voicings").array(),
-  pianoVoicings: text("piano_voicings").array(),
-  banjoAdaptation: text("banjo_adaptation")
-});
-
-export const insertEmotionalProgressionSchema = createInsertSchema(emotionalProgressions).omit({
-  id: true,
-});
-
-export type EmotionalProgression = typeof emotionalProgressions.$inferSelect;
-export type InsertEmotionalProgression = z.infer<typeof insertEmotionalProgressionSchema>;
