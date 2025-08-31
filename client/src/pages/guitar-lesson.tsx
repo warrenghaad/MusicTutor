@@ -152,6 +152,100 @@ export default function GuitarLesson() {
                           <div className="p-2 bg-muted rounded">
                             <strong>Application:</strong> Debussy-inspired parallel harmonies adapted to guitar fingering constraints
                           </div>
+                          <div className="p-2 bg-accent/20 rounded">
+                            <strong>Wide Interval Voicings:</strong> Exploiting the guitar's ability to place notes far apart vertically - using extreme registers simultaneously for open, atmospheric textures
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Wide Interval Voicing Studies */}
+              <Card>
+                <CardHeader>
+                  <CardTitle>Wide Interval Voicing Architecture</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <p className="text-muted-foreground mb-4">
+                        The guitar's range and string layout allow for dramatic vertical spacing - creating harmonies where bass notes and soprano lines are separated by multiple octaves. This approach opens up harmonic possibilities reminiscent of orchestral writing, where different instrumental families occupy distinct registers.
+                      </p>
+                      
+                      <div className="space-y-3">
+                        <div className="p-3 bg-muted rounded-lg">
+                          <h4 className="font-medium text-sm mb-2">Bass/Soprano Polarity</h4>
+                          <p className="text-xs text-muted-foreground">
+                            Using the low E and high E strings as harmonic anchors while leaving the middle register open or sparsely populated
+                          </p>
+                        </div>
+                        
+                        <div className="p-3 bg-muted rounded-lg">
+                          <h4 className="font-medium text-sm mb-2">Intervallic Expansion</h4>
+                          <p className="text-xs text-muted-foreground">
+                            Starting with close intervals and systematically widening them across string boundaries to create spatial harmony
+                          </p>
+                        </div>
+                        
+                        <div className="p-3 bg-muted rounded-lg">
+                          <h4 className="font-medium text-sm mb-2">Harmonic Stratification</h4>
+                          <p className="text-xs text-muted-foreground">
+                            Creating distinct harmonic layers where each register functions semi-independently - bass pedals, mid-range chordal movement, high melodic activity
+                          </p>
+                        </div>
+                        
+                        <div className="p-3 bg-accent/20 rounded-lg">
+                          <h4 className="font-medium text-sm mb-2">Vertical Relationship Mapping</h4>
+                          <p className="text-xs text-muted-foreground">
+                            Connecting distant notes through intervallic logic, voice leading patterns, and harmonic function - creating coherent relationships across extreme registers
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="bg-background rounded-lg p-4">
+                      <h3 className="text-sm font-semibold text-foreground mb-3">Wide Voicing Example</h3>
+                      <div className="relative">
+                        <div className="text-xs text-center text-muted-foreground mb-2">Cmaj7 - Wide Voicing</div>
+                        
+                        {/* String representation */}
+                        <div className="space-y-1 font-mono text-xs mb-3">
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">E (1st):</span>
+                            <span className="bg-blue-500 text-white px-2 py-1 rounded">G (15th fret)</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">B (2nd):</span>
+                            <span className="text-muted-foreground">—</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">G (3rd):</span>
+                            <span className="text-muted-foreground">—</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">D (4th):</span>
+                            <span className="bg-green-500 text-white px-2 py-1 rounded">E (2nd fret)</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">A (5th):</span>
+                            <span className="text-muted-foreground">—</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">E (6th):</span>
+                            <span className="bg-red-600 text-white px-2 py-1 rounded">C (8th fret)</span>
+                          </div>
+                        </div>
+                        
+                        <div className="text-xs text-muted-foreground">
+                          <div className="mb-1"><strong>Intervals:</strong> Root (C) - Major 3rd (E) - Perfect 5th (G)</div>
+                          <div className="mb-1"><strong>Spacing:</strong> 2+ octaves between bass and soprano</div>
+                          <div className="mb-2"><strong>Relationships:</strong> C→E (compound major 3rd), E→G (minor 3rd), C→G (compound perfect 5th)</div>
+                        </div>
+                        
+                        <div className="mt-3 p-2 bg-accent/10 rounded text-xs">
+                          <strong>Connecting Movement:</strong> When the bass C moves to F (4th), the soprano G can move to A (2nd) - maintaining the compound 3rd relationship across registers while creating smooth voice leading in each layer.
                         </div>
                       </div>
                     </div>
