@@ -593,6 +593,35 @@ export default function GuitarLesson() {
                             <div>Beat 3: C (3rd space, 8va up)</div>
                           </div>
                         </div>
+                        
+                        <div className="p-3 bg-blue-50 dark:bg-blue-950/20 border rounded">
+                          <div className="text-xs font-medium mb-2">Top Melody Line (1st & 2nd strings):</div>
+                          <div className="text-xs font-mono space-y-1">
+                            <div><strong>Measure 1:</strong> G (15th fret, 1st string) → B (17th fret, 1st string)</div>
+                            <div><strong>Measure 2:</strong> Ab (16th fret, 1st string) → C (17th fret, 1st string)</div>
+                            <div><strong>Measure 3:</strong> C (13th fret, 1st string) → F (13th fret, 2nd string)</div>
+                            <div className="mt-2 text-muted-foreground">
+                              Creates a flowing melody: G-B-Ab-C-C-F<br/>
+                              Notice the chromatic approach: G→Ab (dramatic leap down)<br/>
+                              Then stepwise motion: Ab→C, C→F
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div className="p-3 bg-yellow-50 dark:bg-yellow-950/20 border rounded">
+                          <div className="text-xs font-medium mb-2">Complete Texture (Bass + Melody):</div>
+                          <div className="text-xs font-mono space-y-1">
+                            <div><strong>Measure 1:</strong></div>
+                            <div>• Bass: C (8th fret, 6th string) on beat 1</div>
+                            <div>• Melody: G-B flowing on top (1st string)</div>
+                            <div><strong>Measure 2:</strong></div>
+                            <div>• Bass: Db (9th fret, 6th string) on beat 1</div>
+                            <div>• Melody: Ab-C flowing on top (1st string)</div>
+                            <div><strong>Measure 3:</strong></div>
+                            <div>• Bass: F (1st fret, 6th string) on beat 1</div>
+                            <div>• Melody: C-F flowing on top (1st/2nd strings)</div>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
