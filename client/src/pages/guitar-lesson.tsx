@@ -563,12 +563,34 @@ export default function GuitarLesson() {
                         </div>
                         
                         <div className="p-3 bg-accent/10 rounded">
-                          <div className="text-xs font-medium">Practice Steps:</div>
-                          <div className="text-xs mt-1">
-                            1. Practice the chord transition slowly<br/>
-                            2. Listen to the chromatic voice leading<br/>
-                            3. Add the F chord (root position works fine)<br/>
-                            4. Play with sustain pedal effect mindset
+                          <div className="text-xs font-medium">Waltz Rhythm Pattern (3/4 time):</div>
+                          <div className="text-xs mt-2 font-mono space-y-1">
+                            <div><strong>Beat 1:</strong> Bass note (thumb) - strong downbeat</div>
+                            <div><strong>Beat 2:</strong> Inner voice (middle finger)</div>
+                            <div><strong>Beat 3:</strong> Soprano note (ring finger)</div>
+                            <div className="mt-2 text-muted-foreground">
+                              C measure: C(low) - E - G(high)<br/>
+                              Db measure: Db(low) - F - Ab(high)<br/>
+                              F measure: F(low) - A - C(high)
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div className="p-3 bg-background border rounded">
+                          <div className="text-xs font-medium mb-2">Standard Notation (Treble Clef):</div>
+                          <div className="text-xs font-mono space-y-1">
+                            <div><strong>Measure 1 (C):</strong></div>
+                            <div>Beat 1: C below staff (8va down)</div>
+                            <div>Beat 2: E (1st space)</div>
+                            <div>Beat 3: G (2nd line, 8va up)</div>
+                            <div className="mt-2"><strong>Measure 2 (Dbmaj7):</strong></div>
+                            <div>Beat 1: Db below staff (8va down)</div>
+                            <div>Beat 2: F (1st line)</div>
+                            <div>Beat 3: Ab (above staff, 8va up)</div>
+                            <div className="mt-2"><strong>Measure 3 (F):</strong></div>
+                            <div>Beat 1: F below staff (8va down)</div>
+                            <div>Beat 2: A (2nd space)</div>
+                            <div>Beat 3: C (3rd space, 8va up)</div>
                           </div>
                         </div>
                       </div>
