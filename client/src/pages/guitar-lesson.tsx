@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "wouter";
 import NavigationHeader from "@/components/navigation-header";
@@ -6,13 +7,15 @@ import PracticeTools from "@/components/practice-tools";
 import ChordBuilder from "@/components/chord-builder";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ChevronLeft, ChevronRight, Save, CheckCircle } from "lucide-react";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { ChevronLeft, ChevronRight, Save, CheckCircle, ChevronDown, ChevronUp } from "lucide-react";
 import type { Lesson, LessonPath } from "@shared/schema";
 import { audioEngine } from "@/utils/audioEngine";
 
 export default function GuitarLesson() {
   const params = useParams();
   const lessonId = params.lessonId || "fretboard-exploration";
+  const [expandedConcept, setExpandedConcept] = useState<string | null>(null);
 
   const handlePlayProgression = async (chords: string[]) => {
     try {
@@ -125,22 +128,104 @@ export default function GuitarLesson() {
                         Exploring how the guitar's inherent tuning system creates both limitations and opportunities for sophisticated harmonic movement. The B-string's major third break fundamentally alters voice leading possibilities, creating asymmetric pathways that mirror the complexity found in Bach's keyboard writing when adapted to fretted instruments.
                       </p>
                       <div className="space-y-3">
-                        <div className="flex items-center space-x-3 p-3 bg-muted rounded-lg">
-                          <div className="w-2 h-2 bg-primary rounded-full"></div>
-                          <span className="font-medium text-sm">Neo-Riemannian transformations mapped to fretboard geometry</span>
-                        </div>
-                        <div className="flex items-center space-x-3 p-3 bg-muted rounded-lg">
-                          <div className="w-2 h-2 bg-primary rounded-full"></div>
-                          <span className="font-medium text-sm">Chromatic mediant relationships through cross-string voice leading</span>
-                        </div>
-                        <div className="flex items-center space-x-3 p-3 bg-muted rounded-lg">
-                          <div className="w-2 h-2 bg-primary rounded-full"></div>
-                          <span className="font-medium text-sm">Quartal/quintal harmonies exploiting open string resonances</span>
-                        </div>
-                        <div className="flex items-center space-x-3 p-3 bg-muted rounded-lg">
-                          <div className="w-2 h-2 bg-primary rounded-full"></div>
-                          <span className="font-medium text-sm">Hexatonic cycles revealing hidden symmetries in standard tuning</span>
-                        </div>
+                        <Collapsible>
+                          <CollapsibleTrigger className="flex items-center justify-between w-full p-3 bg-muted rounded-lg hover:bg-muted/80">
+                            <div className="flex items-center space-x-3">
+                              <div className="w-2 h-2 bg-primary rounded-full"></div>
+                              <span className="font-medium text-sm">Neo-Riemannian transformations mapped to fretboard geometry</span>
+                            </div>
+                            <ChevronDown className="w-4 h-4" />
+                          </CollapsibleTrigger>
+                          <CollapsibleContent className="p-3 bg-background border rounded-lg mt-2">
+                            <div className="space-y-3">
+                              <p className="text-xs text-muted-foreground">
+                                <strong>Theory:</strong> Neo-Riemannian theory describes smooth voice leading between triads through minimal pitch movement. On guitar, these transformations create geometric patterns.
+                              </p>
+                              <div className="p-2 bg-muted rounded text-xs">
+                                <strong>Example - P transformation (C to Am):</strong><br/>
+                                C: C(8th fret, 6th) - E(2nd fret, 4th) - G(15th fret, 1st)<br/>
+                                Am: A(5th fret, 6th) - E(2nd fret, 4th) - C(13th fret, 1st)<br/>
+                                <em>Common tone E stays, C and G move by step</em>
+                              </div>
+                              <Button size="sm" onClick={() => handlePlayProgression(['C', 'Am'])}>▶ Hear P Transform</Button>
+                            </div>
+                          </CollapsibleContent>
+                        </Collapsible>
+
+                        <Collapsible>
+                          <CollapsibleTrigger className="flex items-center justify-between w-full p-3 bg-muted rounded-lg hover:bg-muted/80">
+                            <div className="flex items-center space-x-3">
+                              <div className="w-2 h-2 bg-primary rounded-full"></div>
+                              <span className="font-medium text-sm">Chromatic mediant relationships through cross-string voice leading</span>
+                            </div>
+                            <ChevronDown className="w-4 h-4" />
+                          </CollapsibleTrigger>
+                          <CollapsibleContent className="p-3 bg-background border rounded-lg mt-2">
+                            <div className="space-y-3">
+                              <p className="text-xs text-muted-foreground">
+                                <strong>Theory:</strong> Chromatic mediants are chords whose roots are a third apart but share no common tones. The voice leading creates dramatic harmonic shifts.
+                              </p>
+                              <div className="p-2 bg-muted rounded text-xs">
+                                <strong>Example - C to Ab (chromatic mediant):</strong><br/>
+                                C: C(8th fret, 6th) - E(2nd fret, 4th) - G(15th fret, 1st)<br/>
+                                Ab: Ab(4th fret, 6th) - C(1st fret, 4th) - Eb(11th fret, 1st)<br/>
+                                <em>No common tones - creates "romantic, rich" quality</em>
+                              </div>
+                              <Button size="sm" onClick={() => handlePlayProgression(['C', 'Ab'])}>▶ Hear Chromatic Mediant</Button>
+                            </div>
+                          </CollapsibleContent>
+                        </Collapsible>
+
+                        <Collapsible>
+                          <CollapsibleTrigger className="flex items-center justify-between w-full p-3 bg-muted rounded-lg hover:bg-muted/80">
+                            <div className="flex items-center space-x-3">
+                              <div className="w-2 h-2 bg-primary rounded-full"></div>
+                              <span className="font-medium text-sm">Quartal/quintal harmonies exploiting open string resonances</span>
+                            </div>
+                            <ChevronDown className="w-4 h-4" />
+                          </CollapsibleTrigger>
+                          <CollapsibleContent className="p-3 bg-background border rounded-lg mt-2">
+                            <div className="space-y-3">
+                              <p className="text-xs text-muted-foreground">
+                                <strong>Theory:</strong> Quartal harmony stacks 4ths instead of 3rds. Guitar's tuning in 4ths (except G-B) makes these harmonies naturally resonate.
+                              </p>
+                              <div className="p-2 bg-muted rounded text-xs">
+                                <strong>Example - Quartal voicing using open strings:</strong><br/>
+                                Open D - G(3rd fret, 6th) - C(1st fret, 5th) - F(3rd fret, 4th)<br/>
+                                <em>Perfect 4ths: G-C-F-D (with D resonating as open string)</em>
+                              </div>
+                              <div className="text-xs text-muted-foreground">
+                                <strong>Excerpt inspiration:</strong> McCoy Tyner's quartal voicings, Bill Evans' left hand structures
+                              </div>
+                            </div>
+                          </CollapsibleContent>
+                        </Collapsible>
+
+                        <Collapsible>
+                          <CollapsibleTrigger className="flex items-center justify-between w-full p-3 bg-muted rounded-lg hover:bg-muted/80">
+                            <div className="flex items-center space-x-3">
+                              <div className="w-2 h-2 bg-primary rounded-full"></div>
+                              <span className="font-medium text-sm">Hexatonic cycles revealing hidden symmetries in standard tuning</span>
+                            </div>
+                            <ChevronDown className="w-4 h-4" />
+                          </CollapsibleTrigger>
+                          <CollapsibleContent className="p-3 bg-background border rounded-lg mt-2">
+                            <div className="space-y-3">
+                              <p className="text-xs text-muted-foreground">
+                                <strong>Theory:</strong> Hexatonic (6-note) scales create symmetrical patterns. Two augmented triads a semitone apart form these cycles.
+                              </p>
+                              <div className="p-2 bg-muted rounded text-xs">
+                                <strong>Example - C+ and Db+ hexatonic cycle:</strong><br/>
+                                C-E-G# (C+) and Db-F-A (Db+)<br/>
+                                Combined: C-Db-E-F-G#-A<br/>
+                                <em>Guitar fingering: Creates repeating patterns every 4 frets</em>
+                              </div>
+                              <div className="text-xs text-muted-foreground">
+                                <strong>Excerpt inspiration:</strong> Scriabin's late piano works, Coltrane's "Giant Steps" harmony
+                              </div>
+                            </div>
+                          </CollapsibleContent>
+                        </Collapsible>
                       </div>
                     </div>
                     
