@@ -491,6 +491,108 @@ export default function GuitarLesson() {
                 </CardContent>
               </Card>
 
+              {/* Car Study: Immediate Application */}
+              <Card>
+                <CardHeader>
+                  <CardTitle>🚗 Study Now, Play in 20 Minutes</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4 mb-6">
+                    <h3 className="text-blue-900 dark:text-blue-100 font-semibold mb-2">Today's Focus: "Mysterious Lush" Voicing</h3>
+                    <p className="text-blue-800 dark:text-blue-200 text-sm">
+                      Master the C - Dbmaj7 - F progression using wide interval voicings that create that Debussy-like atmospheric quality.
+                    </p>
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h4 className="font-semibold mb-3">🧠 Mental Preparation (Car Study)</h4>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-muted rounded-lg">
+                          <h5 className="font-medium text-sm mb-1">Harmonic Analysis</h5>
+                          <p className="text-xs text-muted-foreground">
+                            C to Db = chromatic mediant (mysterious quality)<br/>
+                            Wide voicing: Bass C (6th string) → High G (1st string) = 2+ octaves
+                          </p>
+                        </div>
+                        
+                        <div className="p-3 bg-muted rounded-lg">
+                          <h5 className="font-medium text-sm mb-1">Voice Leading Logic</h5>
+                          <p className="text-xs text-muted-foreground">
+                            Keep common tones, move chromatically where possible<br/>
+                            C→Db (bass), G→Ab (soprano) = parallel chromatic motion
+                          </p>
+                        </div>
+                        
+                        <div className="p-3 bg-muted rounded-lg">
+                          <h5 className="font-medium text-sm mb-1">Fingering Strategy</h5>
+                          <p className="text-xs text-muted-foreground">
+                            Use thumb for bass notes (6th string)<br/>
+                            Ring finger handles soprano line (1st string)<br/>
+                            Middle finger for inner voice (4th string)
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <h4 className="font-semibold mb-3">🎸 Immediate Application (At Home)</h4>
+                      <div className="space-y-3 font-mono text-sm">
+                        <div className="p-3 bg-background border rounded">
+                          <div className="text-xs text-muted-foreground mb-2">C Major Wide Voicing:</div>
+                          <div className="space-y-1">
+                            <div>E (1st): G (15th fret) ← soprano</div>
+                            <div>B (2nd): —</div>
+                            <div>G (3rd): —</div>
+                            <div>D (4th): E (2nd fret) ← inner voice</div>
+                            <div>A (5th): —</div>
+                            <div>E (6th): C (8th fret) ← bass</div>
+                          </div>
+                        </div>
+                        
+                        <div className="p-3 bg-background border rounded">
+                          <div className="text-xs text-muted-foreground mb-2">Dbmaj7 Wide Voicing:</div>
+                          <div className="space-y-1">
+                            <div>E (1st): Ab (16th fret) ← move up 1 fret</div>
+                            <div>B (2nd): —</div>
+                            <div>G (3rd): —</div>
+                            <div>D (4th): F (3rd fret) ← move up 1 fret</div>
+                            <div>A (5th): —</div>
+                            <div>E (6th): Db (9th fret) ← move up 1 fret</div>
+                          </div>
+                        </div>
+                        
+                        <div className="p-3 bg-accent/10 rounded">
+                          <div className="text-xs font-medium">Practice Steps:</div>
+                          <div className="text-xs mt-1">
+                            1. Practice the chord transition slowly<br/>
+                            2. Listen to the chromatic voice leading<br/>
+                            3. Add the F chord (root position works fine)<br/>
+                            4. Play with sustain pedal effect mindset
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="mt-6 p-4 bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800 rounded-lg">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h4 className="font-semibold text-green-900 dark:text-green-100">Ready to Hear It?</h4>
+                        <p className="text-sm text-green-800 dark:text-green-200">Play this progression when you get home to hear the target sound</p>
+                      </div>
+                      <Button 
+                        onClick={() => handlePlayProgression(['C', 'Dbmaj7', 'F'])}
+                        className="bg-green-600 hover:bg-green-700"
+                        data-testid="button-play-target"
+                      >
+                        ▶ Target Sound
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
               {/* Pattern Understanding Exercise */}
               <Card>
                 <CardHeader>
