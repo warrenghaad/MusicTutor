@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geometric Innovations by Complexity Levels</title>
+  <style>
+      body {
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          margin: 15px;
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          color: #333;
+          font-size: 12px;
+      }
+      .container {
+          background: white;
+          border-radius: 15px;
+          padding: 25px;
+          box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      }
+      h1 {
+          text-align: center;
+          color: #4a5568;
+          margin-bottom: 25px;
+          font-size: 2.2em;
+          text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+      }
+      table {
+          width: 100%;
+          border-collapse: collapse;
+          margin: 15px 0;
+          font-size: 11px;
+      }
+      th {
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          color: white;
+          padding: 12px 8px;
+          text-align: left;
+          font-weight: bold;
+          border: 1px solid #ddd;
+          font-size: 10px;
+      }
+      td {
+          padding: 10px 8px;
+          border: 1px solid #ddd;
+          vertical-align: top;
+          line-height: 1.3;
+      }
+      tr:nth-child(even) {
+          background-color: #f8f9ff;
+      }
+      tr:hover {
+          background-color: #e6f3ff;
+          transition: background-color 0.3s ease;
+      }
+      .period {
+          font-weight: bold;
+          color: white;
+          background: linear-gradient(90deg, #ffd89b 0%, #19547b 100%);
+          writing-mode: vertical-lr;
+          text-orientation: mixed;
+          width: 80px;
+          text-align: center;
+      }
+      .level-1 { background-color: #e8f5e8; border-left: 4px solid #4CAF50; }
+      .level-2 { background-color: #fff3cd; border-left: 4px solid #FFC107; }
+      .level-3 { background-color: #f8d7da; border-left: 4px solid #DC3545; }
+      .level-4 { background-color: #d1ecf1; border-left: 4px solid #17A2B8; }
+      
+      .complexity-header {
+          font-weight: bold;
+          font-size: 9px;
+          color: #666;
+          margin-bottom: 5px;
+      }
+      .bullet-item {
+          margin: 3px 0;
+          padding-left: 8px;
+          position: relative;
+      }
+      .bullet-item:before {
+          content: "•";
+          position: absolute;
+          left: 0;
+          color: #666;
+      }
+      .belief-system {
+          font-style: italic;
+          color: #8B4513;
+          background-color: #FFF8DC;
+          padding: 2px 4px;
+          border-radius: 3px;
+          margin: 2px 0;
+      }
+      .aesthetic-shape {
+          color: #4B0082;
+          background-color: #E6E6FA;
+          padding: 2px 4px;
+          border-radius: 3px;
+          margin: 2px 0;
+      }
+      .material-object {
+          color: #8B4513;
+          background-color: #F5DEB3;
+          padding: 2px 4px;
+          border-radius: 3px;
+          margin: 2px 0;
+      }
+  </style>
+</head>
+<body>
+  <div class="container">
+      <h1>🎨 Geometric Innovations: Four Complexity Levels with Cultural Elements 📐</h1>
+      
+      <table>
+          <thead>
+              <tr>
+                  <th>Era/Period</th>
+                  <th>Level 1: Recognition & Identification</th>
+                  <th>Level 2: Classification & Comparison</th>
+                  <th>Level 3: Analysis & Application</th>
+                  <th>Level 4: Synthesis & Innovation</th>
+                  <th>Belief Systems</th>
+                  <th>Cultural Aesthetics</th>
+                  <th>Material Objects</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td class="period">Prehistory<br>(40,000-3000 BCE)</td>
+                  <td class="level-1">
+                      <div class="complexity-header">BASIC RECOGNITION:</div>
+                      <div class="bullet-item">Recognize circles in sun/moon</div>
+                      <div class="bullet-item">Identify straight lines in horizons</div>
+                      <div class="bullet-item">Notice bilateral symmetry in bodies</div>
+                      <div class="bullet-item">Observe spiral patterns in shells</div>
+                      <div class="bullet-item">Count using fingers (base-10 intuition)</div>
+                  </td>
+                  <td class="level-2">
+                      <div class="complexity-header">PATTERN GROUPING:</div>
+                      <div class="bullet-item">Group similar shapes together</div>
+                      <div class="bullet-item">Compare sizes (big/small circles)</div>
+                      <div class="bullet-item">Sort by symmetry type</div>
+                      <div class="bullet-item">Classify natural vs. made patterns</div>
+                      <div class="bullet-item">Organize lunar cycle observations</div>
+                  </td>
+                  <td class="level-3">
+                      <div class="complexity-header">PRACTICAL USE:</div>
+                      <div class="bullet-item">Create cave paintings with geometric borders</div>
+                      <div class="bullet-item">Plan stone circle arrangements</div>
+                      <div class="bullet-item">Design body paint patterns</div>
+                      <div class="bullet-item">Calculate seasonal changes</div>
+                      <div class="bullet-item">Apply symmetry in tool-making</div>
+                  </td>
+                  <td class="level-4">
+                      <div class="complexity-header">SYMBOLIC CREATION:</div>
+                      <div class="bullet-item">Invent abstract geometric symbols</div>
+                      <div class="bullet-item">Create first calendars</div>
+                      <div class="bullet-item">Develop spatial memory techniques</div>
+                      <div class="bullet-item">Establish pattern-meaning connections</div>
+                      <div class="bullet-item">Design complex petroglyphs</div>
+                  </td>
+                  <td>
+                      <div class="belief-system">Animism: Spirits in geometric forms</div>
+                      <div class="belief-system">Sun/Moon worship: Circular divinity</div>
+                      <div class="belief-system">Ancestor veneration: Linear connections</div>
+                  </td>
+                  <td>
+                      <div class="aesthetic-shape">Concentric circles</div>
+                      <div class="aesthetic-shape">Zigzag lightning patterns</div>
+                      <div class="aesthetic-shape">Hand stencils (radial)</div>
+                      <div class="aesthetic-shape">Spiral growth forms</div>
+                  </td>
+                  <td>
+                      <div class="material-object">Stone hand axes (symmetrical)</div>
+                      <div class="material-object">Bone flutes (cylindrical)</div>
+                      <div class="material-object">Shell beads (spherical)</div>
+                      <div class="material-object">Ochre pigments</div>
+                  </td>
+              </tr>
+              
+              <tr>
+                  <td class="period">Mesopotamia<br>(3500-539 BCE)</td>
+                  <td class="level-1">
+                      <div class="complexity-header">SHAPE IDENTIFICATION:</div>
+                      <div class="bullet-item">Recognize rectangular fields</div>
+                      <div class="bullet-item">Identify triangular roof supports</div>
+                      <div class="bullet-item">Observe 60-degree angles</div>
+                      <div class="bullet-item">Notice parallel irrigation channels</div>
+                      <div class="bullet-item">Count in groups of 60</div>
+                  </td>
+                  <td class="level-2">
+                      <div class="complexity-header">MEASUREMENT SYSTEMS:</div>
+                      <div class="bullet-item">Compare field sizes</div>
+                      <div class="bullet-item">Classify angles as right/acute/obtuse</div>
+                      <div class="bullet-item">Sort geometric shapes by sides</div>
+                      <div class="bullet-item">Group similar cuneiform wedges</div>
+                      <div class="bullet-item">Organize base-60 calculations</div>
+                  </td>
+                  <td class="level-3">
+                      <div class="complexity-header">PRACTICAL MATHEMATICS:</div>
+                      <div class="bullet-item">Calculate field areas</div>
+                      <div class="bullet-item">Design ziggurat proportions</div>
+                      <div class="bullet-item">Plan city layouts</div>
+                      <div class="bullet-item">Create astronomical predictions</div>
+                      <div class="bullet-item">Apply Pythagorean relationships</div>
+                  </td>
+                  <td class="level-4">
+                      <div class="complexity-header">SYSTEMATIC INNOVATION:</div>
+                      <div class="bullet-item">Develop sexagesimal system</div>
+                      <div class="bullet-item">Create first algebraic methods</div>
+                      <div class="bullet-item">Invent 360-degree circle</div>
+                      <div class="bullet-item">Establish mathematical record-keeping</div>
+                      <div class="bullet-item">Design complex irrigation systems</div>
+                  </td>
+                  <td>
+                      <div class="belief-system">Polytheism: Gods in geometric temples</div>
+                      <div class="belief-system">Divine kingship: Pyramid hierarchy</div>
+                      <div class="belief-system">Astrology: Geometric star patterns</div>
+                  </td>
+                  <td>
+                      <div class="aesthetic-shape">Stepped pyramid forms</div>
+                      <div class="aesthetic-shape">Wedge-shaped cuneiform</div>
+                      <div class="aesthetic-shape">Geometric border patterns</div>
+                      <div class="aesthetic-shape">Cylinder seal motifs</div>
+                  </td>
+                  <td>
+                      <div class="material-object">Clay tablets (rectangular)</div>
+                      <div class="material-object">Cylinder seals</div>
+                      <div class="material-object">Bronze geometric tools</div>
+                      <div class="material-object">Mosaic tiles</div>
+                  </td>
+              </tr>
+              
+              <tr>
+                  <td class="period">Ancient Egypt<br>(3100-30 BCE)</td>
+                  <td class="level-1">
+                      <div class="complexity-header">DIVINE RECOGNITION:</div>
+                      <div class="bullet-item">Identify perfect squares</div>
+                      <div class="bullet-item">Recognize golden rectangles</div>
+                      <div class="bullet-item">Observe pyramid triangles</div>
+                      <div class="bullet-item">Notice decimal patterns</div>
+                      <div class="bullet-item">See proportional human forms</div>
+                  </td>
+                  <td class="level-2">
+                      <div class="complexity-header">PROPORTIONAL SYSTEMS:</div>
+                      <div class="bullet-item">Compare pyramid ratios</div>
+                      <div class="bullet-item">Classify hieroglyphic shapes</div>
+                      <div class="bullet-item">Sort by golden ratio presence</div>
+                      <div class="bullet-item">Group similar architectural elements</div>
+                      <div class="bullet-item">Organize decimal calculations</div>
+                  </td>
+                  <td class="level-3">
+                      <div class="complexity-header">PRECISION APPLICATION:</div>
+                      <div class="bullet-item">Calculate pyramid volumes</div>
+                      <div class="bullet-item">Design temple proportions</div>
+                      <div class="bullet-item">Create surveying techniques</div>
+                      <div class="bullet-item">Apply π approximations</div>
+                      <div class="bullet-item">Plan tomb geometries</div>
+                  </td>
+                  <td class="level-4">
+                      <div class="complexity-header">MATHEMATICAL MASTERY:</div>
+                      <div class="bullet-item">Perfect pyramid construction</div>
+                      <div class="bullet-item">Develop advanced geometry</div>
+                      <div class="bullet-item">Create proportional art systems</div>
+                      <div class="bullet-item">Establish divine mathematics</div>
+                      <div class="bullet-item">Invent precise measurement tools</div>
+                  </td>
+                  <td>
+                      <div class="belief-system">Pharaoh divinity: Geometric perfection</div>
+                      <div class="belief-system">Afterlife: Geometric journey</div>
+                      <div class="belief-system">Ma'at: Universal geometric order</div>
+                  </td>
+                  <td>
+                      <div class="aesthetic-shape">Pyramid forms</div>
+                      <div class="aesthetic-shape">Golden ratio rectangles</div>
+                      <div class="aesthetic-shape">Lotus and papyrus columns</div>
+                      <div class="aesthetic-shape">Hieroglyphic grids</div>
+                  </td>
+                  <td>
+                      <div class="material-object">Limestone blocks (precise)</div>
+                      <div class="material-object">Gold jewelry (geometric)</div>
+                      <div class="material-object">Papyrus scrolls</div>
+                      <div class="material-object">Surveying ropes</div>
+                  </td>
+              </tr>
+              
+              <tr>
+                  <td class="period">Indus Valley<br>(3300-1300 BCE)</td>
+                  <td class="level-1">
+                      <div class="complexity-header">URBAN RECOGNITION:</div>
+                      <div class="bullet-item">Identify grid street patterns</div>
+                      <div class="bullet-item">Recognize standardized bricks</div>
+                      <div class="bullet-item">Observe right-angle corners</div>
+                      <div class="bullet-item">Notice uniform measurements</div>
+                      <div class="bullet-item">See geometric pottery designs</div>
+                  </td>
+                  <td class="level-2">
+                      <div class="complexity-header">STANDARDIZATION:</div>
+                      <div class="bullet-item">Compare brick ratios (4:2:1)</div>
+                      <div class="bullet-item">Classify building modules</div>
+                      <div class="bullet-item">Sort weights by geometric progression</div>
+                      <div class="bullet-item">Group similar seal designs</div>
+                      <div class="bullet-item">Organize drainage systems</div>
+                  </td>
+                  <td class="level-3">
+                      <div class="complexity-header">URBAN PLANNING:</div>
+                      <div class="bullet-item">Design grid-based cities</div>
+                      <div class="bullet-item">Calculate drainage slopes</div>
+                      <div class="bullet-item">Plan standardized housing</div>
+                      <div class="bullet-item">Apply modular construction</div>
+                      <div class="bullet-item">Create efficient layouts</div>
+                  </td>
+                  <td class="level-4">
+                      <div class="complexity-header">SYSTEMATIC URBANISM:</div>
+                      <div class="bullet-item">Develop first planned cities</div>
+                      <div class="bullet-item">Create replicable urban systems</div>
+                      <div class="bullet-item">Establish measurement standards</div>
+                      <div class="bullet-item">Invent modular architecture</div>
+                      <div class="bullet-item">Design sustainable city planning</div>
+                  </td>
+                  <td>
+                      <div class="belief-system">Urban harmony: Geometric order</div>
+                      <div class="belief-system">Water worship: Circular wells</div>
+                      <div class="belief-system">Trade prosperity: Standardized forms</div>
+                  </td>
+                  <td>
+                      <div class="aesthetic-shape">Grid city layouts</div>
+                      <div class="aesthetic-shape">Geometric seal motifs</div>
+                      <div class="aesthetic-shape">Standardized brick patterns</div>
+                      <div class="aesthetic-shape">Circular well designs</div>
+                  </td>
+                  <td>
+                      <div class="material-object">Standardized bricks</div>
+                      <div class="material-object">Stone weights (cubic)</div>
+                      <div class="material-object">Geometric seals</div>
+                      <div class="material-object">Bronze measuring tools</div>
+                  </td>
+              </tr>
+              
+              <tr>
+                  <td class="period">Ancient China<br>(2070 BCE-220 CE)</td>
+                  <td class="level-1">
+                      <div class="complexity-header">PATTERN RECOGNITION:</div>
+                      <div class="bullet-item">Identify magic square patterns</div>
+                      <div class="bullet-item">Recognize pagoda proportions</div>
+                      <div class="bullet-item">Observe feng shui alignments</div>
+                      <div class="bullet-item">Notice decimal place values</div>
+                      <div class="bullet-item">See geometric garden layouts</div>
+                  </td>
+                  <td class="level-2">
+                      <div class="complexity-header">MATHEMATICAL CLASSIFICATION:</div>
+                      <div class="bullet-item">Compare different magic squares</div>
+                      <div class="bullet-item">Classify geometric progressions</div>
+                      <div class="bullet-item">Sort negative and positive numbers</div>
+                      <div class="bullet-item">Group similar architectural elements</div>
+                      <div class="bullet-item">Organize matrix calculations</div>
+                  </td>
+                  <td class="level-3">
+                      <div class="complexity-header">ADVANCED APPLICATION:</div>
+                      <div class="bullet-item">Calculate π to high precision</div>
+                      <div class="bullet-item">Design pagoda stability</div>
+                      <div class="bullet-item">Apply geometric proofs</div>
+                      <div class="bullet-item">Create astronomical instruments</div>
+                      <div class="bullet-item">Plan harmonious gardens</div>
+                  </td>
+                  <td class="level-4">
+                      <div class="complexity-header">PHILOSOPHICAL MATHEMATICS:</div>
+                      <div class="bullet-item">Develop algebraic geometry</div>
+                      <div class="bullet-item">Create matrix methods</div>
+                      <div class="bullet-item">Establish negative numbers</div>
+                      <div class="bullet-item">Invent coordinate systems</div>
+                      <div class="bullet-item">Design fractal-like patterns</div>
+                  </td>
+                  <td>
+                      <div class="belief-system">Taoism: Geometric harmony</div>
+                      <div class="belief-system">Confucianism: Ordered proportions</div>
+                      <div class="belief-system">Buddhism: Mandala geometry</div>
+                  </td>
+                  <td>
+                      <div class="aesthetic-shape">Pagoda tiered forms</div>
+                      <div class="aesthetic-shape">Circular yin-yang</div>
+                      <div class="aesthetic-shape">Geometric calligraphy</div>
+                      <div class="aesthetic-shape">Magic square patterns</div>
+                  </td>
+                  <td>
+                      <div class="material-object">Porcelain (geometric patterns)</div>
+                      <div class="material-object">Jade (carved geometric forms)</div>
+                      <div class="material-object">Compass and square tools</div>
+                      <div class="material-object">Abacus (geometric calculation)</div>
+                  </td>
+              </tr>
+              
+              <tr>
+                  <td class="period">Mesoamerica<br>(2000 BCE-1500 CE)</td>
+                  <td class="level-1">
+                      <div class="complexity-header">COSMIC RECOGNITION:</div>
+                      <div class="bullet-item">Identify calendar wheel circles</div>
+                      <div class="bullet-item">Recognize pyramid step patterns</div>
+                      <div class="bullet-item">Observe base-20 groupings</div>
+                      <div class="bullet-item">Notice zero as placeholder</div>
+                      <div class="bullet-item">See astronomical alignments</div>
+                  </td>
+                  <td class="level-2">
+                      <div class="complexity-header">VIGESIMAL SYSTEMS:</div>
+                      <div class="bullet-item">Compare different calendar systems</div>
+                      <div class="bullet-item">Classify pyramid types</div>
+                      <div class="bullet-item">Sort by astronomical function</div>
+                      <div class="bullet-item">Group base-20 calculations</div>
+                      <div class="bullet-item">Organize codex patterns</div>
+                  </td>
+                  <td class="level-3">
+                      <div class="complexity-header">ASTRONOMICAL APPLICATION:</div>
+                      <div class="bullet-item">Calculate complex calendars</div>
+                      <div class="bullet-item">Design pyramid alignments</div>
+                      <div class="bullet-item">Plan ceremonial centers</div>
+                      <div class="bullet-item">Apply zero in calculations</div>
+                      <div class="bullet-item">Create accurate predictions</div>
+                  </td>
+                  <td class="level-4">
+                      <div class="complexity-header">COSMIC MATHEMATICS:</div>
+                      <div class="bullet-item">Develop independent zero concept</div>
+                      <div class="bullet-item">Create sophisticated calendars</div>
+                      <div class="bullet-item">Establish vigesimal system</div>
+                      <div class="bullet-item">Invent place-value notation</div>
+                      <div class="bullet-item">Design cosmic architecture</div>
+                  </td>
+                  <td>
+                      <div class="belief-system">Feathered Serpent: Spiral divinity</div>
+                      <div class="belief-system">Calendar worship: Circular time</div>
+                      <div class="belief-system">Pyramid power: Stepped heaven</div>
+                  </td>
+                  <td>
+                      <div class="aesthetic-shape">Stepped pyramid forms</div>
+                      <div class="aesthetic-shape">Circular calendar stones</div>
+                      <div class="aesthetic-shape">Feathered serpent spirals</div>
+                      <div class="aesthetic-shape">Geometric codex borders</div>
+                  </td>
+                  <td>
+                      <div class="material-object">Stone calendar wheels</div>
+                      <div class="material-object">Jade geometric masks</div>
+                      <div class="material-object">Obsidian geometric tools</div>
+                      <div class="material-object">Feathered geometric art</div>
+                  </td>
+              </tr>
+              
+              <tr>
+                  <td class="period">Ancient Greece<br>(800-146 BCE)</td>
+                  <td class="level-1">
+                      <div class="complexity-header">LOGICAL RECOGNITION:</div>
+                      <div class="bullet-item">Identify Platonic solids</div>
+                      <div class="bullet-item">Recognize golden ratios</div>
+                      <div class="bullet-item">Observe geometric proofs</div>
+                      <div class="bullet-item">Notice irrational numbers</div>
+                      <div class="bullet-item">See conic sections</div>
+                  </td>
+                  <td class="level-2">
+                      <div class="complexity-header">FORMAL CLASSIFICATION:</div>
+                      <div class="bullet-item">Compare different proof methods</div>
+                      <div class="bullet-item">Classify geometric constructions</div>
+                      <div class="bullet-item">Sort by mathematical rigor</div>
+                      <div class="bullet-item">Group similar theorems</div>
+                      <div class="bullet-item">Organize logical systems</div>
+                  </td>
+                  <td class="level-3">
+                      <div class="complexity-header">PROOF APPLICATION:</div>
+                      <div class="bullet-item">Construct geometric proofs</div>
+                      <div class="bullet-item">Design perfect architecture</div>
+                      <div class="bullet-item">Apply golden ratio principles</div>
+                      <div class="bullet-item">Create mathematical art</div>
+                      <div class="bullet-item">Plan ideal proportions</div>
+                  </td>
+                  <td class="level-4">
+                      <div class="complexity-header">MATHEMATICAL REVOLUTION:</div>
+                      <div class="bullet-item">Establish formal geometry</div>
+                      <div class="bullet-item">Create proof-based mathematics</div>
+                      <div class="bullet-item">Develop logical reasoning</div>
+                      <div class="bullet-item">Invent abstract mathematics</div>
+                      <div class="bullet-item">Design perfect aesthetic systems</div>
+                  </td>
+                  <td>
+                      <div class="belief-system">Platonic ideals: Perfect forms</div>
+                      <div class="belief-system">Pythagorean mysticism: Number harmony</div>
+                      <div class="belief-system">Olympic gods: Proportional perfection</div>
+                  </td>
+                  <td>
+                      <div class="aesthetic-shape">Golden rectangle temples</div>
+                      <div class="aesthetic-shape">Platonic solid art</div>
+                      <div class="aesthetic-shape">Classical column proportions</div>
+                      <div class="aesthetic-shape">Geometric pottery patterns</div>
+                  </td>
+                  <td>
+                      <div class="material-object">Marble sculptures (proportional)</div>
+                      <div class="material-object">Bronze geometric instruments</div>
+                      <div class="material-object">Geometric mosaics</div>
+                      <div class="material-object">Mathematical papyrus</div>
+                  </td>
+              </tr>
+              
+              <tr>
+                  <td class="period">Ancient Rome<br>(753 BCE-476 CE)</td>
+                  <td class="level-1">
+                      <div class="complexity-header">ENGINEERING RECOGNITION:</div>
+                      <div class="bullet-item">Identify arch structures</div>
+                      <div class="bullet-item">Recognize dome geometry</div>
+                      <div class="bullet-item">Observe aqueduct angles</div>
+                      <div class="bullet-item">Notice road straightness</div>
+                      <div class="bullet-item">See perspective in frescoes</div>
+                  </td>
+                  <td class="level-2">
+                      <div class="complexity-header">STRUCTURAL CLASSIFICATION:</div>
+                      <div class="bullet-item">Compare arch types</div>
+                      <div class="bullet-item">Classify dome constructions</div>
+                      <div class="bullet-item">Sort by engineering function</div>
+                      <div class="bullet-item">Group architectural orders</div>
+                      <div class="bullet-item">Organize surveying methods</div>
+                  </td>
+                  <td class="level-3">
+                      <div class="complexity-header">MONUMENTAL APPLICATION:</div>
+                      <div class="bullet-item">Calculate arch load distributions</div>
+                      <div class="bullet-item">Design perfect dome geometry</div>
+                      <div class="bullet-item">Plan efficient aqueduct routes</div>
+                      <div class="bullet-item">Apply perspective in art</div>
+                      <div class="bullet-item">Create massive constructions</div>
+                  </td>
+                  <td class="level-4">
+                      <div class="complexity-header">ENGINEERING MASTERY:</div>
+                      <div class="bullet-item">Perfect dome construction (Pantheon)</div>
+                      <div class="bullet-item">Create lasting architectural forms</div>
+                      <div class="bullet-item">Establish engineering standards</div>
+                      <div class="bullet-item">Develop applied mathematics</div>
+                      <div class="bullet-item">Design empire-wide systems</div>
+                  </td>
+                  <td>
+                      <div class="belief-system">Imperial divinity: Monumental geometry</div>
+                      <div class="belief-system">Stoicism: Geometric order</div>
+                      <div class="belief-system">Roman pantheon: Domed heaven</div>
+                  </td>
+                  <td>
+                      <div class="aesthetic-shape">Arch and dome forms</div>
+                      <div class="aesthetic-shape">Classical column orders</div>
+                      <div class="aesthetic-shape">Geometric mosaic patterns</div>
+                      <div class="aesthetic-shape">Perspective wall paintings</div>
+                  </td>
+                  <td>
+                      <div class="material-object">Concrete (revolutionary)</div>
+                      <div class="material-object">Geometric mosaic tiles</div>
+                      <div class="material-object">Bronze surveying tools</div>
+                      <div class="material-object">Marble architectural elements</div>
+                  </td>
+              </tr>
+              
+              <tr>
+                  <td class="period">Byzantine<br>(330-1453 CE)</td>
+                  <td class="level-1">
+                      <div class="complexity-header">SACRED RECOGNITION:</div>
+                      <div class="bullet-item">Identify pendentive domes</div>
+                      <div class="bullet-item">Recognize icon proportions</div>
+                      <div class="bullet-item">Observe mosaic patterns</div>
+                      <div class="bullet-item">Notice manuscript geometry</div>
+                      <div class="bullet-item">See divine proportions</div>
+                  </td>
+                  <td class="level-2">
+                      <div class="complexity-header">THEOLOGICAL CLASSIFICATION:</div>
+                      <div class="bullet-item">Compare dome construction types</div>
+                      
