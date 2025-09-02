@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import NavigationHeader from "@/components/navigation-header";
+import AiChat from "@/components/ai-chat";
 import { Link } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
@@ -183,17 +184,23 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Today's Assignment */}
-        {todayAssignment ? (
-          <Card className="mb-8">
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <CardTitle className="flex items-center space-x-2">
-                  <Calendar className="w-6 h-6 text-primary" />
-                  <span>Today's Assignment</span>
-                </CardTitle>
-                {todayAssignment.completed ? (
-                  <Badge className="bg-green-100 text-green-800">
+        {/* Today's Practice - Prominent Section */}
+        <div className="mb-8">
+          <div className="text-center mb-6">
+            <h2 className="text-4xl font-bold text-primary mb-2">TODAY'S PRACTICE</h2>
+            <p className="text-lg text-muted-foreground">Your personalized musical focus for today</p>
+          </div>
+          
+          {todayAssignment ? (
+            <Card className="border-2 border-primary/20 shadow-lg hover:shadow-xl transition-shadow">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="flex items-center space-x-2 text-xl">
+                    <Calendar className="w-6 h-6 text-primary" />
+                    <span>Today's Assignment</span>
+                  </CardTitle>
+                  {todayAssignment.completed ? (
+                    <Badge className="bg-green-100 text-green-800">
                     <CheckCircle className="w-4 h-4 mr-1" />
                     Completed
                   </Badge>
@@ -245,9 +252,9 @@ export default function Dashboard() {
                   {!todayAssignment.completed ? (
                     <>
                       <Link href={todayAssignment.lessonId ? `/lesson/${todayAssignment.lessonId}` : `/${todayAssignment.instrumentId}`}>
-                        <Button className="flex-1" data-testid="button-start-assignment">
-                          <Play className="w-4 h-4 mr-2" />
-                          Start Assignment
+                        <Button size="lg" className="flex-1 text-lg py-3 bg-primary hover:bg-primary/90" data-testid="button-start-assignment">
+                          <Play className="w-5 h-5 mr-2" />
+                          START PRACTICE NOW
                         </Button>
                       </Link>
                       <Button 
@@ -270,10 +277,10 @@ export default function Dashboard() {
               </div>
             </CardContent>
           </Card>
-        ) : (
-          <Card className="mb-8">
-            <CardContent className="text-center py-12">
-              <BookOpen className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
+          ) : (
+            <Card className="border-2 border-dashed border-muted-foreground/20">
+              <CardContent className="text-center py-12">
+                <BookOpen className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
               <h3 className="text-lg font-semibold mb-2">No Assignment Today</h3>
               <p className="text-muted-foreground mb-6">
                 Take a break or explore at your own pace
@@ -402,7 +409,11 @@ export default function Dashboard() {
             </CardContent>
           </Card>
         )}
+        </div>
       </main>
+      
+      {/* AI Assistant */}
+      <AiChat context="Daily Practice Dashboard" />
     </div>
   );
 }

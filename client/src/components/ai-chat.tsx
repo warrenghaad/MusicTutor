@@ -102,16 +102,16 @@ export default function AiChat({ context }: AiChatProps) {
     return (
       <Button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-4 right-4 rounded-full w-12 h-12 shadow-lg"
+        className="fixed bottom-4 right-4 rounded-full w-14 h-14 shadow-lg bg-primary hover:bg-primary/90 z-50"
         data-testid="button-open-ai-chat"
       >
-        <MessageCircle className="w-5 h-5" />
+        <MessageCircle className="w-6 h-6 text-primary-foreground" />
       </Button>
     );
   }
 
   return (
-    <Card className="fixed bottom-4 right-4 w-80 h-96 shadow-lg">
+    <Card className="fixed bottom-4 right-4 w-80 h-96 shadow-lg z-40">
       <CardHeader className="pb-2">
         <div className="flex items-center justify-between">
           <CardTitle className="text-sm flex items-center gap-2">
