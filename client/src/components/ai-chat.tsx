@@ -111,8 +111,8 @@ export default function AiChat({ context }: AiChatProps) {
   }
 
   return (
-    <Card className="fixed bottom-4 right-4 w-80 h-96 shadow-lg z-40">
-      <CardHeader className="pb-2">
+    <Card className="fixed bottom-4 right-4 w-80 h-[28rem] shadow-lg z-40 flex flex-col">
+      <CardHeader className="pb-2 flex-shrink-0">
         <div className="flex items-center justify-between">
           <CardTitle className="text-sm flex items-center gap-2">
             <Bot className="w-4 h-4" />
@@ -133,8 +133,8 @@ export default function AiChat({ context }: AiChatProps) {
           </p>
         )}
       </CardHeader>
-      <CardContent className="p-0 flex flex-col h-full">
-        <ScrollArea className="flex-1 p-3">
+      <CardContent className="p-0 flex flex-col flex-1 min-h-0">
+        <ScrollArea className="flex-1 p-3 min-h-0">
           <div className="space-y-3">
             {messages.map((message) => (
               <div
@@ -176,14 +176,14 @@ export default function AiChat({ context }: AiChatProps) {
           </div>
           <div ref={messagesEndRef} />
         </ScrollArea>
-        <div className="p-3 border-t">
+        <div className="p-3 border-t flex-shrink-0 bg-background">
           <div className="flex gap-2">
             <Input
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyPress={handleKeyPress}
               placeholder="Ask about harmony, voice leading, theory..."
-              className="text-xs"
+              className="text-sm flex-1"
               disabled={isLoading}
               data-testid="input-ai-chat-message"
             />
@@ -193,7 +193,7 @@ export default function AiChat({ context }: AiChatProps) {
               size="sm"
               data-testid="button-send-ai-message"
             >
-              <Send className="w-3 h-3" />
+              <Send className="w-4 h-4" />
             </Button>
           </div>
         </div>
