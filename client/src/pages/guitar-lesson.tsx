@@ -5,6 +5,7 @@ import NavigationHeader from "@/components/navigation-header";
 import LessonSidebar from "@/components/lesson-sidebar";
 import PracticeTools from "@/components/practice-tools";
 import ChordBuilder from "@/components/chord-builder";
+import AiChat from "@/components/ai-chat";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -788,6 +789,9 @@ export default function GuitarLesson() {
       </div>
       
       <PracticeTools />
+      
+      {/* AI Assistant - passes lesson context */}
+      <AiChat context={lesson ? `Guitar Lesson: ${lesson.title} - ${lesson.description}` : "Guitar Lesson"} />
     </div>
   );
 }
