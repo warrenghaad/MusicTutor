@@ -21,6 +21,86 @@ const anthropic = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY,
 });
 
+// Assignment generation templates for randomization
+const assignmentTemplates = [
+  {
+    instrumentId: "guitar",
+    title: "Fretboard Exploration", 
+    description: "Practice chord transitions and explore the relationship between chord shapes and scales",
+    exerciseType: "practice",
+    estimatedDuration: 25,
+    difficulty: "intermediate",
+    concepts: ["chord shapes", "scale patterns", "fretboard mapping"]
+  },
+  {
+    instrumentId: "piano",
+    title: "Voice Leading Mastery",
+    description: "Focus on smooth voice leading between complex chord progressions", 
+    exerciseType: "harmony",
+    estimatedDuration: 30,
+    difficulty: "advanced",
+    concepts: ["voice leading", "chord progressions", "harmonic analysis"]
+  },
+  {
+    instrumentId: "melody",
+    title: "Chromatic Voice Leading",
+    description: "Practice chromatic approach tones and smooth melodic connections between chord changes",
+    exerciseType: "composition", 
+    estimatedDuration: 35,
+    difficulty: "advanced",
+    concepts: ["chromatic harmony", "voice independence", "counterpoint"]
+  },
+  {
+    instrumentId: "guitar",
+    title: "Wide Interval Voicings",
+    description: "Explore quartal harmony and drop voicings across the fretboard",
+    exerciseType: "harmony",
+    estimatedDuration: 20,
+    difficulty: "advanced", 
+    concepts: ["quartal harmony", "drop voicings", "wide intervals"]
+  },
+  {
+    instrumentId: "melody",
+    title: "Bach-Style Counterpoint",
+    description: "Compose two-part inventions with motivic development and imitative techniques",
+    exerciseType: "composition",
+    estimatedDuration: 40,
+    difficulty: "advanced",
+    concepts: ["counterpoint", "imitation", "motivic development"]
+  },
+  {
+    instrumentId: "piano", 
+    title: "Neo-Riemannian Transformations",
+    description: "Practice P, L, R transformations and chromatic mediant progressions",
+    exerciseType: "theory",
+    estimatedDuration: 25,
+    difficulty: "advanced",
+    concepts: ["transformational theory", "chromatic mediants", "hexatonic cycles"]
+  },
+  {
+    instrumentId: "guitar",
+    title: "Modal Improvisation",
+    description: "Explore different modes across the fretboard with focus on characteristic tones",
+    exerciseType: "improvisation",
+    estimatedDuration: 30,
+    difficulty: "intermediate",
+    concepts: ["modes", "improvisation", "characteristic tones"]
+  }
+];
+
+async function generateRandomAssignment(userId: string, date: string) {
+  // Use date as seed for consistent randomization per day
+  const dayOfYear = Math.floor((new Date(date).getTime() - new Date(new Date().getFullYear(), 0, 0).getTime()) / (1000 * 60 * 60 * 24));
+  const templateIndex = dayOfYear % assignmentTemplates.length;
+  const template = assignmentTemplates[templateIndex];
+  
+  return await storage.createDailyAssignment({
+    userId,
+    date,
+    ...template
+  });
+}
+
 export async function registerRoutes(app: Express): Promise<Server> {
   // Instruments
   app.get("/api/instruments", async (req, res) => {
@@ -499,19 +579,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const assignment = await storage.getDailyAssignmentForDate(userId, date);
       
       if (!assignment) {
-        // Create a demo assignment for today if none exists
+        // Create a randomized assignment for today if none exists
         if (date === new Date().toISOString().split('T')[0]) {
-          const todayAssignment = await storage.createDailyAssignment({
-            userId,
-            date,
-            instrumentId: "guitar",
-            title: "Fretboard Exploration",
-            description: "Practice chord transitions and explore the relationship between chord shapes and scales",
-            exerciseType: "practice",
-            estimatedDuration: 25,
-            difficulty: "intermediate",
-            concepts: ["chord shapes", "scale patterns", "fretboard mapping"],
-          });
+          const todayAssignment = await generateRandomAssignment(userId, date);
           res.json(todayAssignment);
         } else {
           res.json(null);
