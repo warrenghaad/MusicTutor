@@ -83,6 +83,7 @@ export default function Dashboard() {
     switch (instrumentId) {
       case "guitar": return <Guitar className="w-5 h-5" />;
       case "piano": return <Piano className="w-5 h-5" />;
+      case "melody": return <Music className="w-5 h-5" />;
       default: return <Music className="w-5 h-5" />;
     }
   };
@@ -298,6 +299,12 @@ export default function Dashboard() {
                     Explore Piano
                   </Button>
                 </Link>
+                <Link href="/melody">
+                  <Button variant="outline" data-testid="button-explore-melody">
+                    <Music className="w-4 h-4 mr-2" />
+                    Melodic Harmony
+                  </Button>
+                </Link>
               </div>
             </CardContent>
           </Card>
@@ -322,6 +329,13 @@ export default function Dashboard() {
                   <Button variant="ghost" className="w-full justify-start" data-testid="button-piano-lessons">
                     <Piano className="w-4 h-4 mr-3" />
                     Piano Harmony
+                    <ArrowRight className="w-4 h-4 ml-auto" />
+                  </Button>
+                </Link>
+                <Link href="/melody">
+                  <Button variant="ghost" className="w-full justify-start" data-testid="button-melodic-harmony">
+                    <Music className="w-4 h-4 mr-3" />
+                    Melodic Harmony & Voice Leading
                     <ArrowRight className="w-4 h-4 ml-auto" />
                   </Button>
                 </Link>

@@ -109,10 +109,12 @@ export class MemStorage implements IStorage {
     const guitar: Instrument = { id: "guitar", name: "guitar", displayName: "Guitar", icon: "fas fa-guitar" };
     const piano: Instrument = { id: "piano", name: "piano", displayName: "Piano", icon: "fas fa-music" };
     const banjo: Instrument = { id: "banjo", name: "banjo", displayName: "Banjo", icon: "fas fa-drum" };
+    const melody: Instrument = { id: "melody", name: "melody", displayName: "Melodic Harmony", icon: "fas fa-music" };
     
     this.instruments.set(guitar.id, guitar);
     this.instruments.set(piano.id, piano);
     this.instruments.set(banjo.id, banjo);
+    this.instruments.set(melody.id, melody);
 
     // Initialize lesson paths - Guitar (Advanced)
     const guitarImprov: LessonPath = {
@@ -146,6 +148,27 @@ export class MemStorage implements IStorage {
       order: 1
     };
     this.lessonPaths.set(banjoArrangements.id, banjoArrangements);
+
+    // Melodic Harmony paths
+    const melodicHarmony: LessonPath = {
+      id: "melodic-harmony",
+      instrumentId: "melody",
+      name: "Complex Melodic Harmony & Voice Leading",
+      description: "Advanced voice leading, counterpoint, and multi-voice melodic composition for digital production",
+      difficulty: "advanced",
+      order: 1
+    };
+    this.lessonPaths.set(melodicHarmony.id, melodicHarmony);
+
+    const melodicComposition: LessonPath = {
+      id: "melodic-composition",
+      instrumentId: "melody",
+      name: "Advanced Melodic Composition",
+      description: "Bach-style counterpoint, chromatic voice leading, and complex harmonic structures for FL Studio",
+      difficulty: "advanced", 
+      order: 2
+    };
+    this.lessonPaths.set(melodicComposition.id, melodicComposition);
 
     // Initialize advanced lessons
     const fretboardExploration: Lesson = {
@@ -206,6 +229,115 @@ export class MemStorage implements IStorage {
       prerequisites: []
     };
     this.lessons.set(banjoArrangement.id, banjoArrangement);
+
+    // Melodic Harmony Lessons
+    const voiceLeadingMastery: Lesson = {
+      id: "voice-leading-mastery",
+      pathId: "melodic-harmony",
+      title: "Advanced Voice Leading & Multi-Voice Composition",
+      description: "Master complex voice leading principles for FL Studio and digital composition",
+      content: {
+        theory: "Advanced voice leading creates smooth melodic motion between harmonic changes. Understanding voice independence, parallel motion restrictions, and chromatic approach techniques enables sophisticated harmonic composition.",
+        concepts: [
+          "Four-part voice leading rules",
+          "Chromatic voice leading", 
+          "Voice independence and counterpoint",
+          "Parallel motion restrictions",
+          "Leading tone resolution",
+          "Common tone retention",
+          "Contrary motion principles",
+          "FL Studio MIDI implementation"
+        ],
+        exercises: [
+          {
+            name: "Bach Chorale Style",
+            description: "Write four-part harmonizations with smooth voice leading",
+            progression: ["I", "vi", "IV", "V", "I"],
+            techniques: ["Common tone retention", "Step-wise motion", "Contrary motion"]
+          },
+          {
+            name: "Chromatic Voice Leading",
+            description: "Use chromatic passing tones to create smooth voice leading",
+            progression: ["Cmaj7", "C#dim7", "Dm7", "G7", "Cmaj7"],
+            techniques: ["Chromatic approach", "Diminished passing chords", "Linear harmony"]
+          },
+          {
+            name: "Wide Interval Voicings",
+            description: "Create spacious harmonic textures with wide voice spacing",
+            progression: ["Cmaj9", "Am11", "Dm9", "G13sus4", "Cmaj9"],
+            techniques: ["Drop voicings", "Quartal harmony", "Upper structure triads"]
+          },
+          {
+            name: "Neo-Riemannian Progressions",
+            description: "Explore chromatic mediant relationships and transformational theory",
+            progression: ["C", "Ab", "F", "Db", "C"],
+            techniques: ["P, L, R transformations", "Hexatonic cycles", "Chromatic mediants"]
+          }
+        ],
+        flStudioTips: [
+          "Use Piano Roll to visualize voice leading connections",
+          "Assign each voice to separate MIDI channels",
+          "Use different colors for each voice in Piano Roll",
+          "Export MIDI files for external notation software",
+          "Use FL's Chord Pad for quick harmonic sketching"
+        ]
+      },
+      duration: 35,
+      order: 1,
+      prerequisites: []
+    };
+    this.lessons.set(voiceLeadingMastery.id, voiceLeadingMastery);
+
+    const counterpointComposition: Lesson = {
+      id: "counterpoint-composition", 
+      pathId: "melodic-composition",
+      title: "Bach-Style Counterpoint for Modern Production",
+      description: "Apply classical counterpoint principles to contemporary melodic composition in FL Studio",
+      content: {
+        theory: "Counterpoint creates independent melodic lines that combine harmonically. Bach's principles of melodic independence, rhythmic diversity, and harmonic logic apply directly to modern melodic composition and arrangement.",
+        concepts: [
+          "Species counterpoint fundamentals",
+          "Melodic independence rules", 
+          "Rhythmic displacement techniques",
+          "Imitative counterpoint",
+          "Invertible counterpoint",
+          "Canon and fugue structures",
+          "Modern harmonic applications",
+          "FL Studio workflow optimization"
+        ],
+        exercises: [
+          {
+            name: "Two-Part Invention Style",
+            description: "Compose Bach-style two-part inventions with motivic development",
+            techniques: ["Imitation", "Sequence", "Inversion", "Augmentation"],
+            structure: "Exposition - Development - Recapitulation"
+          },
+          {
+            name: "Modern Fugue Exposition", 
+            description: "Create fugue-style entrances with contemporary harmonic language",
+            techniques: ["Subject and answer design", "Tonal vs real answers", "Counter-subjects"],
+            harmonicLanguage: ["Extended chords", "Modal interchange", "Chromatic harmony"]
+          },
+          {
+            name: "Polyrhythmic Counterpoint",
+            description: "Layer independent rhythmic patterns while maintaining harmonic coherence",
+            techniques: ["3-against-2 polyrhythm", "Displaced accents", "Metric modulation"],
+            application: "Contemporary electronic music production"
+          }
+        ],
+        flStudioWorkflow: [
+          "Use Step Sequencer for polyrhythmic patterns",
+          "Layer multiple instruments for voice independence", 
+          "Use Channel Rack for easy voice management",
+          "Apply different swing settings per voice",
+          "Use FL's built-in harmony tools for analysis"
+        ]
+      },
+      duration: 40,
+      order: 1,
+      prerequisites: []
+    };
+    this.lessons.set(counterpointComposition.id, counterpointComposition);
 
     // Initialize advanced chords
     const cMajor: Chord = {
