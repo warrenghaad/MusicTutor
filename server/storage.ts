@@ -231,6 +231,45 @@ export class MemStorage implements IStorage {
     };
     this.lessons.set(banjoArrangement.id, banjoArrangement);
 
+    // Additional Guitar Lessons for Daily Assignments
+    const guitarWideVoicings: Lesson = {
+      id: "guitar-wide-voicings",
+      pathId: "guitar-improv",
+      title: "Wide Interval Voicings",
+      description: "Explore quartal harmony and drop voicings across the fretboard",
+      content: {
+        theory: "Wide interval voicings use fourths, fifths, and larger intervals to create open, modern harmonic textures. Drop voicings redistribute chord tones across the fretboard for richer harmonic content.",
+        concepts: ["Quartal harmony", "Drop 2 voicings", "Drop 3 voicings", "Wide interval structures"],
+        examples: [
+          { name: "Quartal Cmaj7", voicing: "C-F-Bb-E (root-4th-b7-3rd)", frets: "8-10-8-9" },
+          { name: "Drop 2 Cmaj7", voicing: "E-C-G-B (3rd-root-5th-7th)", frets: "12-8-12-12" }
+        ]
+      },
+      duration: 20,
+      order: 2,
+      prerequisites: ["fretboard-exploration"]
+    };
+    this.lessons.set(guitarWideVoicings.id, guitarWideVoicings);
+
+    const guitarModalImprov: Lesson = {
+      id: "guitar-modal-improv",
+      pathId: "guitar-improv", 
+      title: "Modal Improvisation",
+      description: "Explore different modes across the fretboard with focus on characteristic tones",
+      content: {
+        theory: "Modal improvisation focuses on the characteristic tones that distinguish each mode. Understanding these unique intervals allows for authentic modal expression.",
+        concepts: ["Modal characteristic tones", "Dorian b3 and natural 6", "Mixolydian b7", "Modal interchange"],
+        examples: [
+          { mode: "Dorian", characteristic: "Natural 6th", example: "Am with F# creates A Dorian" },
+          { mode: "Mixolydian", characteristic: "Flat 7th", example: "G major with F natural creates G Mixolydian" }
+        ]
+      },
+      duration: 30,
+      order: 3,
+      prerequisites: ["fretboard-exploration"]
+    };
+    this.lessons.set(guitarModalImprov.id, guitarModalImprov);
+
     // Melodic Harmony Lessons
     const voiceLeadingMastery: Lesson = {
       id: "voice-leading-mastery",

@@ -10,13 +10,24 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { ChevronLeft, ChevronRight, Save, CheckCircle, ChevronDown, ChevronUp } from "lucide-react";
-import type { Lesson, LessonPath } from "@shared/schema";
+import type { Lesson, LessonPath, DailyAssignment } from "@shared/schema";
 import { audioEngine } from "@/utils/audioEngine";
 
 export default function GuitarLesson() {
   const params = useParams();
-  const lessonId = params.lessonId || "fretboard-exploration";
   const [expandedConcept, setExpandedConcept] = useState<string | null>(null);
+  
+  // Get today's date for daily assignment
+  const today = new Date().toISOString().split('T')[0];
+  
+  // Fetch today's assignment to see if it's a guitar lesson
+  const { data: todayAssignment } = useQuery<DailyAssignment>({
+    queryKey: ["/api/daily-assignments", today],
+  });
+  
+  // Use lessonId from URL, or from today's assignment if it's guitar, otherwise default
+  const lessonId = params.lessonId || 
+    (todayAssignment?.instrumentId === "guitar" ? todayAssignment.lessonId || "fretboard-exploration" : "fretboard-exploration");
 
   const handlePlayProgression = async (chords: string[]) => {
     try {
