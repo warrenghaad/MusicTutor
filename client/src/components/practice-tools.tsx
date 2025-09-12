@@ -1,16 +1,45 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { X, Play, Pause, SkipBack, SkipForward } from "lucide-react";
 
-export default function PracticeTools() {
-  const [isVisible, setIsVisible] = useState(true);
+interface PracticeToolsProps {
+  isVisible?: boolean;
+  onClose?: () => void;
+}
+
+export default function PracticeTools({ isVisible = true, onClose }: PracticeToolsProps) {
+  const [internalVisible, setInternalVisible] = useState(isVisible);
   const [isMetronomeActive, setIsMetronomeActive] = useState(false);
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [bpm, setBpm] = useState([120]);
 
-  if (!isVisible) {
+  // Sync external prop with internal state
+  useEffect(() => {
+    setInternalVisible(isVisible);
+  }, [isVisible]);
+
+  // Handle Escape key to close dialog
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        handleClose();
+      }
+    };
+
+    if (internalVisible) {
+      document.addEventListener('keydown', handleEscape);
+      return () => document.removeEventListener('keydown', handleEscape);
+    }
+  }, [internalVisible]);
+
+  const handleClose = () => {
+    setInternalVisible(false);
+    onClose?.();
+  };
+
+  if (!internalVisible) {
     return null;
   }
 
@@ -23,7 +52,8 @@ export default function PracticeTools() {
             <Button 
               variant="ghost" 
               size="icon"
-              onClick={() => setIsVisible(false)}
+              onClick={handleClose}
+              aria-label="Close Practice Tools"
               data-testid="button-close-practice-tools"
             >
               <X className="w-4 h-4" />

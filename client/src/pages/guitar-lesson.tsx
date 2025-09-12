@@ -16,6 +16,7 @@ import { audioEngine } from "@/utils/audioEngine";
 export default function GuitarLesson() {
   const params = useParams();
   const [expandedConcept, setExpandedConcept] = useState<string | null>(null);
+  const [practiceToolsVisible, setPracticeToolsVisible] = useState(false);
   
   // Get today's date for daily assignment
   const today = new Date().toISOString().split('T')[0];
@@ -101,6 +102,7 @@ export default function GuitarLesson() {
           instrument="guitar" 
           currentLessonId={lessonId}
           paths={paths || []}
+          onOpenPracticeTools={() => setPracticeToolsVisible(true)}
         />
         
         <main className="flex-1 overflow-y-auto">
@@ -799,7 +801,10 @@ export default function GuitarLesson() {
         </main>
       </div>
       
-      <PracticeTools />
+      <PracticeTools 
+        isVisible={practiceToolsVisible}
+        onClose={() => setPracticeToolsVisible(false)}
+      />
       
       {/* AI Assistant - passes lesson context */}
       <AiChat context={lesson ? `Guitar Lesson: ${lesson.title} - ${lesson.description}` : "Guitar Lesson"} />

@@ -9,9 +9,10 @@ interface LessonSidebarProps {
   instrument: string;
   currentLessonId: string;
   paths: LessonPath[];
+  onOpenPracticeTools?: () => void;
 }
 
-export default function LessonSidebar({ instrument, currentLessonId, paths }: LessonSidebarProps) {
+export default function LessonSidebar({ instrument, currentLessonId, paths, onOpenPracticeTools }: LessonSidebarProps) {
   const currentPath = paths[0]; // Simplified - take first path
 
   const { data: lessons } = useQuery<Lesson[]>({
@@ -90,6 +91,7 @@ export default function LessonSidebar({ instrument, currentLessonId, paths }: Le
             <Button 
               variant="outline" 
               className="h-16 flex flex-col space-y-1"
+              onClick={onOpenPracticeTools}
               data-testid="button-metronome"
             >
               <Clock className="w-4 h-4 text-primary" />
