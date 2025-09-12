@@ -217,18 +217,74 @@ export default function BanjoLesson() {
                 </CardHeader>
                 <CardContent>
                   <div className="grid md:grid-cols-3 gap-4">
-                    <Button className="h-20 flex flex-col space-y-2" data-testid="button-chord-converter">
-                      <Music className="w-6 h-6" />
-                      <span className="text-sm">Chord Converter</span>
-                    </Button>
-                    <Button className="h-20 flex flex-col space-y-2" data-testid="button-tab-generator">
-                      <FileMusic className="w-6 h-6" />
-                      <span className="text-sm">Tab Generator</span>
-                    </Button>
-                    <Button className="h-20 flex flex-col space-y-2" data-testid="button-ensemble-writer">
-                      <Users className="w-6 h-6" />
-                      <span className="text-sm">Ensemble Writer</span>
-                    </Button>
+                    {/* Chord Converter Tool */}
+                    <div className="bg-muted rounded-lg p-4">
+                      <div className="flex items-center space-x-2 mb-3">
+                        <Music className="w-5 h-5 text-primary" />
+                        <h4 className="font-medium">Chord Converter</h4>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="grid grid-cols-2 gap-2 text-xs">
+                          <div className="bg-background rounded p-2">
+                            <div className="font-medium mb-1">Standard → G Tuning</div>
+                            <div>C → G: 3rd fret</div>
+                            <div>F → C: 5th fret</div>
+                            <div>G → D: 7th fret</div>
+                          </div>
+                          <div className="bg-background rounded p-2">
+                            <div className="font-medium mb-1">Quick Conversions</div>
+                            <div>Dm → Am: Down 5</div>
+                            <div>A7 → E7: Down 5</div>
+                            <div>Capo +2 = D tuning</div>
+                          </div>
+                        </div>
+                        <Button size="sm" className="w-full" data-testid="button-chord-converter">
+                          <Music className="w-4 h-4 mr-1" />
+                          Open Converter
+                        </Button>
+                      </div>
+                    </div>
+
+                    {/* Tab Generator Tool */}
+                    <div className="bg-muted rounded-lg p-4">
+                      <div className="flex items-center space-x-2 mb-3">
+                        <FileMusic className="w-5 h-5 text-primary" />
+                        <h4 className="font-medium">Tab Generator</h4>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="bg-background rounded p-2 text-xs font-mono">
+                          <div>G |--0---2---0---2--|</div>
+                          <div>D |----0---0---0----|</div>
+                          <div>G |0---0---0---0----|</div>
+                          <div>B |--3---3---3---3--|</div>
+                          <div>D |0---0---0---0----|</div>
+                        </div>
+                        <Button size="sm" className="w-full" data-testid="button-tab-generator">
+                          <FileMusic className="w-4 h-4 mr-1" />
+                          Generate Tab
+                        </Button>
+                      </div>
+                    </div>
+
+                    {/* Ensemble Writer Tool */}
+                    <div className="bg-muted rounded-lg p-4">
+                      <div className="flex items-center space-x-2 mb-3">
+                        <Users className="w-5 h-5 text-primary" />
+                        <h4 className="font-medium">Ensemble Writer</h4>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="grid grid-cols-1 gap-1 text-xs">
+                          <div className="bg-background rounded p-1 px-2">🪕 Banjo: Melody + Rolls</div>
+                          <div className="bg-background rounded p-1 px-2">🎸 Guitar: Chord Comp</div>
+                          <div className="bg-background rounded p-1 px-2">🎻 Fiddle: Harmony Line</div>
+                          <div className="bg-background rounded p-1 px-2">🎵 Bass: Root Motion</div>
+                        </div>
+                        <Button size="sm" className="w-full" data-testid="button-ensemble-writer">
+                          <Users className="w-4 h-4 mr-1" />
+                          Write Parts
+                        </Button>
+                      </div>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
