@@ -221,6 +221,7 @@ export class MemStorage implements IStorage {
         concepts: ["Chord reduction", "Fingerpicking patterns", "Ensemble writing", "Style adaptation"],
         examples: [
           { song: "Yesterday", techniques: ["Fingerpicking", "Chord melody"] },
+          { song: "Across the Universe", techniques: ["Clawhammer", "Drop-thumb", "Melodic style"] },
           { song: "Hotel California", techniques: ["Arpeggiated accompaniment", "Lead lines"] }
         ]
       },
@@ -456,6 +457,32 @@ export class MemStorage implements IStorage {
       tags: ["ballad", "pop classic", "fingerpicking"]
     };
     this.songs.set(yesterday.id, yesterday);
+
+    const acrossTheUniverse: Song = {
+      id: "across-the-universe",
+      title: "Across the Universe",
+      artist: "The Beatles",
+      key: "D",
+      originalKey: "D",
+      tempo: 76,
+      chordProgression: ["D", "Bm", "F#m", "Em", "A", "A7", "D", "Gm"],
+      arrangements: {
+        banjo: {
+          tuning: "gDGBD",
+          style: "clawhammer",
+          techniques: ["drop-thumb", "forward roll", "melodic style"]
+        },
+        guitar: {
+          capo: 0,
+          style: "fingerstyle",
+          techniques: ["arpeggios", "melody over bass"]
+        }
+      },
+      genre: "psychedelic pop",
+      difficulty: "intermediate",
+      tags: ["meditation", "spiritual", "fingerpicking", "modal"]
+    };
+    this.songs.set(acrossTheUniverse.id, acrossTheUniverse);
 
     // Initialize basic practice settings
     const defaultSettings: PracticeSettings = {
