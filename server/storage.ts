@@ -221,7 +221,9 @@ export class MemStorage implements IStorage {
         concepts: ["Chord reduction", "Fingerpicking patterns", "Ensemble writing", "Style adaptation"],
         examples: [
           { song: "Yesterday", techniques: ["Fingerpicking", "Chord melody"] },
-          { song: "Across the Universe", techniques: ["Clawhammer", "Drop-thumb", "Melodic style"] },
+          { song: "Across the Universe", techniques: ["Clawhammer", "Drop-thumb", "Melodic style"], midiFiles: 3 },
+          { song: "All Of Me", techniques: ["Chord melody", "Arpeggios"], midiFiles: 1 },
+          { song: "Georgia on My Mind", techniques: ["Jazz fingerstyle", "Melodic style"], midiFiles: 1 },
           { song: "Hotel California", techniques: ["Arpeggiated accompaniment", "Lead lines"] }
         ]
       },
@@ -509,12 +511,20 @@ export class MemStorage implements IStorage {
         banjo: {
           tuning: "gDGBD",
           style: "clawhammer",
-          techniques: ["drop-thumb", "forward roll", "melodic style"]
+          techniques: ["drop-thumb", "forward roll", "melodic style"],
+          midiFiles: [
+            "/midi/Across the Universe_1757652184688.mid",
+            "/midi/Across the Universe (1)_1757652184687.mid", 
+            "/midi/Across-The-Universe_1757652184688.mid"
+          ]
         },
         guitar: {
           capo: 0,
           style: "fingerstyle",
-          techniques: ["arpeggios", "melody over bass"]
+          techniques: ["arpeggios", "melody over bass"],
+          midiFiles: [
+            "/midi/Across the Universe_1757652184688.mid"
+          ]
         }
       },
       genre: "psychedelic pop",
@@ -522,6 +532,60 @@ export class MemStorage implements IStorage {
       tags: ["meditation", "spiritual", "fingerpicking", "modal"]
     };
     this.songs.set(acrossTheUniverse.id, acrossTheUniverse);
+
+    const allOfMe: Song = {
+      id: "all-of-me",
+      title: "All Of Me", 
+      artist: "John Legend",
+      key: "Ab",
+      originalKey: "Ab",
+      tempo: 120,
+      chordProgression: ["Ab", "Fm", "Db", "Eb"],
+      arrangements: {
+        guitar: {
+          capo: 1,
+          style: "fingerstyle",
+          techniques: ["chord melody", "bass lines"],
+          midiFiles: ["/midi/All_Of_Me_guit-bass-alt_1757652184689.mid"]
+        },
+        banjo: {
+          tuning: "gDGBD", 
+          style: "fingerpicking",
+          techniques: ["chord melody", "arpeggios"]
+        }
+      },
+      genre: "contemporary",
+      difficulty: "intermediate", 
+      tags: ["ballad", "contemporary", "chord melody"]
+    };
+    this.songs.set(allOfMe.id, allOfMe);
+
+    const georgiaOnMyMind: Song = {
+      id: "georgia-on-my-mind",
+      title: "Georgia on My Mind",
+      artist: "Ray Charles",
+      key: "F",
+      originalKey: "F", 
+      tempo: 70,
+      chordProgression: ["F", "A7", "Dm", "Gm", "C7", "F"],
+      arrangements: {
+        guitar: {
+          capo: 0,
+          style: "jazz fingerstyle",
+          techniques: ["chord melody", "walking bass"],
+          midiFiles: ["/midi/Georgia_on_my_Mind_guitar_1757652184691.mid"]
+        },
+        banjo: {
+          tuning: "gDGBD",
+          style: "fingerpicking", 
+          techniques: ["chord melody", "melodic style"]
+        }
+      },
+      genre: "jazz standard",
+      difficulty: "advanced",
+      tags: ["jazz", "standard", "chord melody"]
+    };
+    this.songs.set(georgiaOnMyMind.id, georgiaOnMyMind);
 
     // Initialize basic practice settings
     const defaultSettings: PracticeSettings = {
