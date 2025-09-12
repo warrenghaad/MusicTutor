@@ -246,6 +246,9 @@ export default function GuitarLesson() {
                     {/* Advanced Harmonic Analysis */}
                     <div className="bg-background rounded-lg p-4">
                       <h3 className="text-sm font-semibold text-foreground mb-3">Chromatic Planing & Parallel Motion Studies</h3>
+                      <div className="relative mb-6">
+                        <ChordBuilder />
+                      </div>
                       <div className="relative">
                         <div className="grid grid-cols-4 gap-1 mb-2">
                           <div className="text-xs text-center text-muted-foreground">I7</div>
