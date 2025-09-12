@@ -48,19 +48,19 @@ export default function Dashboard() {
   const today = new Date().toISOString().split('T')[0];
 
   // Get today's assignment
-  const { data: todayAssignment, isLoading: loadingAssignment } = useQuery({
+  const { data: todayAssignment, isLoading: loadingAssignment } = useQuery<DailyAssignment>({
     queryKey: ["/api/daily-assignments", today],
   });
 
   // Get this week's progress
-  const { data: weeklyProgress = [], isLoading: loadingWeekly } = useQuery({
+  const { data: weeklyProgress = [], isLoading: loadingWeekly } = useQuery<DailyAssignment[]>({
     queryKey: ["/api/daily-assignments/week"],
   });
 
   // Complete assignment mutation
   const completeAssignmentMutation = useMutation({
     mutationFn: (assignmentId: string) => 
-      apiRequest(`/api/daily-assignments/${assignmentId}/complete`, { method: "POST" }),
+      apiRequest(`/api/daily-assignments/${assignmentId}/complete`, "POST"),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/daily-assignments"] });
       toast({
@@ -89,14 +89,14 @@ export default function Dashboard() {
   };
 
   const calculateWeeklyProgress = () => {
-    if (!weeklyProgress || weeklyProgress.length === 0) return 0;
+    if (!Array.isArray(weeklyProgress) || weeklyProgress.length === 0) return 0;
     const completed = weeklyProgress.filter((a: DailyAssignment) => a.completed).length;
     const total = weeklyProgress.length;
     return total > 0 ? (completed / total) * 100 : 0;
   };
 
   const getTotalPracticeTime = () => {
-    if (!weeklyProgress || weeklyProgress.length === 0) return 0;
+    if (!Array.isArray(weeklyProgress) || weeklyProgress.length === 0) return 0;
     return weeklyProgress.reduce((total: number, assignment: DailyAssignment) => 
       total + (assignment.timeSpent || 0), 0);
   };
@@ -139,7 +139,7 @@ export default function Dashboard() {
             <div className="text-right">
               <div className="text-sm text-muted-foreground">Week Progress</div>
               <div className="text-2xl font-bold text-primary">
-                {weeklyProgress ? weeklyProgress.filter((a: DailyAssignment) => a.completed).length : 0}/{weeklyProgress ? weeklyProgress.length : 0}
+                {Array.isArray(weeklyProgress) ? weeklyProgress.filter((a: DailyAssignment) => a.completed).length : 0}/{Array.isArray(weeklyProgress) ? weeklyProgress.length : 0}
               </div>
             </div>
           </div>
@@ -200,7 +200,7 @@ export default function Dashboard() {
                     <Calendar className="w-6 h-6 text-primary" />
                     <span>Today's Assignment</span>
                   </CardTitle>
-                  {todayAssignment.completed ? (
+                  {todayAssignment?.completed ? (
                     <Badge className="bg-green-100 text-green-800">
                     <CheckCircle className="w-4 h-4 mr-1" />
                     Completed
@@ -208,7 +208,7 @@ export default function Dashboard() {
                 ) : (
                   <Badge variant="outline">
                     <Clock className="w-4 h-4 mr-1" />
-                    {todayAssignment.estimatedDuration} min
+                    {todayAssignment?.estimatedDuration || 0} min
                   </Badge>
                 )}
               </div>
@@ -217,30 +217,30 @@ export default function Dashboard() {
               <div className="space-y-4">
                 <div className="flex items-center space-x-4">
                   <div className="flex items-center space-x-2">
-                    {getInstrumentIcon(todayAssignment.instrumentId)}
-                    <span className="font-medium capitalize">{todayAssignment.instrumentId}</span>
+                    {getInstrumentIcon(todayAssignment?.instrumentId || 'guitar')}
+                    <span className="font-medium capitalize">{todayAssignment?.instrumentId || 'guitar'}</span>
                   </div>
                   <Badge 
                     variant="secondary" 
-                    className={getDifficultyColor(todayAssignment.difficulty)}
+                    className={getDifficultyColor(todayAssignment?.difficulty || 'beginner')}
                   >
-                    {todayAssignment.difficulty}
+                    {todayAssignment?.difficulty || 'beginner'}
                   </Badge>
-                  <Badge variant="outline">{todayAssignment.exerciseType}</Badge>
+                  <Badge variant="outline">{todayAssignment?.exerciseType || 'practice'}</Badge>
                 </div>
 
                 <div>
-                  <h3 className="text-xl font-semibold mb-2">{todayAssignment.title}</h3>
-                  {todayAssignment.description && (
+                  <h3 className="text-xl font-semibold mb-2">{todayAssignment?.title || 'No assignment today'}</h3>
+                  {todayAssignment?.description && (
                     <p className="text-muted-foreground mb-4">{todayAssignment.description}</p>
                   )}
                 </div>
 
-                {todayAssignment.concepts && todayAssignment.concepts.length > 0 && (
+                {todayAssignment?.concepts && todayAssignment.concepts.length > 0 && (
                   <div>
                     <p className="text-sm font-medium mb-2">Focus Areas:</p>
                     <div className="flex flex-wrap gap-2">
-                      {todayAssignment.concepts.map((concept, index) => (
+                      {todayAssignment.concepts.map((concept: string, index: number) => (
                         <Badge key={index} variant="outline" className="text-xs">
                           {concept}
                         </Badge>
@@ -250,9 +250,9 @@ export default function Dashboard() {
                 )}
 
                 <div className="flex space-x-4 pt-4">
-                  {!todayAssignment.completed ? (
+                  {!todayAssignment?.completed ? (
                     <>
-                      <Link href={todayAssignment.lessonId ? `/lesson/${todayAssignment.lessonId}` : `/${todayAssignment.instrumentId}`}>
+                      <Link href={todayAssignment?.lessonId ? `/lesson/${todayAssignment.lessonId}` : `/${todayAssignment?.instrumentId || 'guitar'}`}>
                         <Button size="lg" className="flex-1 text-lg py-3 bg-primary hover:bg-primary/90" data-testid="button-start-assignment">
                           <Play className="w-5 h-5 mr-2" />
                           START PRACTICE NOW
@@ -260,7 +260,7 @@ export default function Dashboard() {
                       </Link>
                       <Button 
                         variant="outline"
-                        onClick={() => completeAssignmentMutation.mutate(todayAssignment.id)}
+                        onClick={() => completeAssignmentMutation.mutate(todayAssignment?.id || '')}
                         disabled={completeAssignmentMutation.isPending}
                         data-testid="button-mark-complete"
                       >
@@ -271,7 +271,7 @@ export default function Dashboard() {
                   ) : (
                     <div className="flex items-center space-x-4 text-green-600">
                       <CheckCircle className="w-5 h-5" />
-                      <span className="font-medium">Completed in {todayAssignment.timeSpent || 0} minutes</span>
+                      <span className="font-medium">Completed in {todayAssignment?.timeSpent || 0} minutes</span>
                     </div>
                   )}
                 </div>
@@ -383,7 +383,7 @@ export default function Dashboard() {
         </div>
 
         {/* This Week's Schedule Preview */}
-        {weeklyProgress && weeklyProgress.length > 0 && (
+        {Array.isArray(weeklyProgress) && weeklyProgress.length > 0 && (
           <Card>
             <CardHeader>
               <CardTitle className="text-lg">This Week's Journey</CardTitle>
