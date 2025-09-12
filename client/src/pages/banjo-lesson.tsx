@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "wouter";
 import NavigationHeader from "@/components/navigation-header";
@@ -10,6 +11,7 @@ import type { Lesson, LessonPath, Song, ClassicalPiece } from "@shared/schema";
 
 export default function BanjoLesson() {
   const params = useParams();
+  const [practiceToolsVisible, setPracticeToolsVisible] = useState(false);
   const lessonId = params.lessonId || "banjo-pop-arrangement";
 
   const { data: lesson, isLoading: lessonLoading } = useQuery<Lesson>({
@@ -75,6 +77,7 @@ export default function BanjoLesson() {
           instrument="banjo" 
           currentLessonId={lessonId}
           paths={paths || []}
+          onOpenPracticeTools={() => setPracticeToolsVisible(true)}
         />
         
         <main className="flex-1 overflow-y-auto">
@@ -293,7 +296,10 @@ export default function BanjoLesson() {
         </main>
       </div>
       
-      <PracticeTools />
+      <PracticeTools 
+        isVisible={practiceToolsVisible}
+        onClose={() => setPracticeToolsVisible(false)}
+      />
     </div>
   );
 }

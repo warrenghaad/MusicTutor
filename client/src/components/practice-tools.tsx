@@ -44,7 +44,7 @@ export default function PracticeTools({ isVisible = true, onClose }: PracticeToo
   }
 
   return (
-    <div className="fixed bottom-6 right-6 z-40">
+    <div className="fixed bottom-6 right-6 z-50 pointer-events-auto">
       <Card className="w-80 shadow-lg">
         <CardHeader className="pb-4">
           <div className="flex items-center justify-between">
