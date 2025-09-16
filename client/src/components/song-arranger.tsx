@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Play, Plus, RotateCcw, Music, Lightbulb, ArrowRight } from "lucide-react";
+import { Play, Plus, RotateCcw, Music, Lightbulb, ArrowRight, Guitar } from "lucide-react";
 import { audioEngine } from "@/utils/audioEngine";
 import type { Chord, Song } from "@shared/schema";
 
@@ -15,6 +15,7 @@ interface ChordProgression {
   measure: number;
   beat: number;
   banjoFingering?: string;
+  guitarFingering?: string;
   voiceLeading?: string;
 }
 
@@ -24,6 +25,15 @@ interface BanjoRollPattern {
   description: string;
   goodFor: string[];
 }
+
+interface GuitarTechnique {
+  name: string;
+  pattern: string;
+  description: string;
+  goodFor: string[];
+}
+
+type Instrument = "banjo" | "guitar";
 
 const BANJO_ROLLS: BanjoRollPattern[] = [
   {
@@ -46,6 +56,27 @@ const BANJO_ROLLS: BanjoRollPattern[] = [
   }
 ];
 
+const GUITAR_TECHNIQUES: GuitarTechnique[] = [
+  {
+    name: "Fingerpicking",
+    pattern: "p-i-m-a pattern",
+    description: "Classical fingerstyle for smooth arpeggiation",
+    goodFor: ["ballads", "jazz standards", "complex harmonies"]
+  },
+  {
+    name: "Travis Picking",
+    pattern: "p-m-p-i alternating bass",
+    description: "Country-folk style with alternating bass",
+    goodFor: ["folk songs", "country ballads", "steady rhythm"]
+  },
+  {
+    name: "Strumming",
+    pattern: "D-D-U-U-D-U",
+    description: "Dynamic strumming for fuller sound",
+    goodFor: ["pop songs", "rock ballads", "group singing"]
+  }
+];
+
 const ACROSS_THE_UNIVERSE_CHORDS = [
   { chord: "D", measure: 1, roman: "I" },
   { chord: "Bm", measure: 2, roman: "vi" },
@@ -57,12 +88,24 @@ const ACROSS_THE_UNIVERSE_CHORDS = [
   { chord: "G", measure: 8, roman: "IV" }
 ];
 
+const YOU_ONLY_LIVE_TWICE_CHORDS = [
+  { chord: "B", measure: 1, roman: "I" },
+  { chord: "F#m", measure: 2, roman: "v" },
+  { chord: "Em", measure: 3, roman: "♭iv" },
+  { chord: "B", measure: 4, roman: "I" },
+  { chord: "EmMaj9", measure: 5, roman: "♭iv(maj9)" },
+  { chord: "F#m", measure: 6, roman: "v" },
+  { chord: "B", measure: 7, roman: "I" },
+  { chord: "G#m", measure: 8, roman: "vi" }
+];
+
 export default function SongArranger() {
   const [selectedSong, setSelectedSong] = useState("across-the-universe");
   const [progression, setProgression] = useState<ChordProgression[]>([]);
   const [currentMeasure, setCurrentMeasure] = useState(1);
   const [selectedRoll, setSelectedRoll] = useState("forward");
-  const [analysisMode, setAnalysisMode] = useState<"harmonic" | "voice-leading" | "banjo-specific">("harmonic");
+  const [selectedInstrument, setSelectedInstrument] = useState<Instrument>("banjo");
+  const [analysisMode, setAnalysisMode] = useState<"harmonic" | "voice-leading" | "instrument-specific">("harmonic");
 
   const { data: chords } = useQuery<Chord[]>({
     queryKey: ["/api/chords"],
@@ -97,6 +140,7 @@ export default function SongArranger() {
       measure: currentMeasure,
       beat: 1,
       banjoFingering: getBanjoFingering(chordName),
+      guitarFingering: getGuitarFingering(chordName),
     };
     setProgression([...progression, newChord]);
     setCurrentMeasure(currentMeasure + 1);
@@ -109,8 +153,22 @@ export default function SongArranger() {
       measure: chord.measure,
       beat: 1,
       banjoFingering: getBanjoFingering(chord.chord),
+      guitarFingering: getGuitarFingering(chord.chord),
     }));
     setProgression(acrossProgression);
+    setCurrentMeasure(9);
+  };
+
+  const loadYouOnlyLiveTwice = () => {
+    const yoltProgression: ChordProgression[] = YOU_ONLY_LIVE_TWICE_CHORDS.map((chord, index) => ({
+      id: `yolt-${index}`,
+      chord: chord.chord,
+      measure: chord.measure,
+      beat: 1,
+      banjoFingering: getBanjoFingering(chord.chord),
+      guitarFingering: getGuitarFingering(chord.chord),
+    }));
+    setProgression(yoltProgression);
     setCurrentMeasure(9);
   };
 
@@ -127,9 +185,33 @@ export default function SongArranger() {
       "D7": "0-0-0-2-1",   // D dominant 7th
       "C": "0-1-0-2-0",    // C major
       "Am": "0-2-2-1-0",   // A minor
-      "F": "0-3-2-1-0"     // F major
+      "F": "0-3-2-1-0",    // F major
+      "B": "0-4-4-4-0",    // B major
+      "G#m": "0-6-4-4-0",  // G# minor
+      "EmMaj9": "0-2-0-0-2" // E minor major 9 (James Bond chord)
     };
     return banjoFingerings[chordName] || "0-x-x-x-0";
+  };
+
+  const getGuitarFingering = (chordName: string): string => {
+    // Standard guitar fingerings in EADGBE tuning (6th-5th-4th-3rd-2nd-1st)
+    const guitarFingerings: Record<string, string> = {
+      "D": "x-x-0-2-3-2",    // D major
+      "G": "3-2-0-0-3-3",    // G major
+      "A": "x-0-2-2-2-0",    // A major
+      "Bm": "x-2-4-4-3-2",   // B minor (barre)
+      "Em": "0-2-2-0-0-0",   // E minor
+      "F#m": "2-4-4-2-2-2",  // F# minor (barre)
+      "A7": "x-0-2-0-2-0",   // A dominant 7th
+      "D7": "x-x-0-2-1-2",   // D dominant 7th
+      "C": "x-3-2-0-1-0",    // C major
+      "Am": "x-0-2-2-1-0",   // A minor
+      "F": "1-3-3-2-1-1",    // F major (barre)
+      "B": "x-2-4-4-4-2",    // B major (barre)
+      "G#m": "4-6-6-4-4-4",  // G# minor (barre)
+      "EmMaj9": "0-2-1-0-0-2" // E minor major 9 (James Bond chord)
+    };
+    return guitarFingerings[chordName] || "x-x-x-x-x-x";
   };
 
   const getVoiceLeadingAnalysis = (fromChord: string, toChord: string): string => {
@@ -150,13 +232,15 @@ export default function SongArranger() {
       "F#m": {
         "Em": "Common tone: none. F# to E (step down), A to G (step down), C# to B (step down)",
         "D": "Common tone: A→D. F# stays, C# to D (half-step up)",
-        "Bm": "Common tone: F#. A to B (step up), C# to D (half-step up)"
+        "Bm": "Common tone: F#. A to B (step up), C# to D (half-step up)",
+        "B": "Perfect v→I in B major. F# stays as 5th, A to B (step up), C# stays as 2nd"
       },
       "Em": {
         "A": "Common tone: E→A (4th up). G to A (step up), B stays as A chord tone",
         "A7": "Common tone: E→A, G stays as 7th. B to C# (step up)",
         "D": "Common tone: none. E to D (step down), G to F# (half-step down), B to A (step down)",
-        "G": "Common tone: G and B. E to D (step down) - smooth resolution"
+        "G": "Common tone: G and B. E to D (step down) - smooth resolution",
+        "B": "♭iv→I James Bond progression. E to B (tritone), G to F# (half-step down), creates tension"
       },
       "A": {
         "A7": "Same root. Adds G for dominant 7th flavor",
@@ -174,6 +258,20 @@ export default function SongArranger() {
         "Em": "Common tone: G and B. D to E (step up)",
         "A": "Common tone: none. G to A (step up), B to C# (step up), D stays",
         "C": "Common tone: G. D to C (step down), B stays as chord tone"
+      },
+      "B": {
+        "F#m": "Perfect I→v in B major. B stays as root, D# to F# (step up), F# stays",
+        "Em": "Chromatic mediant - exotic ♭iv relationship. Creates James Bond mystery",
+        "G#m": "Perfect I→vi in B major. B stays, D# stays, F# to G# (step up)",
+        "EmMaj9": "B to Em(maj9) - the ultimate James Bond progression. Dissonant yet smooth"
+      },
+      "EmMaj9": {
+        "F#m": "Complex jazz voicing to simple minor. E to F# (step up), maintains sophistication",
+        "B": "Resolution from tension chord back to tonic. Classic Bond harmonic move"
+      },
+      "G#m": {
+        "B": "Perfect vi→I resolution in B major. G# to B (minor 3rd up), smooth return home",
+        "F#m": "G# to F# (step down), creates descending minor sequence"
       }
     };
     return movements[fromChord]?.[toChord] || "Smooth voice leading - analyze common tones and stepwise motion";
@@ -183,10 +281,20 @@ export default function SongArranger() {
     if (chordName.includes("m")) {
       return BANJO_ROLLS.find(r => r.name === "Backward Roll") || BANJO_ROLLS[0];
     }
-    if (chordName.includes("7")) {
+    if (chordName.includes("7") || chordName.includes("Maj9")) {
       return BANJO_ROLLS.find(r => r.name === "Pinch Roll") || BANJO_ROLLS[0];
     }
     return BANJO_ROLLS[0]; // Default to Forward Roll
+  };
+
+  const getGuitarTechniqueSuggestion = (chordName: string): GuitarTechnique => {
+    if (chordName.includes("Maj9") || chordName.includes("7")) {
+      return GUITAR_TECHNIQUES.find(t => t.name === "Fingerpicking") || GUITAR_TECHNIQUES[0];
+    }
+    if (chordName.includes("m")) {
+      return GUITAR_TECHNIQUES.find(t => t.name === "Travis Picking") || GUITAR_TECHNIQUES[0];
+    }
+    return GUITAR_TECHNIQUES[2]; // Default to Strumming
   };
 
   return (
@@ -194,27 +302,52 @@ export default function SongArranger() {
       <CardHeader>
         <CardTitle className="flex items-center space-x-2">
           <Music className="w-5 h-5 text-primary" />
-          <span>Song Arranger - Banjo Focus</span>
+          <span>Song Arranger - Multi-Instrument</span>
         </CardTitle>
-        <div className="flex items-center space-x-4">
-          <Button
-            onClick={loadAcrossTheUniverse}
-            variant="outline"
-            className="flex items-center space-x-2"
-            data-testid="button-load-across-universe"
-          >
-            <RotateCcw className="w-4 h-4" />
-            <span>Load "Across the Universe"</span>
-          </Button>
-          <Button
-            onClick={handlePlayProgression}
-            disabled={progression.length === 0}
-            className="flex items-center space-x-2"
-            data-testid="button-play-progression"
-          >
-            <Play className="w-4 h-4" />
-            <span>Play Progression</span>
-          </Button>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-2">
+              <label className="text-sm font-medium">Instrument:</label>
+              <Select value={selectedInstrument} onValueChange={(value: Instrument) => setSelectedInstrument(value)}>
+                <SelectTrigger className="w-24" data-testid="select-instrument">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="banjo">Banjo</SelectItem>
+                  <SelectItem value="guitar">Guitar</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          <div className="flex items-center space-x-4">
+            <Button
+              onClick={loadAcrossTheUniverse}
+              variant="outline"
+              className="flex items-center space-x-2"
+              data-testid="button-load-across-universe"
+            >
+              <RotateCcw className="w-4 h-4" />
+              <span>"Across the Universe"</span>
+            </Button>
+            <Button
+              onClick={loadYouOnlyLiveTwice}
+              variant="outline"
+              className="flex items-center space-x-2"
+              data-testid="button-load-you-only-live-twice"
+            >
+              <RotateCcw className="w-4 h-4" />
+              <span>"You Only Live Twice"</span>
+            </Button>
+            <Button
+              onClick={handlePlayProgression}
+              disabled={progression.length === 0}
+              className="flex items-center space-x-2"
+              data-testid="button-play-progression"
+            >
+              <Play className="w-4 h-4" />
+              <span>Play Progression</span>
+            </Button>
+          </div>
         </div>
       </CardHeader>
 
@@ -223,25 +356,44 @@ export default function SongArranger() {
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="progression">Chord Progression</TabsTrigger>
             <TabsTrigger value="analysis">Harmonic Analysis</TabsTrigger>
-            <TabsTrigger value="banjo">Banjo Techniques</TabsTrigger>
+            <TabsTrigger value="techniques">{selectedInstrument === "banjo" ? "Banjo" : "Guitar"} Techniques</TabsTrigger>
           </TabsList>
 
           <TabsContent value="progression" className="space-y-6">
             {/* Quick Chord Selector */}
             <div className="space-y-4">
               <h3 className="text-lg font-semibold">Build Your Progression</h3>
-              <div className="grid grid-cols-8 gap-2">
-                {["D", "G", "A", "Bm", "Em", "F#m", "A7", "D7"].map((chord) => (
-                  <Button
-                    key={chord}
-                    variant="outline"
-                    onClick={() => addChordToProgression(chord)}
-                    className="h-12 font-mono"
-                    data-testid={`button-add-${chord}`}
-                  >
-                    {chord}
-                  </Button>
-                ))}
+              <div className="space-y-2">
+                <p className="text-sm text-muted-foreground">"Across the Universe" chords:</p>
+                <div className="grid grid-cols-8 gap-2">
+                  {["D", "G", "A", "Bm", "Em", "F#m", "A7", "D7"].map((chord) => (
+                    <Button
+                      key={chord}
+                      variant="outline"
+                      onClick={() => addChordToProgression(chord)}
+                      className="h-12 font-mono"
+                      data-testid={`button-add-${chord}`}
+                    >
+                      {chord}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+              <div className="space-y-2">
+                <p className="text-sm text-muted-foreground">"You Only Live Twice" chords (James Bond harmonies):</p>
+                <div className="grid grid-cols-5 gap-2">
+                  {["B", "F#m", "Em", "EmMaj9", "G#m"].map((chord) => (
+                    <Button
+                      key={chord}
+                      variant="outline"
+                      onClick={() => addChordToProgression(chord)}
+                      className="h-12 font-mono text-xs"
+                      data-testid={`button-add-${chord}`}
+                    >
+                      {chord}
+                    </Button>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -261,7 +413,7 @@ export default function SongArranger() {
                           {chord.chord}
                         </span>
                         <span className="text-sm text-muted-foreground font-mono">
-                          {chord.banjoFingering}
+                          {selectedInstrument === "banjo" ? chord.banjoFingering : chord.guitarFingering}
                         </span>
                       </div>
                       <div className="flex items-center space-x-2">
@@ -282,7 +434,7 @@ export default function SongArranger() {
                 </div>
               ) : (
                 <div className="text-center py-8 text-muted-foreground">
-                  <p>No chords added yet. Try loading "Across the Universe" or add chords manually.</p>
+                  <p>No chords added yet. Try loading "Across the Universe", "You Only Live Twice", or add chords manually.</p>
                 </div>
               )}
             </div>
@@ -312,63 +464,122 @@ export default function SongArranger() {
             </div>
           </TabsContent>
 
-          <TabsContent value="banjo" className="space-y-6">
-            <div className="space-y-4">
-              <h3 className="text-lg font-semibold">Banjo Roll Patterns</h3>
-              
-              {/* Roll Pattern Selector */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {BANJO_ROLLS.map((roll) => (
-                  <Card
-                    key={roll.name}
-                    className={`cursor-pointer transition-colors ${
-                      selectedRoll === roll.name.toLowerCase().replace(" ", "-")
-                        ? "border-primary bg-primary/5"
-                        : "hover:bg-muted/50"
-                    }`}
-                    onClick={() => setSelectedRoll(roll.name.toLowerCase().replace(" ", "-"))}
-                  >
-                    <CardHeader className="pb-3">
-                      <CardTitle className="text-base">{roll.name}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-2">
-                      <div className="font-mono text-sm bg-muted rounded p-2">
-                        {roll.pattern}
-                      </div>
-                      <p className="text-sm text-muted-foreground">{roll.description}</p>
-                      <div className="text-xs text-muted-foreground">
-                        <strong>Best for:</strong> {roll.goodFor.join(", ")}
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-
-              {/* Chord-Specific Roll Suggestions */}
+          <TabsContent value="techniques" className="space-y-6">
+            {selectedInstrument === "banjo" ? (
               <div className="space-y-4">
-                <h4 className="font-semibold flex items-center space-x-2">
-                  <Lightbulb className="w-4 h-4 text-primary" />
-                  <span>Smart Roll Suggestions</span>
-                </h4>
-                <div className="grid gap-3">
-                  {progression.map((chord) => {
-                    const suggestion = getRollSuggestion(chord.chord);
-                    return (
-                      <div key={chord.id} className="flex items-center justify-between p-3 border rounded-lg">
-                        <div className="flex items-center space-x-4">
-                          <span className="font-mono font-bold text-lg">{chord.chord}</span>
-                          <ArrowRight className="w-4 h-4 text-muted-foreground" />
-                          <span className="text-sm">{suggestion.name}</span>
+                <h3 className="text-lg font-semibold">Banjo Roll Patterns</h3>
+                
+                {/* Roll Pattern Selector */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {BANJO_ROLLS.map((roll) => (
+                    <Card
+                      key={roll.name}
+                      className={`cursor-pointer transition-colors ${
+                        selectedRoll === roll.name.toLowerCase().replace(" ", "-")
+                          ? "border-primary bg-primary/5"
+                          : "hover:bg-muted/50"
+                      }`}
+                      onClick={() => setSelectedRoll(roll.name.toLowerCase().replace(" ", "-"))}
+                      data-testid={`card-banjo-roll-${roll.name.toLowerCase().replace(" ", "-")}`}
+                    >
+                      <CardHeader className="pb-3">
+                        <CardTitle className="text-base">{roll.name}</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-2">
+                        <div className="font-mono text-sm bg-muted rounded p-2">
+                          {roll.pattern}
                         </div>
-                        <span className="font-mono text-sm bg-muted rounded px-2 py-1">
-                          {suggestion.pattern}
-                        </span>
-                      </div>
-                    );
-                  })}
+                        <p className="text-sm text-muted-foreground">{roll.description}</p>
+                        <div className="text-xs text-muted-foreground">
+                          <strong>Best for:</strong> {roll.goodFor.join(", ")}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+
+                {/* Chord-Specific Roll Suggestions */}
+                <div className="space-y-4">
+                  <h4 className="font-semibold flex items-center space-x-2">
+                    <Lightbulb className="w-4 h-4 text-primary" />
+                    <span>Smart Roll Suggestions</span>
+                  </h4>
+                  <div className="grid gap-3">
+                    {progression.map((chord) => {
+                      const suggestion = getRollSuggestion(chord.chord);
+                      return (
+                        <div key={chord.id} className="flex items-center justify-between p-3 border rounded-lg">
+                          <div className="flex items-center space-x-4">
+                            <span className="font-mono font-bold text-lg">{chord.chord}</span>
+                            <ArrowRight className="w-4 h-4 text-muted-foreground" />
+                            <span className="text-sm">{suggestion.name}</span>
+                          </div>
+                          <span className="font-mono text-sm bg-muted rounded px-2 py-1">
+                            {suggestion.pattern}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
-            </div>
+            ) : (
+              <div className="space-y-4">
+                <h3 className="text-lg font-semibold">Guitar Playing Techniques</h3>
+                
+                {/* Guitar Technique Selector */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {GUITAR_TECHNIQUES.map((technique) => (
+                    <Card
+                      key={technique.name}
+                      className="hover:bg-muted/50 transition-colors"
+                      data-testid={`card-guitar-technique-${technique.name.toLowerCase().replace(" ", "-")}`}
+                    >
+                      <CardHeader className="pb-3">
+                        <CardTitle className="text-base flex items-center space-x-2">
+                          <Guitar className="w-4 h-4" />
+                          <span>{technique.name}</span>
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-2">
+                        <div className="font-mono text-sm bg-muted rounded p-2">
+                          {technique.pattern}
+                        </div>
+                        <p className="text-sm text-muted-foreground">{technique.description}</p>
+                        <div className="text-xs text-muted-foreground">
+                          <strong>Best for:</strong> {technique.goodFor.join(", ")}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+
+                {/* Chord-Specific Guitar Technique Suggestions */}
+                <div className="space-y-4">
+                  <h4 className="font-semibold flex items-center space-x-2">
+                    <Lightbulb className="w-4 h-4 text-primary" />
+                    <span>Smart Technique Suggestions</span>
+                  </h4>
+                  <div className="grid gap-3">
+                    {progression.map((chord) => {
+                      const suggestion = getGuitarTechniqueSuggestion(chord.chord);
+                      return (
+                        <div key={chord.id} className="flex items-center justify-between p-3 border rounded-lg">
+                          <div className="flex items-center space-x-4">
+                            <span className="font-mono font-bold text-lg">{chord.chord}</span>
+                            <ArrowRight className="w-4 h-4 text-muted-foreground" />
+                            <span className="text-sm">{suggestion.name}</span>
+                          </div>
+                          <span className="font-mono text-sm bg-muted rounded px-2 py-1">
+                            {suggestion.pattern}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            )}
           </TabsContent>
         </Tabs>
       </CardContent>

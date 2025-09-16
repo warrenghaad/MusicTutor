@@ -5,6 +5,7 @@ import NavigationHeader from "@/components/navigation-header";
 import LessonSidebar from "@/components/lesson-sidebar";
 import PracticeTools from "@/components/practice-tools";
 import ChordBuilder from "@/components/chord-builder";
+import SongArranger from "@/components/song-arranger";
 import AiChat from "@/components/ai-chat";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -798,6 +799,11 @@ export default function GuitarLesson() {
                   <span>Next</span>
                   <ChevronRight className="w-4 h-4" />
                 </Button>
+              </div>
+
+              {/* Song Arranger Section */}
+              <div className="mt-8">
+                <SongArranger />
               </div>
             </div>
           </div>
