@@ -4,6 +4,7 @@ import { useParams } from "wouter";
 import NavigationHeader from "@/components/navigation-header";
 import LessonSidebar from "@/components/lesson-sidebar";
 import PracticeTools from "@/components/practice-tools";
+import SongArranger from "@/components/song-arranger";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Music, Users, Play, ChevronRight, FileMusic, Download } from "lucide-react";
@@ -291,6 +292,11 @@ export default function BanjoLesson() {
                   </div>
                 </CardContent>
               </Card>
+
+              {/* Song Arranger Section */}
+              <div className="mt-8">
+                <SongArranger />
+              </div>
             </div>
           </div>
         </main>
