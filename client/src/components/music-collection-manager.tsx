@@ -133,7 +133,7 @@ export default function MusicCollectionManager() {
     return matchesSearch && matchesGenre;
   });
 
-  const filteredNasFiles = nasMusicFiles.filter((file: any) => {
+  const filteredNasFiles = (nasMusicFiles as any[] || []).filter((file: any) => {
     const matchesSearch = (file.title || file.fileName).toLowerCase().includes(searchQuery.toLowerCase()) ||
                          file.artist?.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          file.album?.toLowerCase().includes(searchQuery.toLowerCase());
@@ -265,7 +265,7 @@ export default function MusicCollectionManager() {
           </p>
         </CardHeader>
         <CardContent>
-          {nasDevices.length === 0 ? (
+          {(nasDevices as any[] || []).length === 0 ? (
             <div className="text-center py-6">
               <Server className="w-12 h-12 mx-auto mb-4 opacity-50" />
               <p className="text-muted-foreground mb-4">No NAS devices configured</p>
@@ -280,8 +280,8 @@ export default function MusicCollectionManager() {
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="font-medium">{nasDevices.length} NAS device(s) configured</p>
-                  <p className="text-sm text-muted-foreground">{nasMusicFiles.length} music files available</p>
+                  <p className="font-medium">{(nasDevices as any[] || []).length} NAS device(s) configured</p>
+                  <p className="text-sm text-muted-foreground">{(nasMusicFiles as any[] || []).length} music files available</p>
                 </div>
                 <RouterLink href="/nas">
                   <Button variant="outline" size="sm" data-testid="button-manage-nas">
