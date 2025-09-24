@@ -28,9 +28,9 @@ export default function GuitarLesson() {
     queryKey: ["/api/daily-assignments", today],
   });
   
-  // Use lessonId from URL, or from today's assignment if it's guitar, otherwise default
+  // Use lessonId from URL, or from today's assignment if it's guitar, otherwise null
   const lessonId = params.lessonId || 
-    (todayAssignment?.instrumentId === "guitar" ? todayAssignment.lessonId || "fretboard-exploration" : "fretboard-exploration");
+    (todayAssignment?.instrumentId === "guitar" ? todayAssignment.lessonId : null);
 
   const handlePlayProgression = async (chords: string[]) => {
     try {
@@ -50,6 +50,7 @@ export default function GuitarLesson() {
 
   const { data: lesson, isLoading: lessonLoading } = useQuery<Lesson>({
     queryKey: ["/api/lessons", lessonId],
+    enabled: !!lessonId, // Only run query if lessonId exists
   });
 
   const { data: paths } = useQuery<LessonPath[]>({
@@ -102,7 +103,7 @@ export default function GuitarLesson() {
       <div className="flex">
         <LessonSidebar 
           instrument="guitar" 
-          currentLessonId={lessonId}
+          currentLessonId={lessonId || ''}
           paths={paths || []}
           onOpenPracticeTools={() => setPracticeToolsVisible(true)}
         />
@@ -810,7 +811,7 @@ export default function GuitarLesson() {
               {/* Narrative Progressions Section */}
               <div className="mt-8">
                 <NarrativeProgressions 
-                  lessonId={lessonId} 
+                  lessonId={lessonId || 'guitar-general'} 
                   instrumentId="guitar" 
                 />
               </div>
