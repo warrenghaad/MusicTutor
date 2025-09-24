@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { ObjectStorageService } from "./objectStorage";
-import { insertUserProgressSchema, insertPracticeSettingsSchema, insertNasDeviceSchema, insertNasMusicFileSchema } from "@shared/schema";
+import { insertUserProgressSchema, insertPracticeSettingsSchema, insertNasDeviceSchema, insertNasMusicFileSchema, insertNarrativeProgressionSchema } from "@shared/schema";
 import { nasService } from "./nasService";
 import { z } from "zod";
 import Anthropic from '@anthropic-ai/sdk';
@@ -374,17 +374,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const deviceData = insertNasDeviceSchema.parse(req.body);
       
+      // Normalize optional fields to null for compatibility
+      const normalized = {
+        ...deviceData,
+        userId: "default-user", // In a real app, get from authentication
+        username: deviceData.username ?? null,
+        password: deviceData.password ?? null,
+        port: deviceData.port ?? null,
+        domain: deviceData.domain ?? null,
+        shareName: deviceData.shareName ?? null,
+        musicPath: deviceData.musicPath ?? null,
+        isActive: deviceData.isActive ?? true
+      };
+      
       // Test connection first
-      const canConnect = await nasService.testConnection(deviceData);
+      const canConnect = await nasService.testConnection(normalized);
       if (!canConnect) {
         return res.status(400).json({ error: "Cannot connect to NAS device. Please check your settings." });
       }
       
-      const device = await storage.createNasDevice({
-        ...deviceData,
-        userId: "default-user" // In a real app, get from authentication
-      });
-      
+      const device = await storage.createNasDevice(normalized);
       res.json(device);
     } catch (error) {
       console.error("Error creating NAS device:", error);
@@ -700,6 +709,201 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error completing assignment:", error);
       res.status(500).json({ error: "Failed to complete assignment" });
+    }
+  });
+
+  // Film Score Trainer API - Chord progression generation
+  const storyToChordSchema = z.object({
+    userId: z.string().min(1),
+    storyText: z.string().min(10, "Story must be at least 10 characters"),
+    key: z.string().default("C"),
+    complexity: z.enum(["beginner", "intermediate", "advanced"]).default("intermediate"),
+    numSections: z.number().int().min(1).max(8).default(4),
+    includeTransitions: z.boolean().default(true),
+    lessonId: z.string().optional(),
+    instrumentId: z.string().optional()
+  });
+
+  const imageToChordSchema = z.object({
+    userId: z.string().min(1),
+    imageUrls: z.array(z.string().url()).min(1).max(5),
+    key: z.string().default("G"),
+    style: z.string().default("cinematic"),
+    transitionType: z.enum(["smooth", "dramatic", "minimal"]).default("smooth"),
+    lessonId: z.string().optional(),
+    instrumentId: z.string().optional()
+  });
+
+  app.post("/api/film-score/story", async (req, res) => {
+    try {
+      if (!process.env.FILMSCORE_TRAINER_API_KEY) {
+        return res.status(500).json({ error: "Film Score Trainer API not configured" });
+      }
+
+      const data = storyToChordSchema.parse(req.body);
+      
+      // Call Film Score Trainer API with timeout
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+      try {
+        const response = await fetch("https://api.filmscore-trainer.com/v1/narrative/story-to-chord", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${process.env.FILMSCORE_TRAINER_API_KEY}`
+          },
+          body: JSON.stringify({
+            story_text: data.storyText,
+            key: data.key,
+            complexity: data.complexity,
+            num_sections: data.numSections,
+            include_transitions: data.includeTransitions
+          }),
+          signal: controller.signal
+        });
+
+        clearTimeout(timeoutId);
+
+        if (!response.ok) {
+          if (response.status >= 400 && response.status < 500) {
+            return res.status(400).json({ error: "Invalid request to film score service" });
+          } else {
+            return res.status(502).json({ error: "Film score service unavailable" });
+          }
+        }
+
+        const apiResult = await response.json();
+
+        // Store the result in database
+        const progression = await storage.createNarrativeProgression({
+          userId: data.userId,
+          type: "story",
+          title: `Story Progression - ${data.key}`,
+          sourceContent: data.storyText,
+          key: data.key,
+          complexity: data.complexity,
+          style: "cinematic",
+          generatedProgression: apiResult
+        });
+
+        res.status(201).json(progression);
+      } catch (fetchError: any) {
+        clearTimeout(timeoutId);
+        if (fetchError.name === 'AbortError') {
+          return res.status(504).json({ error: "Request timeout" });
+        }
+        throw fetchError;
+      }
+    } catch (error: any) {
+      if (error.issues) { // Zod validation error
+        return res.status(400).json({ error: "Invalid input", details: error.issues });
+      }
+      console.error("Film Score Story API error:", error);
+      res.status(500).json({ error: "Failed to generate chord progression from story" });
+    }
+  });
+
+  app.post("/api/film-score/image", async (req, res) => {
+    try {
+      if (!process.env.FILMSCORE_TRAINER_API_KEY) {
+        return res.status(500).json({ error: "Film Score Trainer API not configured" });
+      }
+
+      const data = imageToChordSchema.parse(req.body);
+      
+      // Call Film Score Trainer API with timeout
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+      try {
+        const response = await fetch("https://api.filmscore-trainer.com/v1/narrative/image-to-chord", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${process.env.FILMSCORE_TRAINER_API_KEY}`
+          },
+          body: JSON.stringify({
+            image_urls: data.imageUrls,
+            key: data.key,
+            style: data.style,
+            transition_type: data.transitionType
+          }),
+          signal: controller.signal
+        });
+
+        clearTimeout(timeoutId);
+
+        if (!response.ok) {
+          if (response.status >= 400 && response.status < 500) {
+            return res.status(400).json({ error: "Invalid request to film score service" });
+          } else {
+            return res.status(502).json({ error: "Film score service unavailable" });
+          }
+        }
+
+        const apiResult = await response.json();
+
+        // Store the result in database
+        const progression = await storage.createNarrativeProgression({
+          userId: data.userId,
+          type: "image",
+          title: `Image Progression - ${data.key}`,
+          sourceContent: JSON.stringify(data.imageUrls),
+          key: data.key,
+          complexity: "intermediate",
+          style: data.style,
+          generatedProgression: apiResult
+        });
+
+        res.status(201).json(progression);
+      } catch (fetchError: any) {
+        clearTimeout(timeoutId);
+        if (fetchError.name === 'AbortError') {
+          return res.status(504).json({ error: "Request timeout" });
+        }
+        throw fetchError;
+      }
+    } catch (error: any) {
+      if (error.issues) { // Zod validation error
+        return res.status(400).json({ error: "Invalid input", details: error.issues });
+      }
+      console.error("Film Score Image API error:", error);
+      res.status(500).json({ error: "Failed to generate chord progression from image" });
+    }
+  });
+
+  // Get narrative progressions
+  app.get("/api/narrative-progressions", async (req, res) => {
+    try {
+      const userId = "user1"; // In a real app, get from authentication
+      const { type, lessonId } = req.query;
+      
+      let progressions;
+      if (type && typeof type === 'string') {
+        progressions = await storage.getNarrativeProgressionsByType(userId, type);
+      } else {
+        progressions = await storage.getNarrativeProgressions(userId);
+      }
+      
+      res.json(progressions);
+    } catch (error) {
+      console.error("Error fetching narrative progressions:", error);
+      res.status(500).json({ error: "Failed to fetch narrative progressions" });
+    }
+  });
+
+  app.get("/api/lessons/:lessonId/narrative-progressions", async (req, res) => {
+    try {
+      const { lessonId } = req.params;
+      const userId = "user1"; // In a real app, get from authentication
+      
+      // For now, get all progressions for the user
+      const progressions = await storage.getNarrativeProgressions(userId);
+      res.json(progressions);
+    } catch (error) {
+      console.error("Error fetching lesson narrative progressions:", error);
+      res.status(500).json({ error: "Failed to fetch lesson progressions" });
     }
   });
 

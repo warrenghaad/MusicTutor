@@ -1,8 +1,8 @@
-import { type User, type InsertUser, type Instrument, type LessonPath, type Lesson, type Chord, type Scale, type Song, type UserProgress, type PracticeSettings, type ImprovExercise, type JazzStandard, type ClassicalPiece, type InsertLesson, type InsertChord, type InsertUserProgress, type InsertPracticeSettings, type InsertSong, type InsertImprovExercise, type InsertJazzStandard, type InsertClassicalPiece, type NasDevice, type NasMusicFile, type InsertNasDevice, type InsertNasMusicFile, type DailyAssignment, type InsertDailyAssignment } from "@shared/schema";
+import { type User, type InsertUser, type Instrument, type LessonPath, type Lesson, type Chord, type Scale, type Song, type UserProgress, type PracticeSettings, type ImprovExercise, type JazzStandard, type ClassicalPiece, type InsertLesson, type InsertChord, type InsertUserProgress, type InsertPracticeSettings, type InsertSong, type InsertImprovExercise, type InsertJazzStandard, type InsertClassicalPiece, type NasDevice, type NasMusicFile, type InsertNasDevice, type InsertNasMusicFile, type DailyAssignment, type InsertDailyAssignment, type NarrativeProgression, type InsertNarrativeProgression } from "@shared/schema";
 import { 
   users, instruments, lessonPaths, lessons, chords, scales, songs, 
   improvExercises, jazzStandards, classicalPieces, userProgress, 
-  practiceSettings, nasDevices, nasMusicFiles, dailyAssignments 
+  practiceSettings, nasDevices, nasMusicFiles, dailyAssignments, narrativeProgressions 
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, gte, lt, like, sql, inArray } from "drizzle-orm";
@@ -71,6 +71,12 @@ export interface IStorage {
   updateDailyAssignment(id: string, assignment: Partial<DailyAssignment>): Promise<DailyAssignment>;
   deleteDailyAssignment(id: string): Promise<boolean>;
   getWeeklyAssignments(userId: string, startDate: string): Promise<DailyAssignment[]>;
+  
+  // Narrative progressions
+  getNarrativeProgressions(userId: string): Promise<NarrativeProgression[]>;
+  getNarrativeProgression(id: string): Promise<NarrativeProgression | undefined>;
+  createNarrativeProgression(progression: InsertNarrativeProgression): Promise<NarrativeProgression>;
+  getNarrativeProgressionsByType(userId: string, type: string): Promise<NarrativeProgression[]>;
 }
 
 // Referenced from blueprint:javascript_database
@@ -399,6 +405,27 @@ export class DatabaseStorage implements IStorage {
         gte(dailyAssignments.date, startDate),
         lt(dailyAssignments.date, end.toISOString().split('T')[0])
       )
+    );
+  }
+
+  // Narrative progression methods
+  async getNarrativeProgressions(userId: string): Promise<NarrativeProgression[]> {
+    return await db.select().from(narrativeProgressions).where(eq(narrativeProgressions.userId, userId));
+  }
+
+  async getNarrativeProgression(id: string): Promise<NarrativeProgression | undefined> {
+    const [progression] = await db.select().from(narrativeProgressions).where(eq(narrativeProgressions.id, id));
+    return progression || undefined;
+  }
+
+  async createNarrativeProgression(progression: InsertNarrativeProgression): Promise<NarrativeProgression> {
+    const [newProgression] = await db.insert(narrativeProgressions).values(progression).returning();
+    return newProgression;
+  }
+
+  async getNarrativeProgressionsByType(userId: string, type: string): Promise<NarrativeProgression[]> {
+    return await db.select().from(narrativeProgressions).where(
+      and(eq(narrativeProgressions.userId, userId), eq(narrativeProgressions.type, type))
     );
   }
 }

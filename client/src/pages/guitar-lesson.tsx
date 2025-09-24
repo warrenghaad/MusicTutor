@@ -6,6 +6,7 @@ import LessonSidebar from "@/components/lesson-sidebar";
 import PracticeTools from "@/components/practice-tools";
 import ChordBuilder from "@/components/chord-builder";
 import SongArranger from "@/components/song-arranger";
+import NarrativeProgressions from "@/components/narrative-progressions";
 import AiChat from "@/components/ai-chat";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -804,6 +805,14 @@ export default function GuitarLesson() {
               {/* Song Arranger Section */}
               <div className="mt-8">
                 <SongArranger />
+              </div>
+
+              {/* Narrative Progressions Section */}
+              <div className="mt-8">
+                <NarrativeProgressions 
+                  lessonId={lessonId} 
+                  instrumentId="guitar" 
+                />
               </div>
             </div>
           </div>
