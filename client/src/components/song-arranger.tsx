@@ -5,9 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Play, Plus, RotateCcw, Music, Lightbulb, ArrowRight, Guitar } from "lucide-react";
+import { Play, Plus, RotateCcw, Music, Lightbulb, ArrowRight, Guitar, Download } from "lucide-react";
 import { audioEngine } from "@/utils/audioEngine";
 import type { Chord, Song } from "@shared/schema";
+import MidiWriter from "midi-writer-js";
 
 interface ChordProgression {
   id: string;
@@ -106,6 +107,7 @@ export default function SongArranger() {
   const [selectedRoll, setSelectedRoll] = useState("forward");
   const [selectedInstrument, setSelectedInstrument] = useState<Instrument>("banjo");
   const [analysisMode, setAnalysisMode] = useState<"harmonic" | "voice-leading" | "instrument-specific">("harmonic");
+  const [exportTempo, setExportTempo] = useState(80);
 
   const { data: chords } = useQuery<Chord[]>({
     queryKey: ["/api/chords"],
@@ -144,6 +146,69 @@ export default function SongArranger() {
     };
     setProgression([...progression, newChord]);
     setCurrentMeasure(currentMeasure + 1);
+  };
+
+  const exportToMIDI = () => {
+    if (progression.length === 0) return;
+
+    // Create a new MIDI track
+    const track = new MidiWriter.Track();
+
+    // Set tempo (MidiWriterJS uses specific format)
+    track.setTempo(exportTempo);
+
+    // Convert chord names to MIDI notes
+    const chordToNotes = (chordName: string): number[] => {
+      const chordMaps: Record<string, number[]> = {
+        "D": [62, 66, 69], // D-F#-A
+        "G": [67, 71, 74], // G-B-D
+        "A": [69, 73, 76], // A-C#-E
+        "Bm": [71, 74, 78], // B-D-F#
+        "Em": [64, 67, 71], // E-G-B
+        "F#m": [66, 69, 73], // F#-A-C#
+        "A7": [69, 73, 76, 79], // A-C#-E-G
+        "D7": [62, 66, 69, 72], // D-F#-A-C
+        "C": [60, 64, 67], // C-E-G
+        "Am": [69, 72, 76], // A-C-E
+        "F": [65, 69, 72], // F-A-C
+        "B": [71, 75, 78], // B-D#-F#
+        "G#m": [68, 71, 75], // G#-B-D#
+        "EmMaj9": [64, 67, 71, 74, 78] // E-G-B-D-F# (James Bond chord)
+      };
+      
+      return chordMaps[chordName] || [60, 64, 67]; // Default to C major
+    };
+
+    // Add each chord to the MIDI track
+    progression.forEach((chordInfo, index) => {
+      const notes = chordToNotes(chordInfo.chord);
+      const startTime = index * 128; // Each chord lasts 1 beat (128 ticks)
+      
+      // Add chord as simultaneous notes
+      const noteEvent = new MidiWriter.NoteEvent({
+        pitch: notes,
+        duration: '4', // Quarter note
+        velocity: 80
+      });
+      track.addEvent(noteEvent);
+    });
+
+    // Create MIDI file and trigger download
+    const write = new MidiWriter.Writer(track);
+    const midiData = write.buildFile();
+    
+    // Create blob and download
+    const blob = new Blob([midiData], { type: 'audio/midi' });
+    const url = URL.createObjectURL(blob);
+    
+    const a = document.createElement('a');
+    a.href = url;
+    const songName = selectedSong === "across-the-universe" ? "Across_the_Universe" : "You_Only_Live_Twice";
+    a.download = `${songName}_${selectedInstrument}_arrangement.mid`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
   };
 
   const loadAcrossTheUniverse = () => {
@@ -347,6 +412,29 @@ export default function SongArranger() {
               <Play className="w-4 h-4" />
               <span>Play Progression</span>
             </Button>
+            <Button
+              onClick={exportToMIDI}
+              disabled={progression.length === 0}
+              variant="outline"
+              className="flex items-center space-x-2"
+              data-testid="button-export-midi"
+            >
+              <Download className="w-4 h-4" />
+              <span>Export MIDI</span>
+            </Button>
+            <div className="flex items-center space-x-2">
+              <span className="text-sm text-muted-foreground">Tempo:</span>
+              <Input
+                type="number"
+                value={exportTempo}
+                onChange={(e) => setExportTempo(Number(e.target.value))}
+                min={60}
+                max={180}
+                className="w-16 h-8"
+                data-testid="input-export-tempo"
+              />
+              <span className="text-sm text-muted-foreground">BPM</span>
+            </div>
           </div>
         </div>
       </CardHeader>
