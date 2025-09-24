@@ -1,6 +1,7 @@
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
+import { storage } from "./storage";
 
 const app = express();
 app.use(express.json());
@@ -37,6 +38,25 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  // Initialize database with retry logic
+  let retries = 3;
+  while (retries > 0) {
+    try {
+      await storage.initialize();
+      log("Database initialized successfully");
+      break;
+    } catch (error) {
+      retries--;
+      if (retries === 0) {
+        log("Failed to initialize database after retries, continuing anyway");
+        console.error(error);
+        break;
+      }
+      log(`Database initialization failed, retrying... (${retries} attempts left)`);
+      await new Promise(resolve => setTimeout(resolve, 1000));
+    }
+  }
+
   const server = await registerRoutes(app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
