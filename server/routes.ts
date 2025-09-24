@@ -95,6 +95,59 @@ const assignmentTemplates = [
   }
 ];
 
+// Centralized user resolution for demo purposes
+async function getOrCreateDemoUserId(): Promise<string> {
+  // In production, require real authentication (for now, reject demo requests)
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error("Demo user functionality not available in production");
+  }
+  
+  // Concurrency-safe demo user creation with retry logic
+  const maxRetries = 3;
+  for (let attempt = 0; attempt < maxRetries; attempt++) {
+    try {
+      // Try to get existing demo user
+      let existingUser = await storage.getUserByUsername("demo");
+      if (existingUser) {
+        return existingUser.id;
+      }
+      
+      // Try to create demo user (may fail if another request creates it simultaneously)
+      try {
+        await storage.createUser({
+          username: "demo",
+          email: "demo@example.com",
+          password: "$2b$10$dummy.hash.for.demo"
+        });
+        console.log("Demo user created successfully");
+      } catch (createError: any) {
+        // If unique constraint violation, another request created it - that's fine
+        if (createError.code !== '23505') { // Not a unique violation
+          throw createError;
+        }
+        console.log("Demo user already exists (created by concurrent request)");
+      }
+      
+      // Get the demo user (should exist now)
+      existingUser = await storage.getUserByUsername("demo");
+      if (existingUser) {
+        return existingUser.id;
+      }
+      
+      // If still not found, wait briefly and retry
+      await new Promise(resolve => setTimeout(resolve, 50));
+      
+    } catch (error) {
+      console.error(`Demo user creation attempt ${attempt + 1} failed:`, error);
+      if (attempt === maxRetries - 1) {
+        throw new Error(`Failed to create or retrieve demo user after ${maxRetries} attempts`);
+      }
+    }
+  }
+  
+  throw new Error("Demo user creation failed unexpectedly");
+}
+
 async function generateRandomAssignment(userId: string, date: string) {
   // Use date as seed for consistent randomization per day
   const dayOfYear = Math.floor((new Date(date).getTime() - new Date(new Date().getFullYear(), 0, 0).getTime()) / (1000 * 60 * 60 * 24));
@@ -579,7 +632,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Daily assignments routes
   app.get("/api/daily-assignments", async (req, res) => {
     try {
-      const userId = "user1"; // For demo purposes
+      const userId = await getOrCreateDemoUserId();
       const assignments = await storage.getDailyAssignments(userId);
       res.json(assignments);
     } catch (error) {
@@ -591,7 +644,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/daily-assignments/:date", async (req, res) => {
     try {
       const { date } = req.params;
-      const userId = "user1"; // For demo purposes
+      const userId = await getOrCreateDemoUserId();
       const assignment = await storage.getDailyAssignmentForDate(userId, date);
       
       if (!assignment) {
@@ -613,7 +666,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/daily-assignments/week", async (req, res) => {
     try {
-      const userId = "user1"; // For demo purposes
+      const userId = await getOrCreateDemoUserId();
       const today = new Date();
       const startOfWeek = new Date(today);
       startOfWeek.setDate(today.getDate() - today.getDay()); // Start from Sunday
@@ -740,20 +793,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const data = storyToChordSchema.parse(req.body);
       
-      // Ensure demo user exists for development
-      let userId = "user1";
-      if (process.env.NODE_ENV !== 'production') {
-        const existingUser = await storage.getUserByUsername("demo");
-        if (!existingUser) {
-          await storage.createUser({
-            username: "demo",
-            email: "demo@example.com",
-            password: "$2b$10$dummy.hash.for.demo"
-          });
-        }
-        const user = await storage.getUserByUsername("demo");
-        userId = user?.id || "user1";
-      }
+      // Get demo user ID using centralized function
+      const userId = await getOrCreateDemoUserId();
       
       // Call Film Score Trainer API with timeout
       const controller = new AbortController();
@@ -826,20 +867,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const data = imageToChordSchema.parse(req.body);
       
-      // Ensure demo user exists for development
-      let userId = "user1";
-      if (process.env.NODE_ENV !== 'production') {
-        const existingUser = await storage.getUserByUsername("demo");
-        if (!existingUser) {
-          await storage.createUser({
-            username: "demo",
-            email: "demo@example.com",
-            password: "$2b$10$dummy.hash.for.demo"
-          });
-        }
-        const user = await storage.getUserByUsername("demo");
-        userId = user?.id || "user1";
-      }
+      // Get demo user ID using centralized function
+      const userId = await getOrCreateDemoUserId();
       
       // Call Film Score Trainer API with timeout
       const controller = new AbortController();
@@ -906,20 +935,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get narrative progressions
   app.get("/api/narrative-progressions", async (req, res) => {
     try {
-      // Ensure demo user exists for development
-      let userId = "user1";
-      if (process.env.NODE_ENV !== 'production') {
-        const existingUser = await storage.getUserByUsername("demo");
-        if (!existingUser) {
-          await storage.createUser({
-            username: "demo",
-            email: "demo@example.com",
-            password: "$2b$10$dummy.hash.for.demo"
-          });
-        }
-        const user = await storage.getUserByUsername("demo");
-        userId = user?.id || "user1";
-      }
+      // Get demo user ID using centralized function
+      const userId = await getOrCreateDemoUserId();
 
       const { type, lessonId } = req.query;
       
@@ -943,20 +960,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { lessonId } = req.params;
       
-      // Ensure demo user exists for development
-      let userId = "user1";
-      if (process.env.NODE_ENV !== 'production') {
-        const existingUser = await storage.getUserByUsername("demo");
-        if (!existingUser) {
-          await storage.createUser({
-            username: "demo",
-            email: "demo@example.com",
-            password: "$2b$10$dummy.hash.for.demo"
-          });
-        }
-        const user = await storage.getUserByUsername("demo");
-        userId = user?.id || "user1";
-      }
+      // Get demo user ID using centralized function
+      const userId = await getOrCreateDemoUserId();
       
       const progressions = await storage.getNarrativeProgressionsByLesson(userId, lessonId);
       res.json(progressions);
