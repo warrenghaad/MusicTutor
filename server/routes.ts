@@ -714,18 +714,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Film Score Trainer API - Chord progression generation
   const storyToChordSchema = z.object({
-    userId: z.string().min(1),
     storyText: z.string().min(10, "Story must be at least 10 characters"),
     key: z.string().default("C"),
     complexity: z.enum(["beginner", "intermediate", "advanced"]).default("intermediate"),
-    numSections: z.number().int().min(1).max(8).default(4),
-    includeTransitions: z.boolean().default(true),
+    numSections: z.coerce.number().int().min(1).max(8).default(4),
+    includeTransitions: z.coerce.boolean().default(true),
     lessonId: z.string().optional(),
     instrumentId: z.string().optional()
   });
 
   const imageToChordSchema = z.object({
-    userId: z.string().min(1),
     imageUrls: z.array(z.string().url()).min(1).max(5),
     key: z.string().default("G"),
     style: z.string().default("cinematic"),
@@ -741,6 +739,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const data = storyToChordSchema.parse(req.body);
+      
+      // Ensure demo user exists for development
+      let userId = "user1";
+      if (process.env.NODE_ENV !== 'production') {
+        const existingUser = await storage.getUserByUsername("demo");
+        if (!existingUser) {
+          await storage.createUser({
+            username: "demo",
+            email: "demo@example.com",
+            password: "$2b$10$dummy.hash.for.demo"
+          });
+        }
+        const user = await storage.getUserByUsername("demo");
+        userId = user?.id || "user1";
+      }
       
       // Call Film Score Trainer API with timeout
       const controller = new AbortController();
@@ -777,7 +790,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
         // Store the result in database
         const progression = await storage.createNarrativeProgression({
-          userId: data.userId,
+          userId,
+          lessonId: data.lessonId,
           type: "story",
           title: `Story Progression - ${data.key}`,
           sourceContent: data.storyText,
@@ -811,6 +825,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const data = imageToChordSchema.parse(req.body);
+      
+      // Ensure demo user exists for development
+      let userId = "user1";
+      if (process.env.NODE_ENV !== 'production') {
+        const existingUser = await storage.getUserByUsername("demo");
+        if (!existingUser) {
+          await storage.createUser({
+            username: "demo",
+            email: "demo@example.com",
+            password: "$2b$10$dummy.hash.for.demo"
+          });
+        }
+        const user = await storage.getUserByUsername("demo");
+        userId = user?.id || "user1";
+      }
       
       // Call Film Score Trainer API with timeout
       const controller = new AbortController();
@@ -846,7 +875,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
         // Store the result in database
         const progression = await storage.createNarrativeProgression({
-          userId: data.userId,
+          userId,
+          lessonId: data.lessonId,
           type: "image",
           title: `Image Progression - ${data.key}`,
           sourceContent: JSON.stringify(data.imageUrls),
@@ -876,11 +906,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get narrative progressions
   app.get("/api/narrative-progressions", async (req, res) => {
     try {
-      const userId = "user1"; // In a real app, get from authentication
+      // Ensure demo user exists for development
+      let userId = "user1";
+      if (process.env.NODE_ENV !== 'production') {
+        const existingUser = await storage.getUserByUsername("demo");
+        if (!existingUser) {
+          await storage.createUser({
+            username: "demo",
+            email: "demo@example.com",
+            password: "$2b$10$dummy.hash.for.demo"
+          });
+        }
+        const user = await storage.getUserByUsername("demo");
+        userId = user?.id || "user1";
+      }
+
       const { type, lessonId } = req.query;
       
       let progressions;
-      if (type && typeof type === 'string') {
+      if (lessonId && typeof lessonId === 'string') {
+        progressions = await storage.getNarrativeProgressionsByLesson(userId, lessonId);
+      } else if (type && typeof type === 'string') {
         progressions = await storage.getNarrativeProgressionsByType(userId, type);
       } else {
         progressions = await storage.getNarrativeProgressions(userId);
@@ -896,10 +942,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/lessons/:lessonId/narrative-progressions", async (req, res) => {
     try {
       const { lessonId } = req.params;
-      const userId = "user1"; // In a real app, get from authentication
       
-      // For now, get all progressions for the user
-      const progressions = await storage.getNarrativeProgressions(userId);
+      // Ensure demo user exists for development
+      let userId = "user1";
+      if (process.env.NODE_ENV !== 'production') {
+        const existingUser = await storage.getUserByUsername("demo");
+        if (!existingUser) {
+          await storage.createUser({
+            username: "demo",
+            email: "demo@example.com",
+            password: "$2b$10$dummy.hash.for.demo"
+          });
+        }
+        const user = await storage.getUserByUsername("demo");
+        userId = user?.id || "user1";
+      }
+      
+      const progressions = await storage.getNarrativeProgressionsByLesson(userId, lessonId);
       res.json(progressions);
     } catch (error) {
       console.error("Error fetching lesson narrative progressions:", error);

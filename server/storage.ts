@@ -77,6 +77,7 @@ export interface IStorage {
   getNarrativeProgression(id: string): Promise<NarrativeProgression | undefined>;
   createNarrativeProgression(progression: InsertNarrativeProgression): Promise<NarrativeProgression>;
   getNarrativeProgressionsByType(userId: string, type: string): Promise<NarrativeProgression[]>;
+  getNarrativeProgressionsByLesson(userId: string, lessonId: string): Promise<NarrativeProgression[]>;
 }
 
 // Referenced from blueprint:javascript_database
@@ -426,6 +427,12 @@ export class DatabaseStorage implements IStorage {
   async getNarrativeProgressionsByType(userId: string, type: string): Promise<NarrativeProgression[]> {
     return await db.select().from(narrativeProgressions).where(
       and(eq(narrativeProgressions.userId, userId), eq(narrativeProgressions.type, type))
+    );
+  }
+
+  async getNarrativeProgressionsByLesson(userId: string, lessonId: string): Promise<NarrativeProgression[]> {
+    return await db.select().from(narrativeProgressions).where(
+      and(eq(narrativeProgressions.userId, userId), eq(narrativeProgressions.lessonId, lessonId))
     );
   }
 }

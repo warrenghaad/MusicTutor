@@ -233,6 +233,7 @@ export const insertNasMusicFileSchema = createInsertSchema(nasMusicFiles).omit({
 export const narrativeProgressions = pgTable("narrative_progressions", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   userId: varchar("user_id").references(() => users.id).notNull(),
+  lessonId: varchar("lesson_id").references(() => lessons.id), // Optional lesson association
   type: text("type").notNull(), // "story" or "image"
   title: text("title").notNull(),
   sourceContent: text("source_content").notNull(), // story text or image URLs

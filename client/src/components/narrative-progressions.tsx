@@ -32,8 +32,8 @@ const storyFormSchema = z.object({
   storyText: z.string().min(10, "Story must be at least 10 characters"),
   key: z.string().default("C"),
   complexity: z.enum(["beginner", "intermediate", "advanced"]).default("intermediate"),
-  numSections: z.number().int().min(1).max(8).default(4),
-  includeTransitions: z.boolean().default(true),
+  numSections: z.coerce.number().int().min(1).max(8).default(4),
+  includeTransitions: z.coerce.boolean().default(true),
 });
 
 const imageFormSchema = z.object({
@@ -86,7 +86,6 @@ export default function NarrativeProgressions({ lessonId, instrumentId }: Narrat
   const storyMutation = useMutation({
     mutationFn: async (data: z.infer<typeof storyFormSchema>) => {
       const response = await apiRequest("POST", "/api/film-score/story", {
-        userId: "user1", // In a real app, get from auth
         ...data,
         lessonId,
         instrumentId,
@@ -114,7 +113,6 @@ export default function NarrativeProgressions({ lessonId, instrumentId }: Narrat
   const imageMutation = useMutation({
     mutationFn: async (data: z.infer<typeof imageFormSchema>) => {
       const response = await apiRequest("POST", "/api/film-score/image", {
-        userId: "user1", // In a real app, get from auth
         imageUrls: [data.imageUrls], // Convert single URL to array
         key: data.key,
         style: data.style,
