@@ -81,7 +81,8 @@ export default function GuitarLesson() {
     );
   }
 
-  if (!lesson) {
+  // Show guitar practice page even without a specific lesson
+  if (!lesson && lessonId) {
     return (
       <div className="min-h-screen bg-background">
         <NavigationHeader activeInstrument="guitar" />
@@ -94,7 +95,7 @@ export default function GuitarLesson() {
     );
   }
 
-  const content = lesson.content as any;
+  const content = lesson?.content as any;
 
   return (
     <div className="min-h-screen bg-background">
@@ -120,13 +121,13 @@ export default function GuitarLesson() {
                 <span>Fretboard Exploration</span>
               </div>
               <h1 className="text-3xl font-bold text-foreground mb-3" data-testid="text-lesson-title">
-                {lesson.title}
+                {lesson?.title || "Guitar Practice & Exploration"}
               </h1>
               <p className="text-lg text-muted-foreground" data-testid="text-lesson-description">
-                {lesson.description}
+                {lesson?.description || "Explore guitar techniques, music theory, and practice tools"}
               </p>
               <div className="flex items-center space-x-4 mt-4">
-                <span className="text-sm text-muted-foreground">Duration: {lesson.duration} min</span>
+                <span className="text-sm text-muted-foreground">Duration: {lesson?.duration || 30} min</span>
                 <span className="text-sm text-accent-foreground">• Exploring fretboard geography</span>
               </div>
             </div>

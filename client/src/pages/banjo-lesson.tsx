@@ -13,10 +13,11 @@ import type { Lesson, LessonPath, Song, ClassicalPiece } from "@shared/schema";
 export default function BanjoLesson() {
   const params = useParams();
   const [practiceToolsVisible, setPracticeToolsVisible] = useState(false);
-  const lessonId = params.lessonId || "banjo-pop-arrangement";
+  const lessonId = params.lessonId || null;
 
   const { data: lesson, isLoading: lessonLoading } = useQuery<Lesson>({
     queryKey: ["/api/lessons", lessonId],
+    enabled: !!lessonId, // Only run query if lessonId exists
   });
 
   const { data: paths } = useQuery<LessonPath[]>({
@@ -54,7 +55,8 @@ export default function BanjoLesson() {
     );
   }
 
-  if (!lesson) {
+  // Show banjo practice page even without a specific lesson
+  if (!lesson && lessonId) {
     return (
       <div className="min-h-screen bg-background">
         <NavigationHeader activeInstrument="banjo" />
@@ -67,7 +69,7 @@ export default function BanjoLesson() {
     );
   }
 
-  const content = lesson.content as any;
+  const content = lesson?.content as any;
 
   return (
     <div className="min-h-screen bg-background">
@@ -76,7 +78,7 @@ export default function BanjoLesson() {
       <div className="flex">
         <LessonSidebar 
           instrument="banjo" 
-          currentLessonId={lessonId}
+          currentLessonId={lessonId || ''}
           paths={paths || []}
           onOpenPracticeTools={() => setPracticeToolsVisible(true)}
         />
@@ -93,13 +95,13 @@ export default function BanjoLesson() {
                 <span>Pop Song Conversion</span>
               </div>
               <h1 className="text-3xl font-bold text-foreground mb-3" data-testid="text-lesson-title">
-                {lesson.title}
+                {lesson?.title || "Banjo Practice & Arrangements"}
               </h1>
               <p className="text-lg text-muted-foreground" data-testid="text-lesson-description">
-                {lesson.description}
+                {lesson?.description || "Explore banjo techniques, arrangements, and classical pieces"}
               </p>
               <div className="flex items-center space-x-4 mt-4">
-                <span className="text-sm text-muted-foreground">Duration: {lesson.duration} min</span>
+                <span className="text-sm text-muted-foreground">Duration: {lesson?.duration || 25} min</span>
                 <span className="text-sm text-accent-foreground">• Arranging musical stories</span>
               </div>
             </div>

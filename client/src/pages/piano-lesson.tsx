@@ -10,10 +10,11 @@ import type { Lesson, LessonPath } from "@shared/schema";
 
 export default function PianoLesson() {
   const params = useParams();
-  const lessonId = params.lessonId || "piano-voicing";
+  const lessonId = params.lessonId || null;
 
   const { data: lesson, isLoading: lessonLoading } = useQuery<Lesson>({
     queryKey: ["/api/lessons", lessonId],
+    enabled: !!lessonId, // Only run query if lessonId exists
   });
 
   const { data: paths } = useQuery<LessonPath[]>({
@@ -42,7 +43,8 @@ export default function PianoLesson() {
     );
   }
 
-  if (!lesson) {
+  // Show piano practice page even without a specific lesson
+  if (!lesson && lessonId) {
     return (
       <div className="min-h-screen bg-background">
         <NavigationHeader activeInstrument="piano" />
@@ -55,7 +57,7 @@ export default function PianoLesson() {
     );
   }
 
-  const content = lesson.content as any;
+  const content = lesson?.content as any;
 
   return (
     <div className="min-h-screen bg-background">
@@ -64,7 +66,7 @@ export default function PianoLesson() {
       <div className="flex">
         <LessonSidebar 
           instrument="piano" 
-          currentLessonId={lessonId}
+          currentLessonId={lessonId || ''}
           paths={paths || []}
         />
         
@@ -80,13 +82,13 @@ export default function PianoLesson() {
                 <span>Advanced Voicings</span>
               </div>
               <h1 className="text-3xl font-bold text-foreground mb-3" data-testid="text-lesson-title">
-                {lesson.title}
+                {lesson?.title || "Piano Practice & Voice Leading"}
               </h1>
               <p className="text-lg text-muted-foreground" data-testid="text-lesson-description">
-                {lesson.description}
+                {lesson?.description || "Explore piano techniques, voice leading, and harmonic progression"}
               </p>
               <div className="flex items-center space-x-4 mt-4">
-                <span className="text-sm text-muted-foreground">Duration: {lesson.duration} min</span>
+                <span className="text-sm text-muted-foreground">Duration: {lesson?.duration || 30} min</span>
                 <span className="text-sm text-accent-foreground">• Exploring harmonic relationships</span>
               </div>
             </div>
