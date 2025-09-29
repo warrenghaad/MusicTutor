@@ -764,7 +764,7 @@ export default function GuitarLesson() {
                   </div>
                   
                   <div className="grid md:grid-cols-3 gap-4">
-                    {content.exercises?.map((exercise: any, index: number) => (
+                    {content?.exercises?.map((exercise: any, index: number) => (
                       <div key={index} className="p-4 bg-muted rounded-lg">
                         <h4 className="font-medium text-foreground mb-2">{exercise.name}</h4>
                         <p className="text-sm text-muted-foreground mb-3">{exercise.description}</p>
@@ -775,7 +775,11 @@ export default function GuitarLesson() {
                           Start Exercise
                         </Button>
                       </div>
-                    ))}
+                    )) || (
+                      <div className="col-span-3 text-center py-8">
+                        <p className="text-muted-foreground">Practice exercises will appear here when lesson content is available.</p>
+                      </div>
+                    )}
                   </div>
                 </CardContent>
               </Card>
