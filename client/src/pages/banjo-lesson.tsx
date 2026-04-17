@@ -116,10 +116,10 @@ export default function BanjoLesson() {
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
                       <p className="text-muted-foreground mb-4">
-                        {content.theory}
+                        {content?.theory}
                       </p>
                       <div className="space-y-3">
-                        {content.concepts?.map((concept: string, index: number) => (
+                        {content?.concepts?.map((concept: string, index: number) => (
                           <div key={index} className="flex items-center space-x-3 p-3 bg-muted rounded-lg">
                             <div className="w-2 h-2 bg-primary rounded-full"></div>
                             <span className="font-medium text-sm">{concept}</span>
@@ -160,7 +160,7 @@ export default function BanjoLesson() {
                   </div>
                   
                   <div className="grid md:grid-cols-2 gap-4">
-                    {content.examples?.map((example: any, index: number) => (
+                    {content?.examples?.map((example: any, index: number) => (
                       <div key={index} className="bg-muted rounded-lg p-4">
                         <div className="flex items-center justify-between mb-3">
                           <h4 className="font-medium text-foreground">{example.song}</h4>

@@ -103,10 +103,10 @@ export default function PianoLesson() {
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
                       <p className="text-muted-foreground mb-4">
-                        {content.theory}
+                        {content?.theory}
                       </p>
                       <div className="space-y-3">
-                        {content.concepts?.map((concept: string, index: number) => (
+                        {content?.concepts?.map((concept: string, index: number) => (
                           <div key={index} className="flex items-center space-x-3 p-3 bg-muted rounded-lg">
                             <div className="w-2 h-2 bg-primary rounded-full"></div>
                             <span className="font-medium text-sm">{concept}</span>
@@ -155,7 +155,7 @@ export default function PianoLesson() {
                     </div>
                     
                     <div className="grid md:grid-cols-3 gap-4">
-                      {content.progressions?.map((progression: any, index: number) => (
+                      {content?.progressions?.map((progression: any, index: number) => (
                         <div key={index} className="bg-background rounded-lg p-3">
                           <h4 className="font-medium text-sm mb-2">{progression.name}</h4>
                           <div className="space-y-1">

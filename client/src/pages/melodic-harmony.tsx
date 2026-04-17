@@ -110,7 +110,7 @@ export default function MelodicHarmonyPage() {
               <div>
                 <h4 className="font-semibold mb-2 text-primary">Theory Foundation</h4>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  {lesson.content.theory}
+                  {lesson.content?.theory}
                 </p>
               </div>
 
@@ -118,7 +118,7 @@ export default function MelodicHarmonyPage() {
               <div>
                 <h4 className="font-semibold mb-3 text-primary">Key Concepts</h4>
                 <div className="grid grid-cols-2 gap-2">
-                  {lesson.content.concepts.map((concept, index) => (
+                  {lesson.content?.concepts?.map((concept, index) => (
                     <Badge key={index} variant="secondary" className="justify-start">
                       {concept}
                     </Badge>
