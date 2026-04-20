@@ -100,12 +100,12 @@ export default function NasConfiguration() {
   const { data: directoryContents = [], isLoading: loadingDirectory } = useQuery({
     queryKey: ["/api/nas-devices", browsingDevice, "browse", currentPath],
     enabled: !!browsingDevice,
-    queryFn: () => fetch(`/api/nas-devices/${browsingDevice}/browse?path=${encodeURIComponent(currentPath)}`).then(r => r.json()),
+    queryFn: () => apiRequest(`/api/nas-devices/${browsingDevice}/browse?path=${encodeURIComponent(currentPath)}`),
   });
 
   // Add NAS device mutation
   const addDeviceMutation = useMutation({
-    mutationFn: (deviceData: any) => apiRequest("/api/nas-devices", deviceData),
+    mutationFn: (deviceData: any) => apiRequest("/api/nas-devices", { method: "POST", body: deviceData }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/nas-devices"] });
       setIsAddingDevice(false);
@@ -125,7 +125,7 @@ export default function NasConfiguration() {
 
   // Connect/disconnect mutations
   const connectMutation = useMutation({
-    mutationFn: (deviceId: string) => fetch(`/api/nas-devices/${deviceId}/connect`, { method: "POST" }).then(r => r.json()),
+    mutationFn: (deviceId: string) => apiRequest(`/api/nas-devices/${deviceId}/connect`, { method: "POST" }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/nas-devices"] });
       toast({
@@ -143,7 +143,7 @@ export default function NasConfiguration() {
   });
 
   const disconnectMutation = useMutation({
-    mutationFn: (deviceId: string) => fetch(`/api/nas-devices/${deviceId}/disconnect`, { method: "POST" }).then(r => r.json()),
+    mutationFn: (deviceId: string) => apiRequest(`/api/nas-devices/${deviceId}/disconnect`, { method: "POST" }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/nas-devices"] });
       toast({
@@ -156,13 +156,13 @@ export default function NasConfiguration() {
   // Scan music files mutation
   const scanMutation = useMutation({
     mutationFn: ({ deviceId, path }: { deviceId: string; path?: string }) => 
-      fetch(`/api/nas-devices/${deviceId}/scan`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path }) }).then(r => r.json()),
+      apiRequest(`/api/nas-devices/${deviceId}/scan`, { method: "POST", body: { path } }),
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ["/api/nas-music-files"] });
       setScanningDevice(null);
       toast({
         title: "Scan Complete",
-        description: `Found ${(data as any)?.scanned || 0} music files`,
+        description: `Found ${data.scanned} music files`,
       });
     },
     onError: () => {

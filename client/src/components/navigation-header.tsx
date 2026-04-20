@@ -54,16 +54,6 @@ export default function NavigationHeader({ activeInstrument }: NavigationHeaderP
                   <span>Banjo</span>
                 </Button>
               </Link>
-              <Link href="/melody">
-                <Button 
-                  variant={activeInstrument === "melody" ? "default" : "ghost"}
-                  className="flex items-center space-x-2"
-                  data-testid="button-nav-melody"
-                >
-                  <Music className="w-4 h-4" />
-                  <span>Melody</span>
-                </Button>
-              </Link>
               <Link href="/collection">
                 <Button 
                   variant="ghost"

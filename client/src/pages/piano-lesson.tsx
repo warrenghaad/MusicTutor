@@ -10,11 +10,10 @@ import type { Lesson, LessonPath } from "@shared/schema";
 
 export default function PianoLesson() {
   const params = useParams();
-  const lessonId = params.lessonId || null;
+  const lessonId = params.lessonId || "piano-voicing";
 
   const { data: lesson, isLoading: lessonLoading } = useQuery<Lesson>({
     queryKey: ["/api/lessons", lessonId],
-    enabled: !!lessonId, // Only run query if lessonId exists
   });
 
   const { data: paths } = useQuery<LessonPath[]>({
@@ -43,8 +42,7 @@ export default function PianoLesson() {
     );
   }
 
-  // Show piano practice page even without a specific lesson
-  if (!lesson && lessonId) {
+  if (!lesson) {
     return (
       <div className="min-h-screen bg-background">
         <NavigationHeader activeInstrument="piano" />
@@ -57,7 +55,7 @@ export default function PianoLesson() {
     );
   }
 
-  const content = lesson?.content as any;
+  const content = lesson.content as any;
 
   return (
     <div className="min-h-screen bg-background">
@@ -66,7 +64,7 @@ export default function PianoLesson() {
       <div className="flex">
         <LessonSidebar 
           instrument="piano" 
-          currentLessonId={lessonId || ''}
+          currentLessonId={lessonId}
           paths={paths || []}
         />
         
@@ -82,13 +80,13 @@ export default function PianoLesson() {
                 <span>Advanced Voicings</span>
               </div>
               <h1 className="text-3xl font-bold text-foreground mb-3" data-testid="text-lesson-title">
-                {lesson?.title || "Piano Practice & Voice Leading"}
+                {lesson.title}
               </h1>
               <p className="text-lg text-muted-foreground" data-testid="text-lesson-description">
-                {lesson?.description || "Explore piano techniques, voice leading, and harmonic progression"}
+                {lesson.description}
               </p>
               <div className="flex items-center space-x-4 mt-4">
-                <span className="text-sm text-muted-foreground">Duration: {lesson?.duration || 30} min</span>
+                <span className="text-sm text-muted-foreground">Duration: {lesson.duration} min</span>
                 <span className="text-sm text-accent-foreground">• Exploring harmonic relationships</span>
               </div>
             </div>
@@ -103,10 +101,10 @@ export default function PianoLesson() {
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
                       <p className="text-muted-foreground mb-4">
-                        {content?.theory}
+                        {content.theory}
                       </p>
                       <div className="space-y-3">
-                        {content?.concepts?.map((concept: string, index: number) => (
+                        {content.concepts?.map((concept: string, index: number) => (
                           <div key={index} className="flex items-center space-x-3 p-3 bg-muted rounded-lg">
                             <div className="w-2 h-2 bg-primary rounded-full"></div>
                             <span className="font-medium text-sm">{concept}</span>
@@ -155,7 +153,7 @@ export default function PianoLesson() {
                     </div>
                     
                     <div className="grid md:grid-cols-3 gap-4">
-                      {content?.progressions?.map((progression: any, index: number) => (
+                      {content.progressions?.map((progression: any, index: number) => (
                         <div key={index} className="bg-background rounded-lg p-3">
                           <h4 className="font-medium text-sm mb-2">{progression.name}</h4>
                           <div className="space-y-1">

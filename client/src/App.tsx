@@ -7,7 +7,6 @@ import Dashboard from "@/pages/new-dashboard";
 import GuitarLesson from "@/pages/guitar-lesson";
 import PianoLesson from "@/pages/piano-lesson";
 import BanjoLesson from "@/pages/banjo-lesson";
-import MelodicHarmonyPage from "@/pages/melodic-harmony";
 import ProgressionsPage from "@/pages/progressions";
 import RecordingPage from "@/pages/recording";
 import TransformationsPage from "@/pages/transformations";
@@ -23,7 +22,6 @@ function Router() {
       <Route path="/guitar/:lessonId?" component={GuitarLesson} />
       <Route path="/piano/:lessonId?" component={PianoLesson} />
       <Route path="/banjo/:lessonId?" component={BanjoLesson} />
-      <Route path="/melody/:lessonId?" component={MelodicHarmonyPage} />
       <Route path="/progressions" component={ProgressionsPage} />
       <Route path="/recording" component={RecordingPage} />
       <Route path="/transformations" component={TransformationsPage} />

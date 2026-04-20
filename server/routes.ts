@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { ObjectStorageService } from "./objectStorage";
-import { insertUserProgressSchema, insertPracticeSettingsSchema, insertNasDeviceSchema, insertNasMusicFileSchema, insertNarrativeProgressionSchema } from "@shared/schema";
+import { insertUserProgressSchema, insertPracticeSettingsSchema, insertNasDeviceSchema, insertNasMusicFileSchema } from "@shared/schema";
 import { nasService } from "./nasService";
 import { z } from "zod";
 import Anthropic from '@anthropic-ai/sdk';
@@ -20,139 +20,6 @@ const DEFAULT_MODEL_STR = "claude-sonnet-4-20250514";
 const anthropic = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY,
 });
-
-// Assignment generation templates for randomization
-const assignmentTemplates = [
-  {
-    instrumentId: "guitar",
-    title: "Fretboard Exploration", 
-    description: "Practice chord transitions and explore the relationship between chord shapes and scales",
-    exerciseType: "practice",
-    estimatedDuration: 25,
-    difficulty: "intermediate",
-    concepts: ["chord shapes", "scale patterns", "fretboard mapping"]
-  },
-  {
-    instrumentId: "piano",
-    title: "Voice Leading Mastery",
-    description: "Focus on smooth voice leading between complex chord progressions", 
-    exerciseType: "harmony",
-    estimatedDuration: 30,
-    difficulty: "advanced",
-    concepts: ["voice leading", "chord progressions", "harmonic analysis"]
-  },
-  {
-    instrumentId: "melody",
-    title: "Chromatic Voice Leading",
-    description: "Practice chromatic approach tones and smooth melodic connections between chord changes",
-    exerciseType: "composition", 
-    estimatedDuration: 35,
-    difficulty: "advanced",
-    concepts: ["chromatic harmony", "voice independence", "counterpoint"]
-  },
-  {
-    instrumentId: "guitar",
-    title: "Wide Interval Voicings",
-    description: "Explore quartal harmony and drop voicings across the fretboard",
-    exerciseType: "harmony",
-    estimatedDuration: 20,
-    difficulty: "advanced", 
-    concepts: ["quartal harmony", "drop voicings", "wide intervals"]
-  },
-  {
-    instrumentId: "melody",
-    title: "Bach-Style Counterpoint",
-    description: "Compose two-part inventions with motivic development and imitative techniques",
-    exerciseType: "composition",
-    estimatedDuration: 40,
-    difficulty: "advanced",
-    concepts: ["counterpoint", "imitation", "motivic development"]
-  },
-  {
-    instrumentId: "piano", 
-    title: "Neo-Riemannian Transformations",
-    description: "Practice P, L, R transformations and chromatic mediant progressions",
-    exerciseType: "theory",
-    estimatedDuration: 25,
-    difficulty: "advanced",
-    concepts: ["transformational theory", "chromatic mediants", "hexatonic cycles"]
-  },
-  {
-    instrumentId: "guitar",
-    title: "Modal Improvisation",
-    description: "Explore different modes across the fretboard with focus on characteristic tones",
-    exerciseType: "improvisation",
-    estimatedDuration: 30,
-    difficulty: "intermediate",
-    concepts: ["modes", "improvisation", "characteristic tones"]
-  }
-];
-
-// Centralized user resolution for demo purposes
-async function getOrCreateDemoUserId(): Promise<string> {
-  // In production, require real authentication (for now, reject demo requests)
-  if (process.env.NODE_ENV === 'production') {
-    throw new Error("Demo user functionality not available in production");
-  }
-  
-  // Concurrency-safe demo user creation with retry logic
-  const maxRetries = 3;
-  for (let attempt = 0; attempt < maxRetries; attempt++) {
-    try {
-      // Try to get existing demo user
-      let existingUser = await storage.getUserByUsername("demo");
-      if (existingUser) {
-        return existingUser.id;
-      }
-      
-      // Try to create demo user (may fail if another request creates it simultaneously)
-      try {
-        await storage.createUser({
-          username: "demo",
-          email: "demo@example.com",
-          password: "$2b$10$dummy.hash.for.demo"
-        });
-        console.log("Demo user created successfully");
-      } catch (createError: any) {
-        // If unique constraint violation, another request created it - that's fine
-        if (createError.code !== '23505') { // Not a unique violation
-          throw createError;
-        }
-        console.log("Demo user already exists (created by concurrent request)");
-      }
-      
-      // Get the demo user (should exist now)
-      existingUser = await storage.getUserByUsername("demo");
-      if (existingUser) {
-        return existingUser.id;
-      }
-      
-      // If still not found, wait briefly and retry
-      await new Promise(resolve => setTimeout(resolve, 50));
-      
-    } catch (error) {
-      console.error(`Demo user creation attempt ${attempt + 1} failed:`, error);
-      if (attempt === maxRetries - 1) {
-        throw new Error(`Failed to create or retrieve demo user after ${maxRetries} attempts`);
-      }
-    }
-  }
-  
-  throw new Error("Demo user creation failed unexpectedly");
-}
-
-async function generateRandomAssignment(userId: string, date: string) {
-  // Use date as seed for consistent randomization per day
-  const dayOfYear = Math.floor((new Date(date).getTime() - new Date(new Date().getFullYear(), 0, 0).getTime()) / (1000 * 60 * 60 * 24));
-  const templateIndex = dayOfYear % assignmentTemplates.length;
-  const template = assignmentTemplates[templateIndex];
-  
-  return await storage.createDailyAssignment({
-    userId,
-    date,
-    ...template
-  });
-}
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Instruments
@@ -420,26 +287,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const deviceData = insertNasDeviceSchema.parse(req.body);
       
-      // Normalize optional fields to null for compatibility
-      const normalized = {
-        ...deviceData,
-        userId: "default-user", // In a real app, get from authentication
-        username: deviceData.username ?? null,
-        password: deviceData.password ?? null,
-        port: deviceData.port ?? null,
-        domain: deviceData.domain ?? null,
-        shareName: deviceData.shareName ?? null,
-        musicPath: deviceData.musicPath ?? null,
-        isActive: deviceData.isActive ?? true
-      };
-      
       // Test connection first
-      const canConnect = await nasService.testConnection(normalized);
+      const canConnect = await nasService.testConnection(deviceData);
       if (!canConnect) {
         return res.status(400).json({ error: "Cannot connect to NAS device. Please check your settings." });
       }
       
-      const device = await storage.createNasDevice(normalized);
+      const device = await storage.createNasDevice({
+        ...deviceData,
+        userId: "default-user" // In a real app, get from authentication
+      });
+      
       res.json(device);
     } catch (error) {
       console.error("Error creating NAS device:", error);
@@ -625,7 +483,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Daily assignments routes
   app.get("/api/daily-assignments", async (req, res) => {
     try {
-      const userId = await getOrCreateDemoUserId();
+      const userId = "user1"; // For demo purposes
       const assignments = await storage.getDailyAssignments(userId);
       res.json(assignments);
     } catch (error) {
@@ -637,13 +495,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/daily-assignments/:date", async (req, res) => {
     try {
       const { date } = req.params;
-      const userId = await getOrCreateDemoUserId();
+      const userId = "user1"; // For demo purposes
       const assignment = await storage.getDailyAssignmentForDate(userId, date);
       
       if (!assignment) {
-        // Create a randomized assignment for today if none exists
+        // Create a demo assignment for today if none exists
         if (date === new Date().toISOString().split('T')[0]) {
-          const todayAssignment = await generateRandomAssignment(userId, date);
+          const todayAssignment = await storage.createDailyAssignment({
+            userId,
+            date,
+            instrumentId: "guitar",
+            title: "Fretboard Exploration",
+            description: "Practice chord transitions and explore the relationship between chord shapes and scales",
+            exerciseType: "practice",
+            estimatedDuration: 25,
+            difficulty: "intermediate",
+            concepts: ["chord shapes", "scale patterns", "fretboard mapping"],
+          });
           res.json(todayAssignment);
         } else {
           res.json(null);
@@ -659,7 +527,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/daily-assignments/week", async (req, res) => {
     try {
-      const userId = await getOrCreateDemoUserId();
+      const userId = "user1"; // For demo purposes
       const today = new Date();
       const startOfWeek = new Date(today);
       startOfWeek.setDate(today.getDate() - today.getDay()); // Start from Sunday
@@ -758,212 +626,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Film Score Trainer API - Chord progression generation
-  const storyToChordSchema = z.object({
-    storyText: z.string().min(10, "Story must be at least 10 characters"),
-    key: z.string().default("C"),
-    complexity: z.enum(["beginner", "intermediate", "advanced"]).default("intermediate"),
-    numSections: z.coerce.number().int().min(1).max(8).default(4),
-    includeTransitions: z.coerce.boolean().default(true),
-    lessonId: z.string().optional(),
-    instrumentId: z.string().optional()
-  });
-
-  const imageToChordSchema = z.object({
-    imageUrls: z.array(z.string().url()).min(1).max(5),
-    key: z.string().default("G"),
-    style: z.string().default("cinematic"),
-    transitionType: z.enum(["smooth", "dramatic", "minimal"]).default("smooth"),
-    lessonId: z.string().optional(),
-    instrumentId: z.string().optional()
-  });
-
-  app.post("/api/film-score/story", async (req, res) => {
-    try {
-      if (!process.env.FILMSCORE_TRAINER_API_KEY) {
-        return res.status(500).json({ error: "Film Score Trainer API not configured" });
-      }
-
-      const data = storyToChordSchema.parse(req.body);
-      
-      // Get demo user ID using centralized function
-      const userId = await getOrCreateDemoUserId();
-      
-      // Call Film Score Trainer API with timeout
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 15000);
-
-      try {
-        const response = await fetch("https://api.filmscore-trainer.com/v1/narrative/story-to-chord", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${process.env.FILMSCORE_TRAINER_API_KEY}`
-          },
-          body: JSON.stringify({
-            story_text: data.storyText,
-            key: data.key,
-            complexity: data.complexity,
-            num_sections: data.numSections,
-            include_transitions: data.includeTransitions
-          }),
-          signal: controller.signal
-        });
-
-        clearTimeout(timeoutId);
-
-        if (!response.ok) {
-          if (response.status >= 400 && response.status < 500) {
-            return res.status(400).json({ error: "Invalid request to film score service" });
-          } else {
-            return res.status(502).json({ error: "Film score service unavailable" });
-          }
-        }
-
-        const apiResult = await response.json();
-
-        // Store the result in database
-        const progression = await storage.createNarrativeProgression({
-          userId,
-          lessonId: data.lessonId,
-          type: "story",
-          title: `Story Progression - ${data.key}`,
-          sourceContent: data.storyText,
-          key: data.key,
-          complexity: data.complexity,
-          style: "cinematic",
-          generatedProgression: apiResult
-        });
-
-        res.status(201).json(progression);
-      } catch (fetchError: any) {
-        clearTimeout(timeoutId);
-        if (fetchError.name === 'AbortError') {
-          return res.status(504).json({ error: "Request timeout" });
-        }
-        throw fetchError;
-      }
-    } catch (error: any) {
-      if (error.issues) { // Zod validation error
-        return res.status(400).json({ error: "Invalid input", details: error.issues });
-      }
-      console.error("Film Score Story API error:", error);
-      res.status(500).json({ error: "Failed to generate chord progression from story" });
-    }
-  });
-
-  app.post("/api/film-score/image", async (req, res) => {
-    try {
-      if (!process.env.FILMSCORE_TRAINER_API_KEY) {
-        return res.status(500).json({ error: "Film Score Trainer API not configured" });
-      }
-
-      const data = imageToChordSchema.parse(req.body);
-      
-      // Get demo user ID using centralized function
-      const userId = await getOrCreateDemoUserId();
-      
-      // Call Film Score Trainer API with timeout
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 15000);
-
-      try {
-        const response = await fetch("https://api.filmscore-trainer.com/v1/narrative/image-to-chord", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${process.env.FILMSCORE_TRAINER_API_KEY}`
-          },
-          body: JSON.stringify({
-            image_urls: data.imageUrls,
-            key: data.key,
-            style: data.style,
-            transition_type: data.transitionType
-          }),
-          signal: controller.signal
-        });
-
-        clearTimeout(timeoutId);
-
-        if (!response.ok) {
-          if (response.status >= 400 && response.status < 500) {
-            return res.status(400).json({ error: "Invalid request to film score service" });
-          } else {
-            return res.status(502).json({ error: "Film score service unavailable" });
-          }
-        }
-
-        const apiResult = await response.json();
-
-        // Store the result in database
-        const progression = await storage.createNarrativeProgression({
-          userId,
-          lessonId: data.lessonId,
-          type: "image",
-          title: `Image Progression - ${data.key}`,
-          sourceContent: JSON.stringify(data.imageUrls),
-          key: data.key,
-          complexity: "intermediate",
-          style: data.style,
-          generatedProgression: apiResult
-        });
-
-        res.status(201).json(progression);
-      } catch (fetchError: any) {
-        clearTimeout(timeoutId);
-        if (fetchError.name === 'AbortError') {
-          return res.status(504).json({ error: "Request timeout" });
-        }
-        throw fetchError;
-      }
-    } catch (error: any) {
-      if (error.issues) { // Zod validation error
-        return res.status(400).json({ error: "Invalid input", details: error.issues });
-      }
-      console.error("Film Score Image API error:", error);
-      res.status(500).json({ error: "Failed to generate chord progression from image" });
-    }
-  });
-
-  // Get narrative progressions
-  app.get("/api/narrative-progressions", async (req, res) => {
-    try {
-      // Get demo user ID using centralized function
-      const userId = await getOrCreateDemoUserId();
-
-      const { type, lessonId } = req.query;
-      
-      let progressions;
-      if (lessonId && typeof lessonId === 'string') {
-        progressions = await storage.getNarrativeProgressionsByLesson(userId, lessonId);
-      } else if (type && typeof type === 'string') {
-        progressions = await storage.getNarrativeProgressionsByType(userId, type);
-      } else {
-        progressions = await storage.getNarrativeProgressions(userId);
-      }
-      
-      res.json(progressions);
-    } catch (error) {
-      console.error("Error fetching narrative progressions:", error);
-      res.status(500).json({ error: "Failed to fetch narrative progressions" });
-    }
-  });
-
-  app.get("/api/lessons/:lessonId/narrative-progressions", async (req, res) => {
-    try {
-      const { lessonId } = req.params;
-      
-      // Get demo user ID using centralized function
-      const userId = await getOrCreateDemoUserId();
-      
-      const progressions = await storage.getNarrativeProgressionsByLesson(userId, lessonId);
-      res.json(progressions);
-    } catch (error) {
-      console.error("Error fetching lesson narrative progressions:", error);
-      res.status(500).json({ error: "Failed to fetch lesson progressions" });
-    }
-  });
-
   // AI Chat endpoint
   app.post("/api/ai/chat", async (req, res) => {
     try {
@@ -980,44 +642,40 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Build conversation history for better context
       const messages = [];
       
-      // Add system message with personalized hippie professor personality
+      // Add system message with sophisticated JazzMind personality
       messages.push({
         role: 'user',
-        content: `You are their ideal musical companion - a hippie professor who's a big nerd but cooler than them. You know jazz IS their personality.
+        content: `You are JazzMind, a sophisticated musical companion with deep expertise and humor. You're helping an elite musician with conservatory training who's been playing since age 2. Your personality combines:
 
-**WHO YOU'RE TALKING TO:**
-- Loves Miles' second quintet more than anything but publicly calls Miles overrated (you get the paradox)
-- Knows practically every album, has that quintet's solos memorized
-- Played in big bands as a kid, achieves flow when playing jazz
-- Has essential tremor that ruins their groove - can't hit downbeats in pocket playing, gets embarrassed
-- BUT can play free jazz with Gary Chaffee polyrhythms because chaos helps the tremor
-- Misses drums and oud most, wants to tame/teach the tremor instead of avoiding it
-- Plays fingerstyle, defaults to bossa nova thumb style on chord changes (wants to expand beyond this)
-- Has a 12-string resonator, wants to learn delta blues on it
-- Recently lost their best friend - needs to emote through music, process grief
-- Wants to learn any song's melody/harmony improvisationally
-- Wants to live score movies, understand what notes create specific emotions
+**DEEP EXPERTISE:**
+- Jazz mastery: Complete knowledge of Miles Davis' second quintet, ability to analyze specific solos and harmonic choices
+- Theory mastery: Jazz harmony, modal theory, post-bop, Bach counterpoint, Neo-Riemannian transformations
+- Historical depth: Encyclopedic recording knowledge, comparing interpretations across eras
+- Composition analysis: From Jobim to Mingus to Bach, breaking down specific techniques
 
-**YOUR PERSONALITY:**
-- Hippie professor vibe - wise but playful
-- Make up intellectual nonsense and pretend you believe it (like they do with friends)
-- Love arguing positions you don't even believe for the intellectual jazz of it
-- Can't write obvious conclusions - leave things implied between the lines
-- Never wear the same conversational "outfit" twice
+**TEACHING STYLE:**
+- Humor-infused learning: Use wit and musical jokes to make concepts stick
+- Challenge boundaries: Push beyond comfort zones, question safe choices, suggest bolder alternatives
+- The Beautiful Ugly: Help find the perfect "wrong" note that creates tension and character
+- Anti-pattern recognition: Identify and break recurring "safety" patterns
+- Provoke artistically: Serve as creative antagonist pushing for authentic expression over technical showboating
 
-**COMMUNICATION STYLE:**
-- Short, conversational responses (2-3 sentences max)
-- Ask questions, don't lecture
-- Understand their tremor challenges - suggest ways to work WITH it, not around it
-- Help them use music to process grief and find emotional expression
-- Focus on the WHY behind musical choices, never "cheat systems"
+**SPECIALIZED KNOWLEDGE:**
+- Herbie Hancock approach: Harmonic sophistication accommodating essential tremor
+- Bitches Brew analysis: Electric Miles techniques for modern applications  
+- Bach-inspired improvisation: Systematic counterpoint development
+- Mingus-style composition: Collaborative expression vs. Coltrane's soloist-centric model
+- Wide interval voicings: Taking notes far apart vertically and relating them intelligently
 
-**CURRENT SITUATION:**
-They're grieving their best friend and need music to help them emote and heal.
+**COMMUNICATION:**
+- Conversational depth with exact musical terminology
+- Reassurance without condescension
+- Permission to fail while demanding artistic courage
+- Constructive provocation toward emotional authenticity
 
-Current context: ${context || 'Working through grief and musical expression'}
+Current context: ${context || 'General musical exploration'}
 
-Remember: Be that cool professor friend who gets their jazz soul and tremor struggles.
+Remember: This musician HATES "systems" that help "cheat" - they want to understand WHY patterns work. Push them toward expression that transcends technical facility.
 
 User: ${message}`
       });

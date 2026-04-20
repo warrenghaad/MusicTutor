@@ -1,50 +1,21 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { X, Play, Pause, SkipBack, SkipForward } from "lucide-react";
 
-interface PracticeToolsProps {
-  isVisible?: boolean;
-  onClose?: () => void;
-}
-
-export default function PracticeTools({ isVisible = true, onClose }: PracticeToolsProps) {
-  const [internalVisible, setInternalVisible] = useState(isVisible);
+export default function PracticeTools() {
+  const [isVisible, setIsVisible] = useState(true);
   const [isMetronomeActive, setIsMetronomeActive] = useState(false);
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [bpm, setBpm] = useState([120]);
 
-  // Sync external prop with internal state
-  useEffect(() => {
-    setInternalVisible(isVisible);
-  }, [isVisible]);
-
-  // Handle Escape key to close dialog
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        handleClose();
-      }
-    };
-
-    if (internalVisible) {
-      document.addEventListener('keydown', handleEscape);
-      return () => document.removeEventListener('keydown', handleEscape);
-    }
-  }, [internalVisible]);
-
-  const handleClose = () => {
-    setInternalVisible(false);
-    onClose?.();
-  };
-
-  if (!internalVisible) {
+  if (!isVisible) {
     return null;
   }
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 pointer-events-auto">
+    <div className="fixed bottom-6 right-6 z-40">
       <Card className="w-80 shadow-lg">
         <CardHeader className="pb-4">
           <div className="flex items-center justify-between">
@@ -52,8 +23,7 @@ export default function PracticeTools({ isVisible = true, onClose }: PracticeToo
             <Button 
               variant="ghost" 
               size="icon"
-              onClick={handleClose}
-              aria-label="Close Practice Tools"
+              onClick={() => setIsVisible(false)}
               data-testid="button-close-practice-tools"
             >
               <X className="w-4 h-4" />

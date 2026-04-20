@@ -2,16 +2,15 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Play, Loader2 } from "lucide-react";
+import { Play } from "lucide-react";
 import { NOTES, CHORD_QUALITIES } from "@/lib/music-theory";
-import { audioEngine } from "@/utils/audioEngine";
 import type { Chord } from "@shared/schema";
 
 export default function ChordBuilder() {
   const [selectedRoot, setSelectedRoot] = useState("C");
   const [selectedQuality, setSelectedQuality] = useState("major");
 
-  const { data: chords, isLoading, error } = useQuery<Chord[]>({
+  const { data: chords } = useQuery<Chord[]>({
     queryKey: ["/api/chords"],
   });
 
@@ -33,40 +32,12 @@ export default function ChordBuilder() {
     return intervals[index] || `${index + 1}th`;
   };
 
-  const handlePlayChord = async (chordName: string) => {
-    try {
-      await audioEngine.playChord(chordName, '2n');
-    } catch (error) {
-      console.error('Chord playback error:', error);
-    }
-  };
-
   return (
     <Card>
       <CardHeader>
         <CardTitle>Interactive Chord Builder</CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
-        {/* Loading State */}
-        {isLoading && (
-          <div className="flex items-center justify-center py-8">
-            <Loader2 className="w-6 h-6 animate-spin mr-2" />
-            <span className="text-muted-foreground">Loading chords...</span>
-          </div>
-        )}
-
-        {/* Error State */}
-        {error && (
-          <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-4">
-            <p className="text-destructive text-sm">
-              Failed to load chord data. Please try again later.
-            </p>
-          </div>
-        )}
-
-        {/* Main Content */}
-        {!isLoading && !error && (
-          <>
         {/* Root Note Selection */}
         <div>
           <label className="text-sm font-medium text-foreground mb-3 block">Select Root Note</label>
@@ -116,11 +87,7 @@ export default function ChordBuilder() {
               <h3 className="text-lg font-semibold text-foreground" data-testid="text-current-chord">
                 {currentChord.name}
               </h3>
-              <Button 
-                className="flex items-center space-x-2" 
-                onClick={() => handlePlayChord(currentChord.name)}
-                data-testid="button-play-chord"
-              >
+              <Button className="flex items-center space-x-2" data-testid="button-play-chord">
                 <Play className="w-4 h-4" />
                 <span>Play</span>
               </Button>
@@ -155,8 +122,6 @@ export default function ChordBuilder() {
               </div>
             )}
           </div>
-        )}
-          </>
         )}
       </CardContent>
     </Card>

@@ -1,10 +1,8 @@
-import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "wouter";
 import NavigationHeader from "@/components/navigation-header";
 import LessonSidebar from "@/components/lesson-sidebar";
 import PracticeTools from "@/components/practice-tools";
-import SongArranger from "@/components/song-arranger";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Music, Users, Play, ChevronRight, FileMusic, Download } from "lucide-react";
@@ -12,12 +10,10 @@ import type { Lesson, LessonPath, Song, ClassicalPiece } from "@shared/schema";
 
 export default function BanjoLesson() {
   const params = useParams();
-  const [practiceToolsVisible, setPracticeToolsVisible] = useState(false);
-  const lessonId = params.lessonId || null;
+  const lessonId = params.lessonId || "banjo-pop-arrangement";
 
   const { data: lesson, isLoading: lessonLoading } = useQuery<Lesson>({
     queryKey: ["/api/lessons", lessonId],
-    enabled: !!lessonId, // Only run query if lessonId exists
   });
 
   const { data: paths } = useQuery<LessonPath[]>({
@@ -55,8 +51,7 @@ export default function BanjoLesson() {
     );
   }
 
-  // Show banjo practice page even without a specific lesson
-  if (!lesson && lessonId) {
+  if (!lesson) {
     return (
       <div className="min-h-screen bg-background">
         <NavigationHeader activeInstrument="banjo" />
@@ -69,7 +64,7 @@ export default function BanjoLesson() {
     );
   }
 
-  const content = lesson?.content as any;
+  const content = lesson.content as any;
 
   return (
     <div className="min-h-screen bg-background">
@@ -78,9 +73,8 @@ export default function BanjoLesson() {
       <div className="flex">
         <LessonSidebar 
           instrument="banjo" 
-          currentLessonId={lessonId || ''}
+          currentLessonId={lessonId}
           paths={paths || []}
-          onOpenPracticeTools={() => setPracticeToolsVisible(true)}
         />
         
         <main className="flex-1 overflow-y-auto">
@@ -95,13 +89,13 @@ export default function BanjoLesson() {
                 <span>Pop Song Conversion</span>
               </div>
               <h1 className="text-3xl font-bold text-foreground mb-3" data-testid="text-lesson-title">
-                {lesson?.title || "Banjo Practice & Arrangements"}
+                {lesson.title}
               </h1>
               <p className="text-lg text-muted-foreground" data-testid="text-lesson-description">
-                {lesson?.description || "Explore banjo techniques, arrangements, and classical pieces"}
+                {lesson.description}
               </p>
               <div className="flex items-center space-x-4 mt-4">
-                <span className="text-sm text-muted-foreground">Duration: {lesson?.duration || 25} min</span>
+                <span className="text-sm text-muted-foreground">Duration: {lesson.duration} min</span>
                 <span className="text-sm text-accent-foreground">• Arranging musical stories</span>
               </div>
             </div>
@@ -116,10 +110,10 @@ export default function BanjoLesson() {
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
                       <p className="text-muted-foreground mb-4">
-                        {content?.theory}
+                        {content.theory}
                       </p>
                       <div className="space-y-3">
-                        {content?.concepts?.map((concept: string, index: number) => (
+                        {content.concepts?.map((concept: string, index: number) => (
                           <div key={index} className="flex items-center space-x-3 p-3 bg-muted rounded-lg">
                             <div className="w-2 h-2 bg-primary rounded-full"></div>
                             <span className="font-medium text-sm">{concept}</span>
@@ -160,7 +154,7 @@ export default function BanjoLesson() {
                   </div>
                   
                   <div className="grid md:grid-cols-2 gap-4">
-                    {content?.examples?.map((example: any, index: number) => (
+                    {content.examples?.map((example: any, index: number) => (
                       <div key={index} className="bg-muted rounded-lg p-4">
                         <div className="flex items-center justify-between mb-3">
                           <h4 className="font-medium text-foreground">{example.song}</h4>
@@ -223,91 +217,27 @@ export default function BanjoLesson() {
                 </CardHeader>
                 <CardContent>
                   <div className="grid md:grid-cols-3 gap-4">
-                    {/* Chord Converter Tool */}
-                    <div className="bg-muted rounded-lg p-4">
-                      <div className="flex items-center space-x-2 mb-3">
-                        <Music className="w-5 h-5 text-primary" />
-                        <h4 className="font-medium">Chord Converter</h4>
-                      </div>
-                      <div className="space-y-2">
-                        <div className="grid grid-cols-2 gap-2 text-xs">
-                          <div className="bg-background rounded p-2">
-                            <div className="font-medium mb-1">Standard → G Tuning</div>
-                            <div>C → G: 3rd fret</div>
-                            <div>F → C: 5th fret</div>
-                            <div>G → D: 7th fret</div>
-                          </div>
-                          <div className="bg-background rounded p-2">
-                            <div className="font-medium mb-1">Quick Conversions</div>
-                            <div>Dm → Am: Down 5</div>
-                            <div>A7 → E7: Down 5</div>
-                            <div>Capo +2 = D tuning</div>
-                          </div>
-                        </div>
-                        <Button size="sm" className="w-full" data-testid="button-chord-converter">
-                          <Music className="w-4 h-4 mr-1" />
-                          Open Converter
-                        </Button>
-                      </div>
-                    </div>
-
-                    {/* Tab Generator Tool */}
-                    <div className="bg-muted rounded-lg p-4">
-                      <div className="flex items-center space-x-2 mb-3">
-                        <FileMusic className="w-5 h-5 text-primary" />
-                        <h4 className="font-medium">Tab Generator</h4>
-                      </div>
-                      <div className="space-y-2">
-                        <div className="bg-background rounded p-2 text-xs font-mono">
-                          <div>G |--0---2---0---2--|</div>
-                          <div>D |----0---0---0----|</div>
-                          <div>G |0---0---0---0----|</div>
-                          <div>B |--3---3---3---3--|</div>
-                          <div>D |0---0---0---0----|</div>
-                        </div>
-                        <Button size="sm" className="w-full" data-testid="button-tab-generator">
-                          <FileMusic className="w-4 h-4 mr-1" />
-                          Generate Tab
-                        </Button>
-                      </div>
-                    </div>
-
-                    {/* Ensemble Writer Tool */}
-                    <div className="bg-muted rounded-lg p-4">
-                      <div className="flex items-center space-x-2 mb-3">
-                        <Users className="w-5 h-5 text-primary" />
-                        <h4 className="font-medium">Ensemble Writer</h4>
-                      </div>
-                      <div className="space-y-2">
-                        <div className="grid grid-cols-1 gap-1 text-xs">
-                          <div className="bg-background rounded p-1 px-2">🪕 Banjo: Melody + Rolls</div>
-                          <div className="bg-background rounded p-1 px-2">🎸 Guitar: Chord Comp</div>
-                          <div className="bg-background rounded p-1 px-2">🎻 Fiddle: Harmony Line</div>
-                          <div className="bg-background rounded p-1 px-2">🎵 Bass: Root Motion</div>
-                        </div>
-                        <Button size="sm" className="w-full" data-testid="button-ensemble-writer">
-                          <Users className="w-4 h-4 mr-1" />
-                          Write Parts
-                        </Button>
-                      </div>
-                    </div>
+                    <Button className="h-20 flex flex-col space-y-2" data-testid="button-chord-converter">
+                      <Music className="w-6 h-6" />
+                      <span className="text-sm">Chord Converter</span>
+                    </Button>
+                    <Button className="h-20 flex flex-col space-y-2" data-testid="button-tab-generator">
+                      <FileMusic className="w-6 h-6" />
+                      <span className="text-sm">Tab Generator</span>
+                    </Button>
+                    <Button className="h-20 flex flex-col space-y-2" data-testid="button-ensemble-writer">
+                      <Users className="w-6 h-6" />
+                      <span className="text-sm">Ensemble Writer</span>
+                    </Button>
                   </div>
                 </CardContent>
               </Card>
-
-              {/* Song Arranger Section */}
-              <div className="mt-8">
-                <SongArranger />
-              </div>
             </div>
           </div>
         </main>
       </div>
       
-      <PracticeTools 
-        isVisible={practiceToolsVisible}
-        onClose={() => setPracticeToolsVisible(false)}
-      />
+      <PracticeTools />
     </div>
   );
 }

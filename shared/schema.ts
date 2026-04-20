@@ -230,28 +230,9 @@ export const insertNasMusicFileSchema = createInsertSchema(nasMusicFiles).omit({
   lastScanned: true,
 });
 
-export const narrativeProgressions = pgTable("narrative_progressions", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: varchar("user_id").references(() => users.id).notNull(),
-  lessonId: varchar("lesson_id").references(() => lessons.id), // Optional lesson association
-  type: text("type").notNull(), // "story" or "image"
-  title: text("title").notNull(),
-  sourceContent: text("source_content").notNull(), // story text or image URLs
-  key: text("key").notNull(),
-  complexity: text("complexity").notNull(), // "beginner", "intermediate", "advanced"
-  style: text("style"), // "cinematic", "classical", "jazz", etc.
-  generatedProgression: jsonb("generated_progression").notNull(), // API response from film score trainer
-  createdAt: timestamp("created_at").defaultNow(),
-});
-
 export const insertDailyAssignmentSchema = createInsertSchema(dailyAssignments).omit({
   id: true,
   completedAt: true,
-  createdAt: true,
-});
-
-export const insertNarrativeProgressionSchema = createInsertSchema(narrativeProgressions).omit({
-  id: true,
   createdAt: true,
 });
 
@@ -282,5 +263,3 @@ export type InsertNasDevice = z.infer<typeof insertNasDeviceSchema>;
 export type InsertNasMusicFile = z.infer<typeof insertNasMusicFileSchema>;
 export type DailyAssignment = typeof dailyAssignments.$inferSelect;
 export type InsertDailyAssignment = z.infer<typeof insertDailyAssignmentSchema>;
-export type NarrativeProgression = typeof narrativeProgressions.$inferSelect;
-export type InsertNarrativeProgression = z.infer<typeof insertNarrativeProgressionSchema>;

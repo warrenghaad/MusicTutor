@@ -5,32 +5,18 @@ import NavigationHeader from "@/components/navigation-header";
 import LessonSidebar from "@/components/lesson-sidebar";
 import PracticeTools from "@/components/practice-tools";
 import ChordBuilder from "@/components/chord-builder";
-import SongArranger from "@/components/song-arranger";
-import NarrativeProgressions from "@/components/narrative-progressions";
 import AiChat from "@/components/ai-chat";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { ChevronLeft, ChevronRight, Save, CheckCircle, ChevronDown, ChevronUp } from "lucide-react";
-import type { Lesson, LessonPath, DailyAssignment } from "@shared/schema";
+import type { Lesson, LessonPath } from "@shared/schema";
 import { audioEngine } from "@/utils/audioEngine";
 
 export default function GuitarLesson() {
   const params = useParams();
+  const lessonId = params.lessonId || "fretboard-exploration";
   const [expandedConcept, setExpandedConcept] = useState<string | null>(null);
-  const [practiceToolsVisible, setPracticeToolsVisible] = useState(false);
-  
-  // Get today's date for daily assignment
-  const today = new Date().toISOString().split('T')[0];
-  
-  // Fetch today's assignment to see if it's a guitar lesson
-  const { data: todayAssignment } = useQuery<DailyAssignment>({
-    queryKey: ["/api/daily-assignments", today],
-  });
-  
-  // Use lessonId from URL, or from today's assignment if it's guitar, otherwise null
-  const lessonId = params.lessonId || 
-    (todayAssignment?.instrumentId === "guitar" ? todayAssignment.lessonId : null);
 
   const handlePlayProgression = async (chords: string[]) => {
     try {
@@ -50,7 +36,6 @@ export default function GuitarLesson() {
 
   const { data: lesson, isLoading: lessonLoading } = useQuery<Lesson>({
     queryKey: ["/api/lessons", lessonId],
-    enabled: !!lessonId, // Only run query if lessonId exists
   });
 
   const { data: paths } = useQuery<LessonPath[]>({
@@ -81,8 +66,7 @@ export default function GuitarLesson() {
     );
   }
 
-  // Show guitar practice page even without a specific lesson
-  if (!lesson && lessonId) {
+  if (!lesson) {
     return (
       <div className="min-h-screen bg-background">
         <NavigationHeader activeInstrument="guitar" />
@@ -95,7 +79,7 @@ export default function GuitarLesson() {
     );
   }
 
-  const content = lesson?.content as any;
+  const content = lesson.content as any;
 
   return (
     <div className="min-h-screen bg-background">
@@ -104,9 +88,8 @@ export default function GuitarLesson() {
       <div className="flex">
         <LessonSidebar 
           instrument="guitar" 
-          currentLessonId={lessonId || ''}
+          currentLessonId={lessonId}
           paths={paths || []}
-          onOpenPracticeTools={() => setPracticeToolsVisible(true)}
         />
         
         <main className="flex-1 overflow-y-auto">
@@ -121,13 +104,13 @@ export default function GuitarLesson() {
                 <span>Fretboard Exploration</span>
               </div>
               <h1 className="text-3xl font-bold text-foreground mb-3" data-testid="text-lesson-title">
-                {lesson?.title || "Guitar Practice & Exploration"}
+                {lesson.title}
               </h1>
               <p className="text-lg text-muted-foreground" data-testid="text-lesson-description">
-                {lesson?.description || "Explore guitar techniques, music theory, and practice tools"}
+                {lesson.description}
               </p>
               <div className="flex items-center space-x-4 mt-4">
-                <span className="text-sm text-muted-foreground">Duration: {lesson?.duration || 30} min</span>
+                <span className="text-sm text-muted-foreground">Duration: {lesson.duration} min</span>
                 <span className="text-sm text-accent-foreground">• Exploring fretboard geography</span>
               </div>
             </div>
@@ -250,9 +233,6 @@ export default function GuitarLesson() {
                     {/* Advanced Harmonic Analysis */}
                     <div className="bg-background rounded-lg p-4">
                       <h3 className="text-sm font-semibold text-foreground mb-3">Chromatic Planing & Parallel Motion Studies</h3>
-                      <div className="relative mb-6">
-                        <ChordBuilder />
-                      </div>
                       <div className="relative">
                         <div className="grid grid-cols-4 gap-1 mb-2">
                           <div className="text-xs text-center text-muted-foreground">I7</div>
@@ -764,7 +744,7 @@ export default function GuitarLesson() {
                   </div>
                   
                   <div className="grid md:grid-cols-3 gap-4">
-                    {content?.exercises?.map((exercise: any, index: number) => (
+                    {content.exercises?.map((exercise: any, index: number) => (
                       <div key={index} className="p-4 bg-muted rounded-lg">
                         <h4 className="font-medium text-foreground mb-2">{exercise.name}</h4>
                         <p className="text-sm text-muted-foreground mb-3">{exercise.description}</p>
@@ -775,11 +755,7 @@ export default function GuitarLesson() {
                           Start Exercise
                         </Button>
                       </div>
-                    )) || (
-                      <div className="col-span-3 text-center py-8">
-                        <p className="text-muted-foreground">Practice exercises will appear here when lesson content is available.</p>
-                      </div>
-                    )}
+                    ))}
                   </div>
                 </CardContent>
               </Card>
@@ -807,28 +783,12 @@ export default function GuitarLesson() {
                   <ChevronRight className="w-4 h-4" />
                 </Button>
               </div>
-
-              {/* Song Arranger Section */}
-              <div className="mt-8">
-                <SongArranger />
-              </div>
-
-              {/* Narrative Progressions Section */}
-              <div className="mt-8">
-                <NarrativeProgressions 
-                  lessonId={lessonId || 'guitar-general'} 
-                  instrumentId="guitar" 
-                />
-              </div>
             </div>
           </div>
         </main>
       </div>
       
-      <PracticeTools 
-        isVisible={practiceToolsVisible}
-        onClose={() => setPracticeToolsVisible(false)}
-      />
+      <PracticeTools />
       
       {/* AI Assistant - passes lesson context */}
       <AiChat context={lesson ? `Guitar Lesson: ${lesson.title} - ${lesson.description}` : "Guitar Lesson"} />
