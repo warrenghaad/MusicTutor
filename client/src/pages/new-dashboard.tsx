@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import NavigationHeader from "@/components/navigation-header";
 import AiChat from "@/components/ai-chat";
+import DailyChallengeCard from "@/components/daily-challenge-card";
 import { Link } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
@@ -183,6 +184,9 @@ export default function Dashboard() {
             </Card>
           </div>
         </div>
+
+        {/* Daily Musical Challenge */}
+        <DailyChallengeCard />
 
         {/* Today's Practice - Prominent Section */}
         <div className="mb-8">

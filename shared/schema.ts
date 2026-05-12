@@ -182,6 +182,28 @@ export const nasMusicFiles = pgTable("nas_music_files", {
   isAvailable: boolean("is_available").default(true),
 });
 
+export const dailyChallenges = pgTable("daily_challenges", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  instrumentId: varchar("instrument_id").references(() => instruments.id).notNull(),
+  type: text("type").notNull(), // "exercise" | "improv"
+  title: text("title").notNull(),
+  prompt: text("prompt").notNull(),
+  durationMinutes: integer("duration_minutes").notNull(),
+  difficulty: text("difficulty").notNull(),
+  focusAreas: text("focus_areas").array(),
+  keyHint: text("key_hint"),
+  tempoHint: integer("tempo_hint"),
+});
+
+export const challengeCompletions = pgTable("challenge_completions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  challengeId: varchar("challenge_id").references(() => dailyChallenges.id).notNull(),
+  date: text("date").notNull(),
+  notes: text("notes"),
+  completedAt: timestamp("completed_at").defaultNow(),
+});
+
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
   createdAt: true,
@@ -263,3 +285,10 @@ export type InsertNasDevice = z.infer<typeof insertNasDeviceSchema>;
 export type InsertNasMusicFile = z.infer<typeof insertNasMusicFileSchema>;
 export type DailyAssignment = typeof dailyAssignments.$inferSelect;
 export type InsertDailyAssignment = z.infer<typeof insertDailyAssignmentSchema>;
+
+export const insertDailyChallengeSchema = createInsertSchema(dailyChallenges).omit({ id: true });
+export const insertChallengeCompletionSchema = createInsertSchema(challengeCompletions).omit({ id: true, completedAt: true });
+export type DailyChallenge = typeof dailyChallenges.$inferSelect;
+export type InsertDailyChallenge = z.infer<typeof insertDailyChallengeSchema>;
+export type ChallengeCompletion = typeof challengeCompletions.$inferSelect;
+export type InsertChallengeCompletion = z.infer<typeof insertChallengeCompletionSchema>;

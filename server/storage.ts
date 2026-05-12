@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Instrument, type LessonPath, type Lesson, type Chord, type Scale, type Song, type UserProgress, type PracticeSettings, type ImprovExercise, type JazzStandard, type ClassicalPiece, type InsertLesson, type InsertChord, type InsertUserProgress, type InsertPracticeSettings, type InsertSong, type InsertImprovExercise, type InsertJazzStandard, type InsertClassicalPiece, type NasDevice, type NasMusicFile, type InsertNasDevice, type InsertNasMusicFile, type DailyAssignment, type InsertDailyAssignment } from "@shared/schema";
+import { type User, type InsertUser, type Instrument, type LessonPath, type Lesson, type Chord, type Scale, type Song, type UserProgress, type PracticeSettings, type ImprovExercise, type JazzStandard, type ClassicalPiece, type InsertLesson, type InsertChord, type InsertUserProgress, type InsertPracticeSettings, type InsertSong, type InsertImprovExercise, type InsertJazzStandard, type InsertClassicalPiece, type NasDevice, type NasMusicFile, type InsertNasDevice, type InsertNasMusicFile, type DailyAssignment, type InsertDailyAssignment, type DailyChallenge, type InsertDailyChallenge, type ChallengeCompletion, type InsertChallengeCompletion } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -65,6 +65,15 @@ export interface IStorage {
   updateDailyAssignment(id: string, assignment: Partial<DailyAssignment>): Promise<DailyAssignment>;
   deleteDailyAssignment(id: string): Promise<boolean>;
   getWeeklyAssignments(userId: string, startDate: string): Promise<DailyAssignment[]>;
+
+  // Daily challenges
+  getDailyChallenges(instrumentId?: string): Promise<DailyChallenge[]>;
+  getDailyChallenge(id: string): Promise<DailyChallenge | undefined>;
+  createDailyChallenge(challenge: InsertDailyChallenge): Promise<DailyChallenge>;
+  getTodaysChallenges(date: string): Promise<DailyChallenge[]>;
+  getChallengeCompletion(userId: string, challengeId: string, date: string): Promise<ChallengeCompletion | undefined>;
+  createChallengeCompletion(completion: InsertChallengeCompletion): Promise<ChallengeCompletion>;
+  getChallengeCompletionsForUser(userId: string): Promise<ChallengeCompletion[]>;
 }
 
 export class MemStorage implements IStorage {
@@ -83,6 +92,8 @@ export class MemStorage implements IStorage {
   private nasDevices: Map<string, NasDevice>;
   private nasMusicFiles: Map<string, NasMusicFile>;
   private dailyAssignments: Map<string, DailyAssignment>;
+  private dailyChallenges: Map<string, DailyChallenge>;
+  private challengeCompletions: Map<string, ChallengeCompletion>;
 
   constructor() {
     this.users = new Map();
@@ -100,8 +111,11 @@ export class MemStorage implements IStorage {
     this.nasDevices = new Map();
     this.nasMusicFiles = new Map();
     this.dailyAssignments = new Map();
+    this.dailyChallenges = new Map();
+    this.challengeCompletions = new Map();
     
     this.initializeData();
+    this.initializeDailyChallenges();
   }
 
   private initializeData() {
@@ -109,10 +123,12 @@ export class MemStorage implements IStorage {
     const guitar: Instrument = { id: "guitar", name: "guitar", displayName: "Guitar", icon: "fas fa-guitar" };
     const piano: Instrument = { id: "piano", name: "piano", displayName: "Piano", icon: "fas fa-music" };
     const banjo: Instrument = { id: "banjo", name: "banjo", displayName: "Banjo", icon: "fas fa-drum" };
+    const melody: Instrument = { id: "melody", name: "melody", displayName: "Melodic Harmony", icon: "fas fa-music" };
     
     this.instruments.set(guitar.id, guitar);
     this.instruments.set(piano.id, piano);
     this.instruments.set(banjo.id, banjo);
+    this.instruments.set(melody.id, melody);
 
     // Initialize lesson paths - Guitar (Advanced)
     const guitarImprov: LessonPath = {
@@ -626,6 +642,133 @@ export class MemStorage implements IStorage {
 
   async deleteDailyAssignment(id: string): Promise<boolean> {
     return this.dailyAssignments.delete(id);
+  }
+
+  // Daily challenges
+  private initializeDailyChallenges() {
+    const seed: InsertDailyChallenge[] = [
+      // Guitar
+      { instrumentId: "guitar", type: "exercise", title: "Spider Walk Warmup", prompt: "Play the chromatic 1-2-3-4 spider exercise across all six strings, ascending and descending. Keep fingers close to the frets and use a metronome.", durationMinutes: 5, difficulty: "beginner", focusAreas: ["technique", "dexterity"], keyHint: null, tempoHint: 70 },
+      { instrumentId: "guitar", type: "improv", title: "Wistful Improvisation", prompt: "Loop the progression Em - Cmaj7 - G - D and improvise a melodic line using only E minor pentatonic. Aim for long, breathing phrases — no licks.", durationMinutes: 8, difficulty: "intermediate", focusAreas: ["phrasing", "pentatonic"], keyHint: "E minor", tempoHint: 75 },
+      { instrumentId: "guitar", type: "exercise", title: "Triad Inversions on Strings 1-2-3", prompt: "Play C major triad in root, 1st, and 2nd inversion using the top three strings. Repeat for F and G. Say each chord tone aloud.", durationMinutes: 7, difficulty: "intermediate", focusAreas: ["voicings", "fretboard"], keyHint: "C major", tempoHint: null },
+      { instrumentId: "guitar", type: "improv", title: "One-String Solo", prompt: "Restrict yourself to the B string only and solo over a 12-bar blues in A. Focus on rhythm and motivic development.", durationMinutes: 6, difficulty: "intermediate", focusAreas: ["blues", "constraint"], keyHint: "A", tempoHint: 90 },
+      { instrumentId: "guitar", type: "exercise", title: "Drop-2 Voicing Cycle", prompt: "Cycle Cmaj7 → Am7 → Dm7 → G7 using drop-2 voicings on the middle four strings. Keep voice leading smooth.", durationMinutes: 8, difficulty: "advanced", focusAreas: ["voice leading", "jazz"], keyHint: "C", tempoHint: 80 },
+      { instrumentId: "guitar", type: "improv", title: "Story in Three Phrases", prompt: "Improvise three short phrases over a Dm vamp: question, answer, conclusion. Record and listen back.", durationMinutes: 7, difficulty: "intermediate", focusAreas: ["phrasing", "narrative"], keyHint: "D minor", tempoHint: 85 },
+      { instrumentId: "guitar", type: "exercise", title: "CAGED Position Shift", prompt: "Play a G major scale through all five CAGED positions without stopping. Connect positions with a single sliding note.", durationMinutes: 10, difficulty: "advanced", focusAreas: ["fretboard", "scales"], keyHint: "G major", tempoHint: 90 },
+
+      // Piano
+      { instrumentId: "piano", type: "exercise", title: "Hanon #1 Slow", prompt: "Play Hanon exercise #1 hands together, very slowly, listening for evenness between fingers.", durationMinutes: 5, difficulty: "beginner", focusAreas: ["technique", "evenness"], keyHint: "C major", tempoHint: 60 },
+      { instrumentId: "piano", type: "improv", title: "Two-Chord Meditation", prompt: "Loop Cmaj7 → Fmaj7 in the left hand. Improvise in the right hand using only white keys, exploring space and silence.", durationMinutes: 8, difficulty: "beginner", focusAreas: ["modal", "space"], keyHint: "C Lydian", tempoHint: 70 },
+      { instrumentId: "piano", type: "exercise", title: "Rootless ii-V-I in Three Keys", prompt: "Play rootless Dm9 → G13 → Cmaj9 voicings. Then transpose to F and Bb. Keep the top voice singing.", durationMinutes: 10, difficulty: "advanced", focusAreas: ["jazz voicings", "voice leading"], keyHint: "C", tempoHint: 80 },
+      { instrumentId: "piano", type: "improv", title: "Reharmonize Twinkle Twinkle", prompt: "Play the Twinkle Twinkle melody but reharmonize each phrase with at least one secondary dominant or borrowed chord.", durationMinutes: 8, difficulty: "intermediate", focusAreas: ["reharmonization"], keyHint: "C major", tempoHint: null },
+      { instrumentId: "piano", type: "exercise", title: "Contrary Motion Scales", prompt: "Play C major scale in contrary motion, two octaves, hands together. Then try G major.", durationMinutes: 6, difficulty: "intermediate", focusAreas: ["technique", "independence"], keyHint: "C/G major", tempoHint: 80 },
+      { instrumentId: "piano", type: "improv", title: "Left-Hand Ostinato", prompt: "Establish a 4-note left-hand ostinato in D minor. Improvise a melody that interacts with — but doesn't double — the ostinato.", durationMinutes: 8, difficulty: "intermediate", focusAreas: ["independence", "groove"], keyHint: "D minor", tempoHint: 90 },
+      { instrumentId: "piano", type: "exercise", title: "Quartal Voicings Walk", prompt: "Build stacked-fourths voicings on each scale degree of C major and walk them up and down the keyboard.", durationMinutes: 7, difficulty: "advanced", focusAreas: ["modern voicings"], keyHint: "C major", tempoHint: null },
+
+      // Banjo
+      { instrumentId: "banjo", type: "exercise", title: "Forward Roll Drill", prompt: "Practice the forward roll (T-I-M-T-I-M-T-I) on an open G chord. Aim for clean, even attacks at a steady tempo.", durationMinutes: 5, difficulty: "beginner", focusAreas: ["right hand", "rolls"], keyHint: "G", tempoHint: 90 },
+      { instrumentId: "banjo", type: "improv", title: "Open G Improv", prompt: "Over a G drone, improvise melodic phrases using the G major scale, leaning on chord tones at phrase ends.", durationMinutes: 7, difficulty: "intermediate", focusAreas: ["melodic", "scale"], keyHint: "G major", tempoHint: 100 },
+      { instrumentId: "banjo", type: "exercise", title: "Forward-Reverse Roll Switch", prompt: "Alternate four bars of forward roll with four bars of reverse roll over G - C - D - G. Keep the transition seamless.", durationMinutes: 8, difficulty: "intermediate", focusAreas: ["rolls", "transitions"], keyHint: "G", tempoHint: 100 },
+      { instrumentId: "banjo", type: "improv", title: "Cripple Creek Variations", prompt: "Play the Cripple Creek A-part as written, then create three melodic variations using passing tones and slides.", durationMinutes: 10, difficulty: "intermediate", focusAreas: ["variation", "ornamentation"], keyHint: "A", tempoHint: 110 },
+      { instrumentId: "banjo", type: "exercise", title: "Hammer-On & Pull-Off Combos", prompt: "On the third string, alternate hammer-on (2→3) and pull-off (3→2) patterns. Add to a forward roll.", durationMinutes: 6, difficulty: "intermediate", focusAreas: ["left hand", "ornaments"], keyHint: "G", tempoHint: 90 },
+      { instrumentId: "banjo", type: "improv", title: "Modal Drone Exploration", prompt: "Tune to open G and improvise in G Mixolydian. Let the drone strings ring through every phrase.", durationMinutes: 7, difficulty: "advanced", focusAreas: ["modal", "drones"], keyHint: "G Mixolydian", tempoHint: 85 },
+
+      // Melody/Melodic Harmony
+      { instrumentId: "melody", type: "exercise", title: "Sing What You Play", prompt: "Pick any short melodic phrase. Sing it, then play it on your instrument. Repeat ten times, varying the phrase slightly each time.", durationMinutes: 5, difficulty: "beginner", focusAreas: ["ear training", "melody"], keyHint: null, tempoHint: null },
+      { instrumentId: "melody", type: "improv", title: "Coltrane Changes Sketch", prompt: "Sketch a melody over Bmaj7 - D7 - Gmaj7 - Bb7 - Ebmaj7. Use guide tones (3rds and 7ths) to navigate the key shifts.", durationMinutes: 10, difficulty: "advanced", focusAreas: ["guide tones", "reharmonization"], keyHint: "B/G/Eb", tempoHint: 80 },
+      { instrumentId: "melody", type: "exercise", title: "Motif Development", prompt: "Compose a 4-note motif. Develop it five ways: transposition, inversion, retrograde, augmentation, fragmentation.", durationMinutes: 10, difficulty: "intermediate", focusAreas: ["composition", "motif"], keyHint: null, tempoHint: null },
+      { instrumentId: "melody", type: "improv", title: "Sectional Contrast", prompt: "Write a 16-bar A section (calm, stepwise) and a 16-bar B section (active, leaping). Play them back-to-back.", durationMinutes: 12, difficulty: "intermediate", focusAreas: ["form", "contrast"], keyHint: "C major", tempoHint: 90 },
+      { instrumentId: "melody", type: "exercise", title: "Voice Leading Chorale", prompt: "Harmonize a simple soprano line in four-part chorale style. Keep voice leading smooth — no leaps over a fifth.", durationMinutes: 10, difficulty: "advanced", focusAreas: ["voice leading", "harmony"], keyHint: "G major", tempoHint: null },
+    ];
+    for (const c of seed) {
+      const id = randomUUID();
+      this.dailyChallenges.set(id, {
+        id,
+        instrumentId: c.instrumentId,
+        type: c.type,
+        title: c.title,
+        prompt: c.prompt,
+        durationMinutes: c.durationMinutes,
+        difficulty: c.difficulty,
+        focusAreas: c.focusAreas ?? null,
+        keyHint: c.keyHint ?? null,
+        tempoHint: c.tempoHint ?? null,
+      });
+    }
+  }
+
+  private dateSeed(date: string): number {
+    let hash = 0;
+    for (let i = 0; i < date.length; i++) {
+      hash = ((hash << 5) - hash) + date.charCodeAt(i);
+      hash |= 0;
+    }
+    return Math.abs(hash);
+  }
+
+  async getDailyChallenges(instrumentId?: string): Promise<DailyChallenge[]> {
+    const all = Array.from(this.dailyChallenges.values());
+    return instrumentId ? all.filter(c => c.instrumentId === instrumentId) : all;
+  }
+
+  async getDailyChallenge(id: string): Promise<DailyChallenge | undefined> {
+    return this.dailyChallenges.get(id);
+  }
+
+  async createDailyChallenge(challenge: InsertDailyChallenge): Promise<DailyChallenge> {
+    const id = randomUUID();
+    const created: DailyChallenge = {
+      id,
+      instrumentId: challenge.instrumentId,
+      type: challenge.type,
+      title: challenge.title,
+      prompt: challenge.prompt,
+      durationMinutes: challenge.durationMinutes,
+      difficulty: challenge.difficulty,
+      focusAreas: challenge.focusAreas ?? null,
+      keyHint: challenge.keyHint ?? null,
+      tempoHint: challenge.tempoHint ?? null,
+    };
+    this.dailyChallenges.set(id, created);
+    return created;
+  }
+
+  async getTodaysChallenges(date: string): Promise<DailyChallenge[]> {
+    const seed = this.dateSeed(date);
+    const instrumentIds = ["guitar", "piano", "banjo", "melody"];
+    const result: DailyChallenge[] = [];
+    for (let i = 0; i < instrumentIds.length; i++) {
+      const pool = await this.getDailyChallenges(instrumentIds[i]);
+      if (pool.length === 0) continue;
+      const sorted = pool.slice().sort((a, b) => a.id.localeCompare(b.id));
+      const idx = (seed + i * 31) % sorted.length;
+      result.push(sorted[idx]);
+    }
+    return result;
+  }
+
+  async getChallengeCompletion(userId: string, challengeId: string, date: string): Promise<ChallengeCompletion | undefined> {
+    return Array.from(this.challengeCompletions.values()).find(
+      c => c.userId === userId && c.challengeId === challengeId && c.date === date
+    );
+  }
+
+  async createChallengeCompletion(completion: InsertChallengeCompletion): Promise<ChallengeCompletion> {
+    const id = randomUUID();
+    const created: ChallengeCompletion = {
+      id,
+      userId: completion.userId,
+      challengeId: completion.challengeId,
+      date: completion.date,
+      notes: completion.notes ?? null,
+      completedAt: new Date(),
+    };
+    this.challengeCompletions.set(id, created);
+    return created;
+  }
+
+  async getChallengeCompletionsForUser(userId: string): Promise<ChallengeCompletion[]> {
+    return Array.from(this.challengeCompletions.values()).filter(c => c.userId === userId);
   }
 
   async getWeeklyAssignments(userId: string, startDate: string): Promise<DailyAssignment[]> {

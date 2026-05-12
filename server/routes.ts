@@ -626,6 +626,56 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Daily Musical Challenges
+  app.get("/api/daily-challenges/today", async (req, res) => {
+    try {
+      const userId = "user1";
+      const date = (req.query.date as string) || new Date().toISOString().split('T')[0];
+      const challenges = await storage.getTodaysChallenges(date);
+      const enriched = await Promise.all(challenges.map(async (c) => {
+        const completion = await storage.getChallengeCompletion(userId, c.id, date);
+        return { ...c, date, completed: !!completion, completedAt: completion?.completedAt ?? null, notes: completion?.notes ?? null };
+      }));
+      res.json(enriched);
+    } catch (error) {
+      console.error("Error fetching daily challenges:", error);
+      res.status(500).json({ error: "Failed to fetch daily challenges" });
+    }
+  });
+
+  app.get("/api/daily-challenges", async (req, res) => {
+    try {
+      const instrumentId = req.query.instrumentId as string | undefined;
+      const challenges = await storage.getDailyChallenges(instrumentId);
+      res.json(challenges);
+    } catch (error) {
+      console.error("Error fetching challenges:", error);
+      res.status(500).json({ error: "Failed to fetch challenges" });
+    }
+  });
+
+  app.post("/api/daily-challenges/:id/complete", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const userId = "user1";
+      const date = req.body.date || new Date().toISOString().split('T')[0];
+      const challenge = await storage.getDailyChallenge(id);
+      if (!challenge) return res.status(404).json({ error: "Challenge not found" });
+      const existing = await storage.getChallengeCompletion(userId, id, date);
+      if (existing) return res.json(existing);
+      const completion = await storage.createChallengeCompletion({
+        userId,
+        challengeId: id,
+        date,
+        notes: req.body.notes || null,
+      });
+      res.json(completion);
+    } catch (error) {
+      console.error("Error completing challenge:", error);
+      res.status(500).json({ error: "Failed to complete challenge" });
+    }
+  });
+
   // AI Chat endpoint
   app.post("/api/ai/chat", async (req, res) => {
     try {
